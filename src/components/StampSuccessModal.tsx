@@ -61,8 +61,8 @@ export const StampSuccessModal: React.FC<StampSuccessModalProps> = ({
                 borderColor: spot.stampColor || '#E11D48',
               }}
             >
-              <span className="text-[9px] font-black tracking-wider uppercase opacity-80" style={{ color: spot.stampColor }}>
-                NICHINAN EMO TRIP
+              <span className="text-[8px] font-black tracking-wider uppercase opacity-80" style={{ color: spot.stampColor }}>
+                NICHINAN & KUSHIMA
               </span>
               <div className="text-4xl my-1 filter drop-shadow-xs animate-bounce">
                 {spot.stampIcon}
@@ -99,7 +99,7 @@ export const StampSuccessModal: React.FC<StampSuccessModalProps> = ({
           <p className="text-[11px] text-slate-500 font-medium pt-1">
             {isComplete
               ? '🎉 5つのスタンプが全て集まりました！1,000円商品券が解放されました！'
-              : `🐾 スタンプ獲得！あと ${remaining} 個集めると日南のお店で使える商品券1,000円分GET！`}
+              : `🐾 スタンプ獲得！あと ${remaining} 個集めると日南・串間のお店で使える商品券1,000円分GET！`}
           </p>
         </div>
 

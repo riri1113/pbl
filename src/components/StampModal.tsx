@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { X, Copy, Check, Upload, Sparkles, Instagram, Twitter, AlertCircle, Navigation } from 'lucide-react';
+import { X, Copy, Check, Upload, Instagram, AlertCircle, Navigation } from 'lucide-react';
 import { Spot, StampRecord } from '../types';
 import { useLanguage } from '../context/LanguageContext';
 import { sounds } from '../utils/audio';
@@ -225,7 +225,7 @@ export const StampModal: React.FC<StampModalProps> = ({
 
             {/* STEP 2: Post to SNS */}
             <div className="p-4 rounded-2xl bg-white border border-pink-100 space-y-2 shadow-2xs">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-black text-slate-700 flex items-center gap-1.5">
                   <span className="w-5 h-5 rounded-full bg-slate-700 text-white flex items-center justify-center text-[11px] font-black">
                     2
@@ -233,13 +233,41 @@ export const StampModal: React.FC<StampModalProps> = ({
                   {t('step2Title')}
                 </span>
 
-                <div className="flex items-center gap-1.5">
-                  <span className="p-1 rounded-full bg-pink-50 text-rose-500 text-[10px] font-black flex items-center gap-0.5">
-                    <Instagram className="w-3 h-3" />
-                  </span>
-                  <span className="p-1 rounded-full bg-slate-100 text-slate-700 text-[10px] font-black flex items-center gap-0.5">
-                    <Twitter className="w-3 h-3" />
-                  </span>
+                <div className="flex items-center gap-2 shrink-0">
+                  <a
+                    id="modal-open-instagram-btn"
+                    href="https://www.instagram.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => {
+                      navigator.clipboard?.writeText(spot.hashtags.join(' ')).catch(() => {});
+                      setCopied(true);
+                      sounds.playClick();
+                      setTimeout(() => setCopied(false), 2000);
+                    }}
+                    title={t('openInstagramBtn')}
+                    aria-label={t('openInstagramBtn')}
+                    className="w-9 h-9 rounded-full bg-[linear-gradient(135deg,#f58529,#dd2a7b,#8134af)] hover:opacity-95 text-white flex items-center justify-center shadow-xs active:scale-95 transition-all"
+                  >
+                    <Instagram className="w-4 h-4" />
+                  </a>
+
+                  <a
+                    id="modal-open-x-btn"
+                    href={`https://x.com/intent/tweet?text=${encodeURIComponent(
+                      `${spot.name.split('（')[0].split('(')[0]} ${spot.hashtags.join(' ')}`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => sounds.playClick()}
+                    title={t('openXBtn')}
+                    aria-label={t('openXBtn')}
+                    className="w-9 h-9 rounded-full bg-slate-900 hover:bg-slate-800 text-white flex items-center justify-center shadow-xs active:scale-95 transition-all"
+                  >
+                    <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-current" aria-hidden="true">
+                      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                    </svg>
+                  </a>
                 </div>
               </div>
               <p className="text-xs text-slate-500 leading-relaxed font-medium">

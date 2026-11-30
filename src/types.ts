@@ -23,6 +23,7 @@ export interface Spot {
   photoTip: string;
   hashtags: string[];
   imageUrl: string;
+  imageFit?: 'cover' | 'contain';
   accentColor: string;
   recommendedOrder: number;
   mapQuery?: string;
@@ -53,3 +54,26 @@ export interface TicketData {
 }
 
 export type TabType = 'home' | 'ticket' | 'guide';
+
+export type ThemeColorId =
+  | 'sakura'
+  | 'red'
+  | 'citrus'
+  | 'yellow'
+  | 'forest'
+  | 'mint'
+  | 'skyblue'
+  | 'ocean'
+  | 'navy'
+  | 'lavender'
+  | 'retro'
+  | 'gray';
+export type BackgroundToneId = 'pastel' | 'pure' | 'cream' | 'night';
+export type FillStyleId = 'gradient' | 'solid';
+
+export interface ThemeSettings {
+  colorId: ThemeColorId;
+  bgTone: BackgroundToneId;
+  fillStyle: FillStyleId;
+}
+

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Camera, Check, Copy, Sparkles, Share2, Navigation, MapPin } from 'lucide-react';
+import { Check, Copy, Sparkles, Share2, Navigation, MapPin, Instagram } from 'lucide-react';
 import { Spot, StampRecord } from '../types';
 import { useLanguage } from '../context/LanguageContext';
 import { formatDistance } from '../utils/distance';
@@ -10,8 +10,12 @@ interface SpotCardProps {
   onOpenModal: (spot: Spot) => void;
 }
 
-export const SpotCard: React.FC<SpotCardProps> = ({ spot, stamp, onOpenModal }) => {
-  const { lang, t } = useLanguage();
+export const SpotCard: React.FC<SpotCardProps> = ({
+  spot,
+  stamp,
+  onOpenModal,
+}) => {
+  const { t } = useLanguage();
   const [copied, setCopied] = useState(false);
   const isStamped = !!stamp;
 
@@ -23,24 +27,46 @@ export const SpotCard: React.FC<SpotCardProps> = ({ spot, stamp, onOpenModal }) 
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const localeCode = lang === 'en' ? 'en-US' : lang === 'zh' ? 'zh-TW' : lang === 'ko' ? 'ko-KR' : 'ja-JP';
-
-  const formattedDate = stamp
-    ? new Date(stamp.stampedAt).toLocaleDateString(localeCode, {
-        month: 'short',
-        day: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-      })
-    : null;
-
   const destinationQuery = spot.mapQuery || `${spot.name} 日南市`;
   const googleMapUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destinationQuery)}`;
+
+  const renderImage = (imgClass = 'w-full h-full object-cover transition-transform duration-700 group-hover:scale-105') => {
+    if (!stamp?.photoDataUrl && spot.imageFit === 'contain') {
+      return (
+        <>
+          <img
+            src={spot.imageUrl}
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 w-full h-full object-cover scale-110 blur-md brightness-75"
+            loading="lazy"
+            referrerPolicy="no-referrer"
+          />
+          <img
+            src={spot.imageUrl}
+            alt={spot.name}
+            className="relative w-full h-full object-contain transition-transform duration-700 group-hover:scale-[1.02]"
+            loading="lazy"
+            referrerPolicy="no-referrer"
+          />
+        </>
+      );
+    }
+    return (
+      <img
+        src={stamp?.photoDataUrl || spot.imageUrl}
+        alt={spot.name}
+        className={imgClass}
+        loading="lazy"
+        referrerPolicy="no-referrer"
+      />
+    );
+  };
 
   return (
     <div
       id={`spot-card-${spot.id}`}
-      className={`bg-white rounded-[28px] overflow-hidden border-2 transition-all duration-300 shadow-sm hover:shadow-md ${
+      className={`bg-white rounded-[28px] overflow-hidden border-2 transition-all duration-300 shadow-sm hover:shadow-md flex flex-col ${
         isStamped
           ? 'border-pink-200 ring-2 ring-pink-100 bg-gradient-to-b from-white to-pink-50/20'
           : 'border-pink-100/80 hover:border-pink-200'
@@ -48,17 +74,11 @@ export const SpotCard: React.FC<SpotCardProps> = ({ spot, stamp, onOpenModal }) 
     >
       {/* Photo Header */}
       <div className="relative h-48 sm:h-52 w-full overflow-hidden group">
-        <img
-          src={stamp?.photoDataUrl || spot.imageUrl}
-          alt={spot.name}
-          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-          loading="lazy"
-          referrerPolicy="no-referrer"
-        />
+        {renderImage()}
         <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent" />
 
         {/* Spot Category & Distance Badge */}
-        <div className="absolute top-3.5 left-3.5 flex flex-wrap items-center gap-1.5 max-w-[70%]">
+        <div className="absolute top-3.5 left-3.5 flex flex-wrap items-center gap-1.5 max-w-[65%]">
           <span className="px-3 py-1 rounded-full text-[11px] font-black bg-white/95 backdrop-blur-md text-slate-700 shadow-xs flex items-center gap-1 border border-pink-100">
             <span className="text-rose-400">📍</span>
             {spot.category}
@@ -74,7 +94,7 @@ export const SpotCard: React.FC<SpotCardProps> = ({ spot, stamp, onOpenModal }) 
           )}
         </div>
 
-        {/* Stamped Badge if earned */}
+        {/* Top-right Stamped Badge */}
         {isStamped && (
           <div className="absolute top-3.5 right-3.5 flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 text-rose-500 text-xs font-black shadow-md border-2 border-pink-200 animate-pulse">
             <span className="text-sm select-none">{spot.stampIcon}</span>
@@ -94,61 +114,100 @@ export const SpotCard: React.FC<SpotCardProps> = ({ spot, stamp, onOpenModal }) 
       </div>
 
       {/* Card Body */}
-      <div className="p-4 sm:p-5 flex flex-col justify-between gap-3 bg-white">
-        {/* Description */}
-        <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed font-medium">
-          {spot.description}
-        </p>
+      <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3 bg-white">
+        <div className="space-y-3">
+          {/* Description */}
+          <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed font-medium">
+            {spot.description}
+          </p>
 
-        {/* Nichinan Emo Highlights (Cute Pastel Bubble) */}
-        <div className="p-3 rounded-2xl bg-[#FFF6F3] border border-pink-100 flex items-start gap-2.5 text-slate-700">
-          <span className="text-lg shrink-0 select-none">✨</span>
-          <div className="text-xs leading-relaxed">
-            <strong className="text-rose-500 font-black">{t('jrAccessPoint')} </strong>
-            <span className="text-slate-600 font-medium">{spot.jrTip}</span>
-          </div>
-        </div>
-
-        {/* Hashtags with copy button */}
-        <div className="space-y-1.5 pt-1">
-          <div className="flex items-center justify-between text-[11px] font-bold text-slate-400">
-            <span className="flex items-center gap-1 font-bold text-slate-500">
-              <Share2 className="w-3 h-3 text-pink-400" />
-              {t('snsTags')}
-            </span>
-            <button
-              id={`copy-hashtags-${spot.id}`}
-              type="button"
-              onClick={handleCopyHashtags}
-              className={`flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black transition-all ${
-                copied
-                  ? 'bg-rose-100 text-rose-600'
-                  : 'bg-pink-50 hover:bg-pink-100 text-pink-500 border border-pink-200/60'
-              }`}
-            >
-              {copied ? (
-                <>
-                  <Check className="w-3 h-3 text-rose-600 stroke-[3]" />
-                  <span>{t('copiedSuccess')}</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="w-3.5 h-3.5" />
-                  <span>{t('copyTags')}</span>
-                </>
-              )}
-            </button>
+          {/* Nichinan & Kushima Highlights */}
+          <div className="p-3 rounded-2xl bg-[#FFF6F3] border border-pink-100 flex items-start gap-2.5 text-slate-700">
+            <span className="text-lg shrink-0 select-none">✨</span>
+            <div className="text-xs leading-relaxed">
+              <strong className="text-rose-500 font-black">{t('jrAccessPoint')} </strong>
+              <span className="text-slate-600 font-medium">{spot.jrTip}</span>
+            </div>
           </div>
 
-          <div className="flex flex-wrap gap-1.5">
-            {spot.hashtags.map((tag) => (
-              <span
-                key={tag}
-                className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-50 text-slate-600 border border-slate-200/60"
-              >
-                {tag}
+          {/* Hashtags with copy button */}
+          <div className="space-y-1.5 pt-1">
+            <div className="flex flex-wrap items-center justify-between gap-1.5 text-[11px] font-bold text-slate-400">
+              <span className="flex items-center gap-1 font-bold text-slate-500">
+                <Share2 className="w-3 h-3 text-pink-400" />
+                {t('snsTags')}
               </span>
-            ))}
+              <div className="flex items-center gap-1.5 flex-wrap">
+                <button
+                  id={`copy-hashtags-${spot.id}`}
+                  type="button"
+                  onClick={handleCopyHashtags}
+                  className={`flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black transition-all ${
+                    copied
+                      ? 'bg-rose-100 text-rose-600'
+                      : 'bg-pink-50 hover:bg-pink-100 text-pink-500 border border-pink-200/60'
+                  }`}
+                >
+                  {copied ? (
+                    <>
+                      <Check className="w-3 h-3 text-rose-600 stroke-[3]" />
+                      <span>{t('copiedSuccess')}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" />
+                      <span>{t('copyTags')}</span>
+                    </>
+                  )}
+                </button>
+
+                <a
+                  id={`spot-instagram-btn-${spot.id}`}
+                  href="https://www.instagram.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    navigator.clipboard?.writeText(spot.hashtags.join(' ')).catch(() => {});
+                    setCopied(true);
+                    setTimeout(() => setCopied(false), 2000);
+                  }}
+                  title={t('openInstagramBtn')}
+                  aria-label={t('openInstagramBtn')}
+                  className="w-7 h-7 rounded-full flex items-center justify-center bg-[linear-gradient(135deg,#f58529,#dd2a7b,#8134af)] hover:opacity-95 text-white shadow-2xs active:scale-95 transition-all"
+                >
+                  <Instagram className="w-3.5 h-3.5" />
+                </a>
+
+                <a
+                  id={`spot-x-btn-${spot.id}`}
+                  href={`https://x.com/intent/tweet?text=${encodeURIComponent(
+                    `${spot.name.split('（')[0].split('(')[0]} ${spot.hashtags.join(' ')}`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  title={t('openXBtn')}
+                  aria-label={t('openXBtn')}
+                  className="w-7 h-7 rounded-full flex items-center justify-center bg-slate-900 hover:bg-slate-800 text-white shadow-2xs active:scale-95 transition-all"
+                >
+                  <svg viewBox="0 0 24 24" className="w-3 h-3 fill-current" aria-hidden="true">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-1.5">
+              {spot.hashtags.map((tag) => (
+                <span
+                  key={tag}
+                  className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-50 text-slate-600 border border-slate-200/60"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
           </div>
         </div>
 

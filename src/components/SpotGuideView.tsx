@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { Camera, Sparkles, Navigation, Copy, Check, Compass, MapPin } from 'lucide-react';
+import { Camera, Sparkles, Navigation, Copy, Check, Compass, MapPin, Search, Instagram } from 'lucide-react';
 import { Spot, StampRecord } from '../types';
 import { useLanguage } from '../context/LanguageContext';
 import { formatDistance } from '../utils/distance';
+import { SpotSearchBar, matchesSpotSearch } from './SpotSearchBar';
 
 interface SpotGuideViewProps {
   spots: Spot[];
@@ -18,6 +19,7 @@ export const SpotGuideView: React.FC<SpotGuideViewProps> = ({
   const { t } = useLanguage();
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [activeCategory, setActiveCategory] = useState<'all' | 'gourmet' | 'sightseeing' | 'sea'>('all');
+  const [searchQuery, setSearchQuery] = useState<string>('');
 
   const handleCopy = (spotId: string, hashtags: string[]) => {
     navigator.clipboard.writeText(hashtags.join(' '));
@@ -28,13 +30,19 @@ export const SpotGuideView: React.FC<SpotGuideViewProps> = ({
   const stampedIds = new Set(stamps.map((s) => s.spotId));
 
   const filteredSpots = spots.filter((spot) => {
+    if (!matchesSpotSearch(spot, searchQuery)) return false;
     if (activeCategory === 'all') return true;
     if (activeCategory === 'gourmet') {
       return (
         spot.id === 'aburatsu-coffee' ||
         spot.id === 'bibinya' ||
         spot.id === 'obiten-kura' ||
-        spot.id === 'iina-pudding'
+        spot.id === 'kanetomo-cafe' ||
+        spot.id === 'shiba-berry' ||
+        spot.id === 'minami-strawberry' ||
+        spot.id === 'nikoniko-shop' ||
+        spot.id === 'ueno-pan' ||
+        spot.id === 'orange-tei'
       );
     }
     if (activeCategory === 'sightseeing') {
@@ -43,7 +51,16 @@ export const SpotGuideView: React.FC<SpotGuideViewProps> = ({
         spot.id === 'sunmesse' ||
         spot.id === 'obi-castle' ||
         spot.id === 'aburatsu-shotengai' ||
-        spot.id === 'aburatsu-redbrick'
+        spot.id === 'aburatsu-redbrick' ||
+        spot.id === 'michi-kitago' ||
+        spot.id === 'michi-sakatani' ||
+        spot.id === 'komura-memorial' ||
+        spot.id === 'nango-tropical-dome' ||
+        spot.id === 'inohae-valley' ||
+        spot.id === 'obuse-falls' ||
+        spot.id === 'yowara-jingu' ||
+        spot.id === 'kushima-jingu' ||
+        spot.id === 'komamiya-jingu'
       );
     }
     if (activeCategory === 'sea') {
@@ -51,7 +68,10 @@ export const SpotGuideView: React.FC<SpotGuideViewProps> = ({
         spot.id === 'michi-no-eki-nango' ||
         spot.id === 'sakaematsu-beach' ||
         spot.id === 'futo-beach' ||
-        spot.id === 'futo-totoro'
+        spot.id === 'futo-totoro' ||
+        spot.id === 'toi-misaki' ||
+        spot.id === 'kojima-island' ||
+        spot.id === 'iruka-land'
       );
     }
     return true;
@@ -121,6 +141,14 @@ export const SpotGuideView: React.FC<SpotGuideViewProps> = ({
           <span className="text-xs text-rose-400 font-bold">{t('spotsListTitle', { count: spots.length })}</span>
         </div>
 
+        {/* Search Bar in Guide */}
+        <SpotSearchBar
+          id="guide-spot-search"
+          value={searchQuery}
+          onChange={setSearchQuery}
+          resultCount={filteredSpots.length}
+        />
+
         {/* Filter Pills in Guide */}
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs no-scrollbar">
           <button
@@ -166,7 +194,28 @@ export const SpotGuideView: React.FC<SpotGuideViewProps> = ({
         </div>
 
         <div className="space-y-4">
-          {filteredSpots.map((spot) => {
+          {filteredSpots.length === 0 ? (
+            <div className="bg-white rounded-[28px] p-8 border-2 border-dashed border-pink-200 text-center space-y-3">
+              <div className="w-12 h-12 rounded-2xl bg-pink-50 text-rose-400 flex items-center justify-center mx-auto">
+                <Search className="w-6 h-6" />
+              </div>
+              <div className="space-y-1">
+                <p className="font-black text-slate-700 text-sm sm:text-base">{t('searchNoResults')}</p>
+                <p className="text-xs text-slate-400 font-medium">{t('searchNoResultsHint')}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery('');
+                  setActiveCategory('all');
+                }}
+                className="px-4 py-2 rounded-full bg-rose-400 hover:bg-rose-500 text-white text-xs font-black shadow-xs transition-all active:scale-95"
+              >
+                {t('searchResetFilterBtn')}
+              </button>
+            </div>
+          ) : (
+            filteredSpots.map((spot) => {
             const isStamped = stampedIds.has(spot.id);
             const isCopied = copiedId === spot.id;
 
@@ -178,17 +227,37 @@ export const SpotGuideView: React.FC<SpotGuideViewProps> = ({
               >
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-0">
                   {/* Photo Section */}
-                  <div className="md:col-span-5 relative h-52 md:h-auto min-h-[200px]">
-                    <img
-                      src={spot.imageUrl}
-                      alt={spot.name}
-                      className="w-full h-full object-cover"
-                      loading="lazy"
-                      referrerPolicy="no-referrer"
-                    />
+                  <div className="md:col-span-5 relative h-52 md:h-auto min-h-[200px] overflow-hidden">
+                    {spot.imageFit === 'contain' ? (
+                      <>
+                        <img
+                          src={spot.imageUrl}
+                          alt=""
+                          aria-hidden="true"
+                          className="absolute inset-0 w-full h-full object-cover scale-110 blur-md brightness-75"
+                          loading="lazy"
+                          referrerPolicy="no-referrer"
+                        />
+                        <img
+                          src={spot.imageUrl}
+                          alt={spot.name}
+                          className="relative w-full h-full object-contain"
+                          loading="lazy"
+                          referrerPolicy="no-referrer"
+                        />
+                      </>
+                    ) : (
+                      <img
+                        src={spot.imageUrl}
+                        alt={spot.name}
+                        className="w-full h-full object-cover"
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                      />
+                    )}
                     <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-slate-900/70 via-slate-900/20 to-transparent" />
 
-                    <div className="absolute top-3.5 left-3.5 flex flex-wrap items-center gap-1.5">
+                    <div className="absolute top-3.5 left-3.5 flex flex-wrap items-center gap-1.5 max-w-[65%]">
                       <span className="px-3 py-1 rounded-full text-[11px] font-black bg-white/95 text-slate-800 shadow-xs border border-pink-100">
                         {spot.category}
                       </span>
@@ -268,6 +337,35 @@ export const SpotGuideView: React.FC<SpotGuideViewProps> = ({
                           )}
                         </button>
 
+                        <a
+                          id={`guide-instagram-${spot.id}`}
+                          href="https://www.instagram.com/"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => handleCopy(spot.id, spot.hashtags)}
+                          title={t('openInstagramBtn')}
+                          aria-label={t('openInstagramBtn')}
+                          className="w-8 h-8 rounded-full flex items-center justify-center bg-[linear-gradient(135deg,#f58529,#dd2a7b,#8134af)] hover:opacity-95 text-white shadow-2xs active:scale-95 transition-all"
+                        >
+                          <Instagram className="w-4 h-4" />
+                        </a>
+
+                        <a
+                          id={`guide-x-${spot.id}`}
+                          href={`https://x.com/intent/tweet?text=${encodeURIComponent(
+                            `${spot.name.split('（')[0].split('(')[0]} ${spot.hashtags.join(' ')}`
+                          )}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title={t('openXBtn')}
+                          aria-label={t('openXBtn')}
+                          className="w-8 h-8 rounded-full flex items-center justify-center bg-slate-900 hover:bg-slate-800 text-white shadow-2xs active:scale-95 transition-all"
+                        >
+                          <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-current" aria-hidden="true">
+                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                          </svg>
+                        </a>
+
                         {/* "そこに行く！" Google Maps Link */}
                         <a
                           id={`guide-map-btn-${spot.id}`}
@@ -309,7 +407,8 @@ export const SpotGuideView: React.FC<SpotGuideViewProps> = ({
                 </div>
               </div>
             );
-          })}
+          })
+          )}
         </div>
       </div>
     </div>

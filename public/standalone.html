@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>日南エモ旅ナビ（SNSスタンプラリーで日南のお店で使える商品券1,000円分GET）</title>
-  <meta name="description" content="高校生向けの日南エモ旅SNSスタンプラリーアプリ。5スタンプ集めて日南のお店で使える商品券1,000円分をGET！" />
+  <title>日南・串間エモ旅ナビ（SNSスタンプラリーで日南・串間のお店で使える商品券1,000円分GET）</title>
+  <meta name="description" content="高校生向けの日南・串間エモ旅SNSスタンプラリーアプリ。日南市・串間市のスポットを巡って5スタンプ集めて、日南・串間のお店で使える商品券1,000円分をGET！" />
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts -->
@@ -28,7 +28,7 @@
   <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-pink-100 shadow-xs">
     <div class="bg-gradient-to-r from-rose-400 via-pink-400 to-amber-300 px-3 py-1 text-center text-xs font-bold text-white tracking-wide flex items-center justify-center gap-1.5 shadow-2xs">
       <span class="inline-block px-2 py-0.5 rounded-full bg-white/25 text-[10px] font-black backdrop-blur-xs">高校生応援 ♡</span>
-      <span class="font-bold">˗ˏˋ 日南の映えスポットを巡って日南のお店で使える商品券1,000円分をGET！ ˎˊ˗</span>
+      <span class="font-bold">˗ˏˋ 日南・串間スポットを巡って日南・串間のお店で使える商品券1,000円分をGET！ ˎˊ˗</span>
     </div>
     <div class="max-w-2xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
       <div class="flex items-center gap-2.5">
@@ -37,9 +37,9 @@
         </div>
         <div>
           <h1 class="font-black text-base sm:text-lg leading-tight tracking-tight text-slate-800">
-            日南エモ旅 <span class="text-rose-400 text-xs font-cute font-bold">♥</span>
+            日南・串間エモ旅 <span class="text-rose-400 text-xs font-cute font-bold">♥</span>
           </h1>
-          <p class="text-[10px] text-rose-400 font-bold tracking-wider">Nichinan Emo Trip SNS Stamp Rally</p>
+          <p class="text-[10px] text-rose-400 font-bold tracking-wider">Nichinan & Kushima Emo Trip SNS Stamp Rally</p>
         </div>
       </div>
       <div class="flex items-center gap-1.5 sm:gap-2">
@@ -72,7 +72,7 @@
               🏷️
             </span>
             <h2 class="font-black text-slate-800 text-base sm:text-lg flex items-center gap-1.5">
-              <span>日南エモ旅スタンプ帳</span>
+              <span>日南・串間エモ旅スタンプ帳</span>
               <span class="text-xs font-normal text-rose-400 tracking-wider">♡ STAMP RALLY</span>
             </h2>
           </div>
@@ -81,8 +81,8 @@
           </span>
         </div>
         <p class="text-xs text-slate-500 mb-4 leading-relaxed font-medium">
-          気になるスポットに行ってSNS（インスタ/X）でシェア📸 スクショを貼ってスタンプを集めよう！5つ揃うと
-          <strong class="text-rose-500 font-bold bg-pink-50 px-1 py-0.5 rounded mx-0.5"> 日南のお店で使える商品券1,000円分 </strong>
+          日南市・串間市の気になるスポットに行ってSNS（インスタ/X）でシェア📸 スクショを貼ってスタンプを集めよう！5つ揃うと
+          <strong class="text-rose-500 font-bold bg-pink-50 px-1 py-0.5 rounded mx-0.5"> 日南・串間のお店で使える商品券1,000円分 </strong>
           がもらえるよ🛍️✨
         </p>
 
@@ -109,8 +109,8 @@
               🛍️
             </div>
             <div>
-              <p class="text-xs font-black text-rose-600">5スタンプ達成！日南のお店で使える商品券1,000円分GET！</p>
-              <p class="text-[11px] text-slate-500 font-medium">お会計時にレジの店員さんに見せて使えます（カフェ・グルメ・お土産店など）</p>
+              <p class="text-xs font-black text-rose-600">5スタンプ達成！日南・串間のお店で使える商品券1,000円分GET！</p>
+              <p class="text-[11px] text-slate-500 font-medium">お会計時にレジの店員さんに見せて日南市・串間市の対象店舗で使えます（カフェ・グルメ・お土産店など）</p>
             </div>
           </div>
           <button onclick="switchTab('ticket')" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-rose-400 to-pink-500 hover:from-rose-500 hover:to-pink-600 text-white text-xs font-black flex items-center gap-1.5 shadow-md shadow-pink-200 active:scale-95 transition-all shrink-0">
@@ -153,6 +153,19 @@
             </button>
           </div>
         </div>
+        <div id="standalone-location-detail" class="hidden p-2.5 rounded-xl bg-gradient-to-r from-blue-50/80 via-pink-50/40 to-amber-50/50 border border-blue-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="space-y-0.5">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-blue-600 text-white">現在地の場所</span>
+              <span id="standalone-location-place" class="text-xs font-black text-slate-800"></span>
+            </div>
+            <p id="standalone-location-sub" class="text-[11px] text-slate-500 font-bold"></p>
+          </div>
+          <a id="standalone-location-gmap" href="#" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-blue-50 text-blue-700 border border-blue-200 text-[11px] font-black flex items-center gap-1 shrink-0 self-end sm:self-auto">
+            <span>Googleマップで現在地を見る</span>
+            <span>🗺️</span>
+          </a>
+        </div>
       </div>
 
       <!-- Spots List Header -->
@@ -160,9 +173,46 @@
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
             <span class="w-2.5 h-6 rounded-full bg-gradient-to-b from-rose-400 to-pink-400"></span>
-            <h3 class="font-black text-slate-800 text-base sm:text-lg">日南のスポット（全13箇所）</h3>
+            <h3 class="font-black text-slate-800 text-base sm:text-lg">日南・串間のスポット（全30箇所）</h3>
           </div>
-          <span id="spots-count-badge" class="text-xs text-rose-400 font-black">獲得：0 / 13</span>
+          <span id="spots-count-badge" class="text-xs text-rose-400 font-black">獲得：0 / 30</span>
+        </div>
+        <!-- Search Bar Card -->
+        <div class="bg-white rounded-[22px] p-3 sm:p-3.5 border-2 border-pink-200 shadow-sm space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-7 h-7 rounded-xl bg-gradient-to-br from-rose-400 to-pink-400 text-white flex items-center justify-center text-xs shrink-0 shadow-2xs" aria-hidden="true">🔍</span>
+              <span class="text-xs sm:text-sm font-black text-slate-800 truncate">スポットを探す（キーワード検索）</span>
+            </div>
+            <span id="standalone-search-hint" class="hidden sm:inline-block text-[11px] font-bold text-slate-400 whitespace-nowrap shrink-0">名前・地名・グルメ等で絞り込み</span>
+            <span id="standalone-search-count" class="hidden px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-600 border border-rose-200 text-[11px] font-black whitespace-nowrap shrink-0"></span>
+          </div>
+          <div class="relative flex items-center gap-2 px-3 py-2.5 rounded-xl bg-pink-50/60 focus-within:bg-white border-2 border-pink-200 focus-within:border-rose-400 transition-all">
+            <span class="text-rose-500 text-sm shrink-0" aria-hidden="true">🔍</span>
+            <input
+              id="standalone-spot-search"
+              type="search"
+              oninput="handleStandaloneSearch(this.value)"
+              placeholder="入力して検索（例：飫肥、串間、神社、マンゴー）"
+              class="w-full min-w-0 bg-transparent text-xs sm:text-sm font-bold text-slate-800 placeholder:text-slate-400 placeholder:font-medium focus:outline-none"
+            />
+            <button
+              id="standalone-search-clear"
+              type="button"
+              onclick="clearStandaloneSearch()"
+              class="hidden px-2.5 py-1 rounded-lg bg-white hover:bg-rose-50 text-slate-600 hover:text-rose-600 border border-pink-200 text-[11px] font-black shrink-0 shadow-2xs"
+              title="クリア"
+            >✕ クリア</button>
+          </div>
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5">
+            <span class="text-[11px] font-black text-slate-400 whitespace-nowrap shrink-0">人気ワード：</span>
+            <button type="button" onclick="toggleStandaloneQuickTag('飫肥')" class="standalone-quick-tag px-2.5 py-1 rounded-full text-[11px] font-black whitespace-nowrap shrink-0 bg-pink-50 hover:bg-pink-100 text-rose-500 border border-pink-100">#飫肥</button>
+            <button type="button" onclick="toggleStandaloneQuickTag('串間')" class="standalone-quick-tag px-2.5 py-1 rounded-full text-[11px] font-black whitespace-nowrap shrink-0 bg-pink-50 hover:bg-pink-100 text-rose-500 border border-pink-100">#串間</button>
+            <button type="button" onclick="toggleStandaloneQuickTag('神社')" class="standalone-quick-tag px-2.5 py-1 rounded-full text-[11px] font-black whitespace-nowrap shrink-0 bg-pink-50 hover:bg-pink-100 text-rose-500 border border-pink-100">#神社</button>
+            <button type="button" onclick="toggleStandaloneQuickTag('カフェ')" class="standalone-quick-tag px-2.5 py-1 rounded-full text-[11px] font-black whitespace-nowrap shrink-0 bg-pink-50 hover:bg-pink-100 text-rose-500 border border-pink-100">#カフェ</button>
+            <button type="button" onclick="toggleStandaloneQuickTag('海')" class="standalone-quick-tag px-2.5 py-1 rounded-full text-[11px] font-black whitespace-nowrap shrink-0 bg-pink-50 hover:bg-pink-100 text-rose-500 border border-pink-100">#海</button>
+            <button type="button" onclick="toggleStandaloneQuickTag('マンゴー')" class="standalone-quick-tag px-2.5 py-1 rounded-full text-[11px] font-black whitespace-nowrap shrink-0 bg-pink-50 hover:bg-pink-100 text-rose-500 border border-pink-100">#マンゴー</button>
+          </div>
         </div>
       </div>
 
@@ -178,8 +228,8 @@
         <span class="inline-block px-3 py-1 rounded-full text-xs font-black bg-pink-100 text-rose-500 border border-pink-200">
           ˗ˏˋ SPECIAL SHOPPING VOUCHER ˎˊ˗
         </span>
-        <h2 class="text-xl sm:text-2xl font-black text-slate-800">日南のお店で使える商品券 1,000円分 🛍️✨</h2>
-        <p class="text-xs text-slate-400 font-medium">スタンプを5つ集めると日南のカフェやショップ・グルメ店で使える特別商品券♡</p>
+        <h2 class="text-xl sm:text-2xl font-black text-slate-800">日南・串間のお店で使える商品券 1,000円分 🛍️✨</h2>
+        <p class="text-xs text-slate-400 font-medium">スタンプを5つ集めると日南市・串間市のカフェやショップ・グルメ店で使える特別商品券♡</p>
       </div>
 
       <!-- Ticket Container (Locked / Unlocked / Used) -->
@@ -196,10 +246,10 @@
             🧭 ˗ˏˋ TRAVEL GUIDE ˎˊ˗
           </div>
           <h2 class="text-xl sm:text-2xl font-black tracking-tight drop-shadow-xs">
-            高校生のための日南エモ旅 映えスポット巡り 🌴✨
+            高校生のための日南・串間エモ旅 映えスポット巡り 🌴✨
           </h2>
           <p class="text-xs text-pink-100 font-medium leading-relaxed max-w-lg">
-            青い太平洋の絶景、小京都飫肥の城下町、新鮮なカツオやカフェスイーツまで！日南の良い所＆おすすめPointをぎゅっと凝縮したよ♡
+            青い太平洋の絶景、小京都飫肥の城下町、串間市の都井岬や幸島、新鮮なカツオやカフェスイーツまで！日南市・串間市の良い所＆おすすめPointをぎゅっと凝縮したよ♡
           </p>
         </div>
         <div class="absolute -right-4 -bottom-6 text-7xl opacity-20 select-none">🌴</div>
@@ -211,20 +261,20 @@
           <span class="w-8 h-8 rounded-2xl bg-pink-100 text-rose-500 flex items-center justify-center text-base font-black">
             🌴
           </span>
-          日南エモ旅の魅力＆おすすめPoint♡
+          日南・串間エモ旅の魅力＆おすすめPoint♡
         </h3>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
           <div class="p-3.5 rounded-2xl bg-[#FFF6F3] border border-pink-100">
-            <span class="font-black text-rose-500 block mb-1">🌊 青い太平洋と南国パノラマ</span>
-            <p class="text-slate-600 leading-relaxed font-medium">サンメッセのモアイ像や鵜戸神宮、富土海岸など、どこまでも澄んだ青い海と緑のコントラストが最高！</p>
+            <span class="font-black text-rose-500 block mb-1">🌊 太平洋絶景＆串間の都井岬・幸島</span>
+            <p class="text-slate-600 leading-relaxed font-medium">鵜戸神宮やモアイ像、富土海岸に加え、串間市の都井岬で出会う野生の御崎馬や幸島など自然の絶景が満載！</p>
           </div>
           <div class="p-3.5 rounded-2xl bg-[#F4F9F4] border border-emerald-100">
-            <span class="font-black text-emerald-600 block mb-1">🏯 小京都・飫肥＆レトロ散歩</span>
-            <p class="text-slate-600 leading-relaxed font-medium">江戸情緒残る武家屋敷や鯉が泳ぐ清流、大正ロマンの赤レンガ館など、ノスタルジックでエモい街並み！</p>
+            <span class="font-black text-emerald-600 block mb-1">🏯 小京都・飫肥＆渓谷・滝巡り</span>
+            <p class="text-slate-600 leading-relaxed font-medium">江戸情緒残る武家屋敷や赤レンガ館のレトロ散歩から、猪八重渓谷や小布瀬の滝の森林セラピーまで満喫！</p>
           </div>
           <div class="p-3.5 rounded-2xl bg-[#F0F7FF] border border-sky-100">
-            <span class="font-black text-sky-600 block mb-1">🐟 名物一本釣りカツオ＆スイーツ</span>
-            <p class="text-slate-600 leading-relaxed font-medium">七輪で炙る一本釣りカツオや揚げたて飫肥天、完熟マンゴーソフトやとろけるプリンなど絶品グルメ三昧！</p>
+            <span class="font-black text-sky-600 block mb-1">🐟 ご当地グルメ＆日南・串間1,000円券</span>
+            <p class="text-slate-600 leading-relaxed font-medium">一本釣りカツオや揚げたて飫肥天、人気カフェスイーツまで！商品券は日南市・串間市の対象店舗で使えます♡</p>
           </div>
         </div>
       </div>
@@ -287,11 +337,44 @@
           </div>
 
           <!-- Step 2 -->
-          <div class="p-4 rounded-2xl bg-white border border-pink-100 space-y-1 shadow-2xs">
-            <span class="text-xs font-black text-slate-700 flex items-center gap-1.5">
-              <span class="w-5 h-5 rounded-full bg-slate-700 text-white flex items-center justify-center text-[11px] font-black">2</span>
-              Instagram / X に写真を投稿！
-            </span>
+          <div class="p-4 rounded-2xl bg-white border border-pink-100 space-y-2 shadow-2xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-black text-slate-700 flex items-center gap-1.5">
+                <span class="w-5 h-5 rounded-full bg-slate-700 text-white flex items-center justify-center text-[11px] font-black">2</span>
+                Instagram / X に写真を投稿！
+              </span>
+              <div class="flex items-center gap-2 shrink-0">
+                <a
+                  id="modal-open-instagram-link"
+                  href="https://www.instagram.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onclick="copyModalHashtags()"
+                  title="Instagramを開く"
+                  aria-label="Instagramを開く"
+                  class="w-9 h-9 rounded-full bg-[linear-gradient(135deg,#f58529,#dd2a7b,#8134af)] text-white flex items-center justify-center shadow-xs"
+                >
+                  <svg viewBox="0 0 24 24" class="w-4 h-4 fill-none stroke-current" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                  </svg>
+                </a>
+                <a
+                  id="modal-open-x-link"
+                  href="https://x.com/intent/tweet"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Xで投稿する"
+                  aria-label="Xで投稿する"
+                  class="w-9 h-9 rounded-full bg-slate-900 text-white flex items-center justify-center shadow-xs"
+                >
+                  <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 fill-current" aria-hidden="true">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
             <p class="text-xs text-slate-500 leading-relaxed font-medium">撮影したエモい写真にハッシュタグ（#日南エモ旅 など）をつけてフィードやストーリーズ等にシェアしてね♡</p>
           </div>
 
@@ -336,7 +419,7 @@
   <div id="driver-modal" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-xs hidden">
     <div class="bg-white w-full max-w-md rounded-[36px] overflow-hidden shadow-2xl border-4 border-pink-200 flex flex-col relative">
       <div class="bg-gradient-to-r from-rose-300 via-pink-300 to-amber-200 py-1.5 px-4 text-[10px] font-black tracking-widest text-slate-800 flex items-center justify-between uppercase">
-        <span class="animate-pulse">🛡️ NICHINAN SHOPPING VOUCHER VERIFICATION</span>
+        <span class="animate-pulse">🛡️ NICHINAN & KUSHIMA VOUCHER</span>
         <span id="driver-ticket-code" class="font-mono text-rose-700">NIC-1000-2026-X8K9</span>
       </div>
 
@@ -375,13 +458,13 @@
           </div>
           <div class="text-center py-1">
             <div class="text-2xl font-black text-rose-500 font-mono">¥1,000 OFF</div>
-            <h4 class="text-base font-black text-slate-800">日南のお店で使える商品券 1,000円分</h4>
-            <p class="text-xs text-slate-400 font-medium">高校生SNSスタンプラリー 5スポット達成特典</p>
+            <h4 class="text-base font-black text-slate-800">日南・串間のお店で使える商品券 1,000円分</h4>
+            <p class="text-xs text-slate-400 font-medium">日南市・串間市対象店舗 SNSスタンプラリー特典</p>
           </div>
         </div>
 
         <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs leading-relaxed font-medium">
-          <strong>【店員様へのお願い】：</strong>高校生SNSスタンプラリーの達成特典画面です。上記リアルタイム時計の稼働をご確認の上、お会計合計金額より1,000円分のお値引きをお願いいたします。
+          <strong>【店員様へのお願い】：</strong>日南市・串間市の高校生SNSスタンプラリー達成特典画面です。上記リアルタイム時計の稼働をご確認の上、お会計合計金額より1,000円分のお値引きをお願いいたします。
         </div>
 
         <button onclick="markTicketUsed()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-rose-400 via-pink-400 to-amber-300 text-white font-black text-sm sm:text-base shadow-md shadow-pink-200 active:scale-95 transition-all">
@@ -400,7 +483,7 @@
       <div class="space-y-1.5">
         <span class="inline-block px-3 py-1 rounded-full bg-pink-100 text-rose-500 text-xs font-black uppercase border border-pink-200">˗ˏˋ MISSION COMPLETE! ˎˊ˗</span>
         <h3 class="text-xl font-black text-slate-800 leading-tight">スタンプ5つ達成！<br>1,000円分商品券獲得♡</h3>
-        <p class="text-xs text-slate-500 leading-relaxed font-medium">日南のエモいスポットを巡って魅力をシェアしてくれてありがとう！『日南のお店で使える商品券1,000円分』がプレゼントされたよ🛍️✨</p>
+        <p class="text-xs text-slate-500 leading-relaxed font-medium">日南・串間のエモいスポットを巡って魅力をシェアしてくれてありがとう！『日南・串間のお店で使える商品券1,000円分』がプレゼントされたよ🛍️✨</p>
       </div>
       <button onclick="closeCelebrationAndGoTicket()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-rose-400 via-pink-400 to-amber-300 text-white font-black text-sm shadow-md shadow-pink-200 active:scale-95 transition-all">
         獲得した商品券を見に行く♡ →
@@ -421,7 +504,7 @@
         recommendPoint: '荒波迫る神秘の洞窟と鮮やかな朱色社殿！亀石の窪みへ運玉を投げる開運チャレンジと、どこまでも青い日南海岸の絶景は感動の連続です。',
         photoTip: '朱色の鮮やかな鳥居越しの青い海！運玉を投げる瞬間を連写で狙おう。',
         hashtags: ['#日南エモ旅', '#鵜戸神宮', '#運玉チャレンジ', '#日南観光', '#宮崎トリップ'],
-        imageUrl: '/spots/udo_jingu_shrine_1790225813383.jpg',
+        imageUrl: '/spots/real_udo_jingu.jpg',
         order: 1,
         mapQuery: '鵜戸神宮 日南市',
         stampIcon: '⛩️',
@@ -441,7 +524,7 @@
         recommendPoint: '日南の青空と太平洋の大パノラマを背に佇む7体の巨石モアイ像！虹色ベンチや太陽の丘など、歩くだけで元気がもらえるエモさNo.1の開放感！',
         photoTip: '7体のモアイ像の前で友達と同じポーズで並んでジャンプ！',
         hashtags: ['#日南エモ旅', '#サンメッセ日南', '#モアイ像', '#宮崎絶景', '#日南観光'],
-        imageUrl: '/spots/sunmesse_moai_1790225825551.jpg',
+        imageUrl: '/spots/real_sunmesse.jpg',
         order: 2,
         mapQuery: 'サンメッセ日南',
         stampIcon: '🗿',
@@ -461,7 +544,7 @@
         recommendPoint: '「九州の小京都」と称される江戸情緒あふれる石垣と飫肥杉の並木道。清流を泳ぐ錦鯉を眺めながら、揚げたて飫肥天や名物厚焼卵を食べ歩き！',
         photoTip: '大手門前の石垣や、食べ歩きグルメを手前に合わせたショット！',
         hashtags: ['#日南エモ旅', '#飫肥城下町', '#飫肥天食べ歩き', '#小京都日南', '#城下町散策'],
-        imageUrl: '/spots/obi_castle_town_1790225837355.jpg',
+        imageUrl: '/assets/aistudio/caption_34213739.jpg',
         order: 3,
         mapQuery: '飫肥城跡 日南市',
         stampIcon: '🏯',
@@ -481,7 +564,7 @@
         recommendPoint: '昭和レトロなアーケードとお洒落なリノベカフェが融合！カープファンが集う情熱的な真っ赤な街並みと、若者が集まる温かいコミュニティが魅力。',
         photoTip: 'リノベカフェのお洒落なドリンクやアーケードネオンと一緒にストリートスナップ！',
         hashtags: ['#日南エモ旅', '#油津商店街', '#日南カフェ', '#あぶらつ散歩', '#レトロ商店街'],
-        imageUrl: '/spots/aburatsu_shotengai_1790226029273.jpg',
+        imageUrl: '/spots/real_aburatsu_naha.jpg',
         order: 4,
         mapQuery: '油津商店街 日南市',
         stampIcon: '🏮',
@@ -501,7 +584,7 @@
         recommendPoint: '大正10年建造の赤レンガ倉庫と堀川運河のレトロな風情。夕暮れ時はレンガ壁が茜色に輝き、タイムスリップしたようなノスタルジックな写真が撮れます。',
         photoTip: '歴史ある赤レンガ壁をバックにしたポートレート撮影がおすすめ！',
         hashtags: ['#日南エモ旅', '#油津赤レンガ館', '#大正ロマン', '#登録有形文化財', '#堀川運河'],
-        imageUrl: '/spots/aburatsu_redbrick_1790225848067.jpg',
+        imageUrl: '/spots/real_aburatsu_redbrick.jpg',
         order: 5,
         mapQuery: '油津赤レンガ館 日南市',
         stampIcon: '🧱',
@@ -521,7 +604,7 @@
         recommendPoint: '日南海岸を一望するウッドデッキテラスと濃厚完熟マンゴーソフト！日南の太陽を浴びた特産マンゴーの甘みと果汁感は、旅の疲れを一瞬で癒してくれます。',
         photoTip: '海原を見渡すデッキでマンゴーソフトクリームを掲げて撮影！',
         hashtags: ['#日南エモ旅', '#道の駅なんごう', '#完熟マンゴーソフト', '#日南絶景', '#南国宮崎'],
-        imageUrl: '/spots/nango_mango_view_1790225858383.jpg',
+        imageUrl: '/spots/real_michi_nango.jpg',
         order: 6,
         mapQuery: '道の駅なんごう 日南市',
         stampIcon: '🥭',
@@ -541,7 +624,7 @@
         recommendPoint: '宮崎屈指の透明度を誇るエメラルドグリーンの入江！波がとても穏やかで、白い砂浜と緑の小島に囲まれた隠れ家リゾートのような癒し空間。',
         photoTip: '透明度抜群の浅瀬の波打ち際で爽快ブルーショット！',
         hashtags: ['#日南エモ旅', '#栄松ビーチ', '#エメラルドグリーン', '#日南の海', '#南郷リゾート'],
-        imageUrl: '/spots/sakaematsu_beach_1790226042438.jpg',
+        imageUrl: '/assets/aistudio/image_2ceb4e46.png',
         order: 7,
         mapQuery: '栄松ビーチ 日南市',
         stampIcon: '🏖️',
@@ -561,7 +644,7 @@
         recommendPoint: '「快水浴場百選」の美しい白砂と、青空に映えるヤシの木（フェニックス）並木！夕暮れ時には水平線がオレンジ色に染まるマジックアワーが息をのむ美しさ。',
         photoTip: '水平線に沈む太陽とキラキラ光る水面をバックにしたシルエット。',
         hashtags: ['#日南エモ旅', '#富土海岸', '#フェニックス並木', '#日本の快水浴場百選', '#マジックアワー'],
-        imageUrl: '/spots/futo_beach_nichinan_1790225868581.jpg',
+        imageUrl: '/spots/real_futo_coast.jpg',
         order: 8,
         mapQuery: '富土海水浴場 日南市',
         stampIcon: '🌴',
@@ -601,7 +684,8 @@
         recommendPoint: '昭和レトロな純喫茶の温もりに包まれる極上カフェ時間！溢れんばかりの分厚い玉子サンドと鮮やかなクリームソーダは、日南散策の最高のご褒美！',
         photoTip: 'レトロな木製カウンターでクリームソーダや厚焼き卵サンドをパシャリ！',
         hashtags: ['#日南エモ旅', '#油津珈琲', '#油津カフェ', '#レトロ喫茶', '#厚焼き卵サンド'],
-        imageUrl: '/spots/aburatsu_coffee_1790226645233.jpg',
+        imageUrl: '/assets/aistudio/image_cffe5a97.png',
+        imageFit: 'contain',
         order: 10,
         mapQuery: '油津珈琲 日南市',
         stampIcon: '🍹',
@@ -621,7 +705,7 @@
         recommendPoint: '一本釣りカツオ日本一・日南ならではの贅沢ごちそう！卓上七輪で炭火の香りをまとわせたカツオは脂がのってとろける旨さ。日南観光で絶対に外せない味！',
         photoTip: '七輪で香ばしく煙を上げるカツオと豪華なお重を斜め上から撮影！',
         hashtags: ['#日南エモ旅', '#びびんや', '#カツオ炙り重', '#一本釣りカツオ', '#日南グルメ'],
-        imageUrl: '/spots/bibinya_katsuo_1790226658024.jpg',
+        imageUrl: '/spots/real_bibinya_katsuo.jpg',
         order: 11,
         mapQuery: 'びびんや 日南市',
         stampIcon: '🐟',
@@ -641,7 +725,7 @@
         recommendPoint: '江戸時代の長倉をリノベした歴史空間で味わう揚げたて「おび天」！豆腐と魚のすり身に黒砂糖を効かせたふんわり優しい甘さは、日南伝統のソウルフード！',
         photoTip: '木造長倉の暖簾をバックに竹かごの揚げたておび天を手持ちで撮影！',
         hashtags: ['#日南エモ旅', '#おび天蔵', '#おび天', '#飫肥城下町グルメ', '#郷土の味'],
-        imageUrl: '/spots/obiten_kura_1790226670434.jpg',
+        imageUrl: '/assets/aistudio/oIsDQXMmcCLMT2W1692090177_e0ffb14c.jpg',
         order: 12,
         mapQuery: '郷土料理 おび天 蔵 日南市',
         stampIcon: '🍢',
@@ -652,24 +736,364 @@
         lng: 131.3551
       },
       {
-        id: 'iina-pudding',
-        name: 'プリン工房イーナ（油津店）',
-        subtitle: 'とろける濃厚プレミアム食感！油津商店街の絶品スイーツ',
-        category: '人気スイーツ・カフェ',
-        description: '油津商店街「ABURATSU GARDEN」にある人気プリン専門店。九州厳選素材を使用したとろ〜り濃厚プリンは至福！',
-        jrTip: '九州産厳選ミルクと新鮮卵のコクが詰まった極上プリン！とろ〜りとろける濃厚食感と可愛いガラス瓶パッケージは、日南エモ旅のご褒美スイーツに大人気！',
-        recommendPoint: '九州産厳選ミルクと新鮮卵のコクが詰まった極上プリン！とろ〜りとろける濃厚食感と可愛いガラス瓶パッケージは、日南エモ旅のご褒美スイーツに大人気！',
-        photoTip: '可愛いガラス瓶プリンとロゴパッケージをアップで映え撮影！',
-        hashtags: ['#日南エモ旅', '#プリン工房イーナ', '#油津スイーツ', '#とろけるプリン', '#日南おやつ'],
-        imageUrl: '/spots/iina_pudding_1790226683118.jpg',
+        id: 'kanetomo-cafe',
+        name: 'カネトモカフェ（飫肥）',
+        subtitle: '築70年古民家のぬくもり！実家のように寛げる絶品前菜＆手作りカフェ',
+        category: '古民家カフェ・絶品ランチ',
+        description: '歴史ある飫肥エリア近くののどかな集落に佇む、築70年以上の古民家を改装したアットホームカフェ。彩り豊かな6種の小皿前菜ランチや自家製キッシュ、手作りケーキ＆タルトが評判。',
+        jrTip: '築70年の古民家で味わう彩り前菜6種ランチ＆手作りスイーツ！ゆったり流れる時間に身を委ねる、日南エモ旅の隠れ家カフェ。',
+        recommendPoint: '築70年の古民家で味わう彩り前菜6種ランチ＆手作りスイーツ！ゆったり流れる時間に身を委ねる、日南エモ旅の隠れ家カフェ。',
+        photoTip: '縁側や庭園の緑を背景に、色とりどりの小皿が並ぶ前菜プレートやレトロな店内を撮影！',
+        hashtags: ['#日南エモ旅', '#カネトモカフェ', '#飫肥カフェ', '#古民家カフェ', '#小皿前菜ランチ'],
+        imageUrl: '/assets/aistudio/37938803_0352b3be.webp',
         order: 13,
-        mapQuery: 'プリン工房イーナ 油津店 日南市',
-        stampIcon: '🍮',
-        stampName: 'プリン工房イーナ 極上プリン',
-        stampShort: 'とろけるプリン',
-        stampColor: '#CA8A04',
-        lat: 31.5838,
-        lng: 131.3982
+        mapQuery: 'カネトモカフェ 日南市',
+        stampIcon: '☕',
+        stampName: 'カネトモカフェ 6種小皿ランチ',
+        stampShort: '古民家カフェ',
+        stampColor: '#92400E',
+        lat: 31.6214,
+        lng: 131.3725
+      },
+      {
+        id: 'shiba-berry',
+        name: 'しばベリーいちご園（細田）',
+        subtitle: '看板犬ロイくんがお出迎え！大粒「さがほのか」の完熟摘み取り体験',
+        category: '観光農園・完熟いちご',
+        description: '日南市細田の萩之嶺エリアにある観光いちご農園。人懐っこい豆柴の看板犬ロイくんがお出迎え！高設栽培で清潔なハウスで、甘みが強く芳醇な「さがほのか」を量り売りで摘み取れます。',
+        jrTip: '看板犬ロイくんと触れ合える癒やしのいちご園！太陽を浴びて実った大粒さがほのかの摘み取り体験は、日南エモ旅の笑顔あふれる思い出に！',
+        recommendPoint: '看板犬ロイくんと触れ合える癒やしのいちご園！太陽を浴びて実った大粒さがほのかの摘み取り体験は、日南エモ旅の笑顔あふれる思い出に！',
+        photoTip: '真っ赤に実ったいちごハウスのトンネルで、摘みたてのいちごかごや可愛い看板犬ロイくんと一緒にパシャリ！',
+        hashtags: ['#日南エモ旅', '#しばベリーいちご園', '#日南いちご狩り', '#さがほのか', '#看板犬ロイくん'],
+        imageUrl: '/assets/aistudio/image_592353f4.png',
+        order: 14,
+        mapQuery: 'しばベリーいちご園 日南市',
+        stampIcon: '🍓',
+        stampName: 'しばベリー 完熟さがほのか',
+        stampShort: '細田いちご',
+        stampColor: '#BE123C',
+        lat: 31.5585,
+        lng: 131.3200
+      },
+      {
+        id: 'minami-strawberry',
+        name: '南いちご農園（北郷）',
+        subtitle: '清流と寒暖差が育む極上甘み！多品種食べ比べ＆贅沢いちごパフェ',
+        category: '観光農園・スイーツカフェ',
+        description: '北郷町の豊かな自然と清らかな地下水で育てる大人気いちご農園。摘みたて生いちごを贅沢に使った「特製いちごパフェ」や「いちごまるごとけずり」はSNSでも大人気！',
+        jrTip: '北郷の清流で育った甘〜い朝採れ完熟いちご！あふれんばかりのいちごパフェやスイーツは、旅の疲れを一気に吹き飛ばす至福の美味しさ！',
+        recommendPoint: '北郷の清流で育った甘〜い朝採れ完熟いちご！あふれんばかりのいちごパフェやスイーツは、旅の疲れを一気に吹き飛ばす至福の美味しさ！',
+        photoTip: 'グラスからこぼれそうな完熟いちごパフェを、農園の爽やかな光をバックに真横からアップで撮影！',
+        hashtags: ['#日南エモ旅', '#南いちご農園', '#北郷スイーツ', '#いちごパフェ', '#贅沢いちご'],
+        imageUrl: '/spots/minami_strawberry_1794187292794.jpg',
+        order: 15,
+        mapQuery: '南いちご農園 日南市',
+        stampIcon: '🍨',
+        stampName: '南いちご農園 贅沢いちごパフェ',
+        stampShort: 'いちごパフェ',
+        stampColor: '#B91C1C',
+        lat: 31.6788,
+        lng: 131.3788
+      },
+      {
+        id: 'michi-kitago',
+        name: '道の駅きたごう（北郷）',
+        subtitle: '飫肥杉の温もりとスイートピーの造形美！2023年誕生の北郷新名所',
+        category: '道の駅・特産品・建築美',
+        description: '2023年秋オープンの北の玄関口。特産の飫肥杉を贅沢に使いスイートピーの花びらをイメージした曲線美の木造建築が圧巻！新鮮野菜や地元名物グルメ、遊具広場など魅力満載。',
+        jrTip: '飫肥杉の木の香りに包まれる美しい建築と、北郷の美味が勢揃い！芝生広場でのんびり過ごすのもおすすめのエモ旅新定番スポット！',
+        recommendPoint: '飫肥杉の木の香りに包まれる美しい建築と、北郷の美味が勢揃い！芝生広場でのんびり過ごすのもおすすめのエモ旅新定番スポット！',
+        photoTip: 'スイートピーをモチーフにした波打つ飫肥杉屋根のダイナミックな全景を、青空と緑の山々をバックに広角で撮影！',
+        hashtags: ['#日南エモ旅', '#道の駅きたごう', '#飫肥杉建築', '#北郷観光', '#日南ドライブ'],
+        imageUrl: '/spots/real_michi_kitago.jpg',
+        order: 16,
+        mapQuery: '道の駅きたごう 日南市',
+        stampIcon: '🪵',
+        stampName: '道の駅きたごう 飫肥杉デザイン',
+        stampShort: '道の駅きたごう',
+        stampColor: '#047857',
+        lat: 31.6768,
+        lng: 131.3758
+      },
+      {
+        id: 'nikoniko-shop',
+        name: 'にこにこショップ（東郷）',
+        subtitle: '名物「天むす」＆揚げたて「とび天」！半世紀愛される日南ソウルフード',
+        category: '名物グルメ・テイクアウト',
+        description: '東郷の風田エリアで長年親しまれる名物店。エビ天を海苔とお米で結んだ看板商品「天むす」やトビウオのすり身を揚げた「とび天」はドライブのお供に最適！',
+        jrTip: '海沿いドライブのお供に欠かせない、日南市民のソウルフード「天むす」と「とび天」！素朴で温かい手作りの味に笑顔がこぼれます。',
+        recommendPoint: '海沿いドライブのお供に欠かせない、日南市民のソウルフード「天むす」と「とび天」！素朴で温かい手作りの味に笑顔がこぼれます。',
+        photoTip: '竹皮風の包み紙から顔を出す、可愛いエビ天のしっぽがついた天むすを海やレトロな暖簾を背景にパシャリ！',
+        hashtags: ['#日南エモ旅', '#にこにこショップ', '#日南天むす', '#とび天', '#日南ソウルフード'],
+        imageUrl: '/assets/aistudio/image_78ba62d0.png',
+        order: 17,
+        mapQuery: 'にこにこショップ 日南市',
+        stampIcon: '🍙',
+        stampName: 'にこにこショップ 名物天むす',
+        stampShort: '名物天むす',
+        stampColor: '#C2410C',
+        lat: 31.6135,
+        lng: 131.4233
+      },
+      {
+        id: 'ueno-pan',
+        name: 'ウエノパン（東郷）',
+        subtitle: 'レトロ小屋の隠れ家ベーカリー！自家製カスタードの極上クリームパン',
+        category: '人気ベーカリー・パン屋',
+        description: '東郷の殿所エリアにある古民家小屋を改装したレトロ可愛いベーカリー。濃厚自家製カスタードがぎっしり詰まった「クリームパン」やお昼には完売する手作り惣菜パンが大人気！',
+        jrTip: 'どこか懐かしい木造小屋の温もりと、ずっしり詰まった至福のクリームパン！日南エモ旅の朝食やおやつにぜひ立ち寄りたい隠れ家パン屋さん！',
+        recommendPoint: 'どこか懐かしい木造小屋の温もりと、ずっしり詰まった至福のクリームパン！日南エモ旅の朝食やおやつにぜひ立ち寄りたい隠れ家パン屋さん！',
+        photoTip: 'アンティーク調の木製ショーケースや、ふっくら黄金色に焼き上がったクリームパンをレトロな看板と一緒に撮影！',
+        hashtags: ['#日南エモ旅', '#ウエノパン', '#日南パン屋', '#クリームパン', '#隠れ家ベーカリー'],
+        imageUrl: '/assets/aistudio/________-1024x682_1f88aad5.jpg',
+        order: 18,
+        mapQuery: 'ウエノパン 日南市',
+        stampIcon: '🥐',
+        stampName: 'ウエノパン 濃厚クリームパン',
+        stampShort: '極上クリームパン',
+        stampColor: '#B45309',
+        lat: 31.6303,
+        lng: 131.3767
+      },
+      {
+        id: 'michi-sakatani',
+        name: '道の駅酒谷（酒谷）',
+        subtitle: '茅葺き屋根と棚田の原風景！地元母さんの手作り名物「草だんご」',
+        category: '道の駅・郷土名物・棚田の里',
+        description: '国道222号沿い、緑豊かな山あいに佇む大きな茅葺き屋根の道の駅。天然よもぎを贅沢に使った手作りの「草だんご」は香り高くモッチモチ。日本の棚田百選「坂元棚田」の麓で手打ち棚田そばも堪能できます。',
+        jrTip: '昔話の世界のような茅葺き屋根と、出来立ての鮮やかな緑色香る草だんご！日本のふるさとの原風景に心が洗われる酒谷の癒やしスポット。',
+        recommendPoint: '昔話の世界のような茅葺き屋根と、出来立ての鮮やかな緑色香る草だんご！日本のふるさとの原風景に心が洗われる酒谷の癒やしスポット。',
+        photoTip: '立派な茅葺き屋根の建物を背景に、竹串に刺さった鮮やかな手作り草だんごを手持ちでアップ撮影！',
+        hashtags: ['#日南エモ旅', '#道の駅酒谷', '#酒谷の草だんご', '#茅葺き屋根', '#坂元棚田'],
+        imageUrl: '/spots/real_michi_sakatani_2.jpg',
+        order: 19,
+        mapQuery: '道の駅酒谷 日南市',
+        stampIcon: '🍡',
+        stampName: '道の駅酒谷 伝統草だんご',
+        stampShort: '名物草だんご',
+        stampColor: '#166534',
+        lat: 31.6417,
+        lng: 131.2662
+      },
+      {
+        id: 'orange-tei',
+        name: 'おれんじ亭（吾田・戸高）',
+        subtitle: '柑橘農園発フルーツカフェ！旬の完熟パフェ＆フルーツティー',
+        category: 'フルーツカフェ・スイーツ',
+        description: '日南市吾田・戸高エリアにある明るく開放的なフルーツカフェ。自家農園由来のこだわりフルーツを使った完熟パフェやスムージー、フルーツティーが大人気！',
+        jrTip: '自家農園や地元産の旬フルーツをふんだんに使った贅沢パフェと爽やかフルーツティー！ガラス張りの明るい店内やテラス席で味わう南国スイーツは最高のご褒美です。',
+        recommendPoint: '自家農園や地元産の旬フルーツをふんだんに使った贅沢パフェと爽やかフルーツティー！ガラス張りの明るい店内やテラス席で味わう南国スイーツは最高のご褒美です。',
+        photoTip: '明るい光が差し込む木製テーブルやテラス席で、色鮮やかなフルーツパフェとフルーツティーを並べて撮影！',
+        hashtags: ['#日南エモ旅', '#おれんじ亭', '#オレンジ亭', '#日南スイーツ', '#日南フルーツカフェ'],
+        imageUrl: '/spots/orange_tei_cafe_1794791709022.jpg',
+        order: 20,
+        mapQuery: 'おれんじ亭 日南市戸高1丁目11-4',
+        stampIcon: '🍊',
+        stampName: 'おれんじ亭 贅沢フルーツパフェ',
+        stampShort: 'おれんじ亭',
+        stampColor: '#EA580C',
+        lat: 31.6002,
+        lng: 131.3777
+      },
+      {
+        id: 'komura-memorial',
+        name: '国際交流センター小村記念館（飫肥）',
+        subtitle: '明治の名外交官・小村寿太郎の生家近くで歴史と平和を学ぶ',
+        category: '歴史・文化記念館',
+        description: '飫肥出身の偉大な外交官・小村寿太郎侯の遺品や外交史料を展示する記念館。近代日本の外交史と格調高い飫肥杉建築・日本庭園が楽しめます。',
+        jrTip: '飫肥城下町散策とセットで訪れたい知的好奇心スポット！小村寿太郎の銅像が立つ庭園と、飫肥杉を活かした格調高い和風建築は写真映えも抜群です。',
+        recommendPoint: '飫肥城下町散策とセットで訪れたい知的好奇心スポット！小村寿太郎の銅像が立つ庭園と、飫肥杉を活かした格調高い和風建築は写真映えも抜群です。',
+        photoTip: '緑の木々に囲まれた小村寿太郎の銅像や、飫肥杉が美しい和モダンな館内エントランスで記念撮影！',
+        hashtags: ['#日南エモ旅', '#小村寿太郎記念館', '#飫肥城下町', '#日南歴史散歩', '#小村寿太郎'],
+        imageUrl: '/assets/aistudio/v5KZM4Kb8OsCs0m6YiigWxmsnFlWQrqCvHkAalZb__1778_1185_46fb5d64.jpg',
+        order: 21,
+        mapQuery: '国際交流センター小村記念館 日南市',
+        stampIcon: '🏛️',
+        stampName: '小村寿太郎記念館 飫肥の偉人',
+        stampShort: '小村記念館',
+        stampColor: '#4338CA',
+        lat: 31.6274,
+        lng: 131.3524
+      },
+      {
+        id: 'nango-tropical-dome',
+        name: '南郷トロピカルドーム',
+        subtitle: '道の駅なんごう隣接！南国植物＆完熟マンゴーが実る大温室',
+        category: '植物園・南国スポット',
+        description: '道の駅なんごう裏手にある全面ガラス張りの大型植物温室。ブーゲンビリアやハイビスカス、マンゴーなど南国ならではの亜熱帯植物に出会えます！',
+        jrTip: '雨の日でも楽しめるガラス張りの南国ジャングル！青い空が透ける大温室の中で、色鮮やかなトロピカルフラワーと珍しい熱帯果実に出会えます。',
+        recommendPoint: '雨の日でも楽しめるガラス張りの南国ジャングル！青い空が透ける大温室の中で、色鮮やかなトロピカルフラワーと珍しい熱帯果実に出会えます。',
+        photoTip: 'ガラスドームのアーチ天井と青空をバックに、鮮やかなブーゲンビリアやマンゴーの木を絡めた南国ショット！',
+        hashtags: ['#日南エモ旅', '#南郷トロピカルドーム', '#トロピカルドーム', '#ジャカランダの森', '#南国植物園'],
+        imageUrl: '/spots/nango_tropical_dome_1794792271504.jpg',
+        order: 22,
+        mapQuery: '宮崎県総合農業試験場亜熱帯作物支場 トロピカルドーム',
+        stampIcon: '🌺',
+        stampName: '南郷トロピカルドーム 南国花木',
+        stampShort: 'トロピカルドーム',
+        stampColor: '#DB2777',
+        lat: 31.4982,
+        lng: 131.3775
+      },
+      {
+        id: 'inohae-valley',
+        name: '猪八重渓谷（北郷）',
+        subtitle: '250種以上の苔と五重の滝が織りなす森林セラピー基地',
+        category: '絶景渓谷・森林セラピー',
+        description: '北郷町にある九州有数の森林セラピー基地。250種以上の希少な苔と清流の遊歩道の先には優美な五重の滝が広がります。',
+        jrTip: 'マイナスイオンたっぷりの深緑の苔と清流の絶景トレッキング！木漏れ日が差し込む癒やしの森で心身ともにリフレッシュできる北郷の名勝です。',
+        recommendPoint: 'マイナスイオンたっぷりの深緑の苔と清流の絶景トレッキング！木漏れ日が差し込む癒やしの森で心身ともにリフレッシュできる北郷の名勝です。',
+        photoTip: '苔むした岩と透き通る渓流、そして五重の滝の白い水しぶきを木漏れ日と一緒に撮影！',
+        hashtags: ['#日南エモ旅', '#猪八重渓谷', '#森林セラピー', '#五重の滝', '#北郷の自然'],
+        imageUrl: '/spots/inohae_valley_1794792271537.jpg',
+        order: 23,
+        mapQuery: '猪八重渓谷 日南市北郷町',
+        stampIcon: '🌿',
+        stampName: '猪八重渓谷 苔と五重の滝',
+        stampShort: '猪八重渓谷',
+        stampColor: '#15803D',
+        lat: 31.7409,
+        lng: 131.3703
+      },
+      {
+        id: 'toi-misaki',
+        name: '都井岬（串間市）',
+        subtitle: '太平洋を一望する大草原と国天然記念物の野生馬「御崎馬」',
+        category: '海・絶景岬・野生馬',
+        description: '串間市に突き出す日南海岸国定公園の最南端の岬。国の天然記念物に指定された野生の「御崎馬」が海を望む緑の丘で暮らしています。',
+        jrTip: '青い太平洋をバックにのんびり草を食む野生の御崎馬たち！日南から海沿いを南下するエモ旅ドライブのハイライトに欠かせない感動の絶景岬です。',
+        recommendPoint: '青い太平洋をバックにのんびり草を食む野生の御崎馬たち！日南から海沿いを南下するエモ旅ドライブのハイライトに欠かせない感動の絶景岬です。',
+        photoTip: '草原の丘で海を見下ろしながら過ごす野生の御崎馬と灯台を一緒に収めるのが絶景！',
+        hashtags: ['#日南エモ旅', '#都井岬', '#御崎馬', '#串間観光', '#日南海岸最南端'],
+        imageUrl: '/spots/real_misaki_uma.jpg',
+        order: 24,
+        mapQuery: '都井岬 串間市',
+        stampIcon: '🐴',
+        stampName: '都井岬 野生の御崎馬',
+        stampShort: '都井岬御崎馬',
+        stampColor: '#0369A1',
+        lat: 31.3674,
+        lng: 131.3456
+      },
+      {
+        id: 'kojima-island',
+        name: '幸島（串間市）',
+        subtitle: '「文化」を持つニホンザルの島！海に映える神秘の小島',
+        category: '海・自然・天然記念物',
+        description: '石波海岸の沖合に浮かぶ小島。サツマイモを海水で洗って食べる「イモ洗い行動」で世界的に知られる国の天然記念物「幸島サル生息地」です。',
+        jrTip: '石波海岸の白砂から目の前に浮かぶ緑の幸島！引き潮の景色や波打ち際からのフォトジェニックな海の眺望が楽しめる神秘的なネイチャースポットです。',
+        recommendPoint: '石波海岸の白砂から目の前に浮かぶ緑の幸島！引き潮の景色や波打ち際からのフォトジェニックな海の眺望が楽しめる神秘的なネイチャースポットです。',
+        photoTip: '石波海岸のビーチから幸島の全景と記念碑をフレームに入れて撮影！',
+        hashtags: ['#日南エモ旅', '#幸島', '#串間市', '#イモ洗いザル', '#石波海岸'],
+        imageUrl: '/spots/real_kojima.jpg',
+        order: 25,
+        mapQuery: '幸島 串間市',
+        stampIcon: '🐒',
+        stampName: '幸島 イモ洗いザルの島',
+        stampShort: '幸島の猿',
+        stampColor: '#0F766E',
+        lat: 31.4528,
+        lng: 131.3761
+      },
+      {
+        id: 'obuse-falls',
+        name: '小布瀬の滝（酒谷）',
+        subtitle: '落差23mの清らかな直瀑！照葉樹林と苔に抱かれた酒谷の秘境',
+        category: '絶景滝・秘境自然',
+        description: '日南市酒谷地区の山あいにひっそりと佇む落差23mの美しい直瀑。深い緑の照葉樹林と苔むした岩壁が織りなす知る人ぞ知る日南の秘境です。',
+        jrTip: '道の駅酒谷から足を延ばして訪れたい、清涼感あふれる秘密の名瀑！深い緑に囲まれた滝壺の透明なエメラルド色の水面に癒やされます。',
+        recommendPoint: '道の駅酒谷から足を延ばして訪れたい、清涼感あふれる秘密の名瀑！深い緑に囲まれた滝壺の透明なエメラルド色の水面に癒やされます。',
+        photoTip: '展望スペースから岩壁を一筋に流れ落ちる23mの滝と滝壺を縦構図でダイナミックに撮影！',
+        hashtags: ['#日南エモ旅', '#小布瀬の滝', '#酒谷観光', '#日南の秘境', '#滝巡り'],
+        imageUrl: '/spots/real_obuse_falls.jpg',
+        order: 26,
+        mapQuery: '小布瀬の滝 日南市酒谷',
+        stampIcon: '🌊',
+        stampName: '小布瀬の滝 酒谷の秘境',
+        stampShort: '小布瀬の滝',
+        stampColor: '#047857',
+        lat: 31.6375,
+        lng: 131.2463
+      },
+      {
+        id: 'iruka-land',
+        name: '志布志湾大黒イルカランド（串間市・志布志エリア）',
+        subtitle: '迫力のイルカショーやエサやり＆ふれあいが楽しめる海辺のレジャー施設',
+        category: '海・マリン・体験スポット',
+        description: '宮崎県串間市と鹿児島県志布志市の県境・志布志湾沿いにある体験型マリンパーク！青い海をバックにダイナミックなジャンプを繰り広げるイルカショーやエサやり・タッチ体験が楽しめます。',
+        jrTip: '青い志布志湾を背景に跳び上がるイルカたちの大迫力ショー！イルカやペンギンたちと至近距離でふれあえる海辺の定番スポットです。',
+        recommendPoint: '青い志布志湾を背景に跳び上がるイルカたちの大迫力ショー！イルカやペンギンたちと至近距離でふれあえる海辺の定番スポットです。',
+        photoTip: '海の青さとプールが一体に見える観覧席から、イルカが空高くジャンプした瞬間を連写で撮影！',
+        hashtags: ['#日南エモ旅', '#志布志湾大黒イルカランド', '#イルカランド', '#イルカショー', '#串間志布志ドライブ'],
+        imageUrl: '/spots/shibushi_iruka_land_1795998038018.jpg',
+        order: 27,
+        mapQuery: '志布志湾大黒イルカランド 宮崎県串間市高松1481-3',
+        stampIcon: '🐬',
+        stampName: 'イルカランド 海辺のイルカショー',
+        stampShort: 'イルカランド',
+        stampColor: '#0369A1',
+        lat: 31.4602,
+        lng: 131.1613
+      },
+      {
+        id: 'yowara-jingu',
+        name: '榎原神社（よわらじんじゃ）',
+        subtitle: '縁結びの神様＆県指定有形文化財「八ツ棟造り」の本殿と楼門',
+        category: 'パワースポット・歴史神社',
+        description: '1658年に飫肥藩主・伊東祐久が鵜戸神宮の分霊を勧請して創建した歴史ある神社。宮崎県内唯一とされる「八ツ棟造り」の本殿や重厚な楼門・鐘楼など神仏習合の面影が残り、古くから「縁結びの神様」として親しまれています。',
+        jrTip: '緑豊かな南郷の山あいに佇む荘厳な楼門と県指定文化財の本殿！静かな境内で良縁や学業成就を祈願できる、日南屈指の癒やしパワースポットです。',
+        recommendPoint: '緑豊かな南郷の山あいに佇む荘厳な楼門と県指定文化財の本殿！静かな境内で良縁や学業成就を祈願できる、日南屈指の癒やしパワースポットです。',
+        photoTip: '苔むした石灯籠と石段の奥にそびえる重厚な木造楼門を、見上げるアングルで撮影すると圧巻の迫力！',
+        hashtags: ['#日南エモ旅', '#榎原神社', '#縁結び神社', '#南郷観光', '#日南パワースポット'],
+        imageUrl: '/spots/yowara_shrine_nichinan_1795998866953.jpg',
+        order: 28,
+        mapQuery: '榎原神社 日南市南郷町',
+        stampIcon: '⛩️',
+        stampName: '榎原神社 縁結び・楼門',
+        stampShort: '榎原神社',
+        stampColor: '#166534',
+        lat: 31.5384,
+        lng: 131.3018
+      },
+      {
+        id: 'kushima-jingu',
+        name: '串間神社（くしまじんじゃ）',
+        subtitle: '山幸彦を祀る古社！拝殿の野菜彫刻＆多彩な御朱印が人気',
+        category: '歴史神社・パワースポット',
+        description: '「十三所大明神」とも呼ばれた串間市を代表する古社。山幸彦（彦火火出見尊）を主祭神とし、五穀豊穣を象徴する拝殿柱のユニークな「野菜の彫刻」や、都井岬の御崎馬などを描いたカラフルで丁寧な御朱印が参拝者に大人気です。',
+        jrTip: '大きな楠や杉に囲まれた静寂の古社！拝殿の柱に刻まれた珍しい野菜の彫刻を探したり、串間ならではの可愛い御朱印をいただくのも楽しみの一つです。',
+        recommendPoint: '大きな楠や杉に囲まれた静寂の古社！拝殿の柱に刻まれた珍しい野菜の彫刻を探したり、串間ならではの可愛い御朱印をいただくのも楽しみの一つです。',
+        photoTip: '歴史ある木造拝殿と石鳥居、木漏れ日が差し込む緑豊かな参道を一緒にフレームに収めて！',
+        hashtags: ['#日南エモ旅', '#串間神社', '#串間観光', '#御朱印巡り', '#山幸彦'],
+        imageUrl: '/spots/kushima_shrine_miyazaki_1795998867410.jpg',
+        order: 29,
+        mapQuery: '串間神社 宮崎県串間市',
+        stampIcon: '⛩️',
+        stampName: '串間神社 山幸彦・御朱印',
+        stampShort: '串間神社',
+        stampColor: '#047857',
+        lat: 31.4859,
+        lng: 131.2450
+      },
+      {
+        id: 'komamiya-jingu',
+        name: '駒宮神社（こまみやじんじゃ）',
+        subtitle: '神武天皇のふるさと＆「シャンシャン馬」発祥の伝説スポット',
+        category: '歴史神社・神話スポット',
+        description: '初代・神武天皇が幼少期を過ごした「少宮趾」と伝わる古社。社殿横には神武天皇と愛馬「龍石」の石像が寄り添い、本殿裏の巨大な一枚岩の洞窟「御鉾の窟跡」や、伝統行事「シャンシャン馬」発祥の地としても知られます。',
+        jrTip: '日南の伝統「シャンシャン馬」ゆかりの神聖な神社！神武天皇と愛馬の石像や本殿背後にそびえる迫力の岩壁など、神話ロマンあふれる見どころ満載です。',
+        recommendPoint: '日南の伝統「シャンシャン馬」ゆかりの神聖な神社！神武天皇と愛馬の石像や本殿背後にそびえる迫力の岩壁など、神話ロマンあふれる見どころ満載です。',
+        photoTip: '朱色の鳥居と石段、そして社殿背後にそびえる神聖な大岩壁を一緒に写すと神秘的な1枚に！',
+        hashtags: ['#日南エモ旅', '#駒宮神社', '#シャンシャン馬', '#神武天皇', '#日南神話'],
+        imageUrl: '/spots/komamiya_shrine_nichinan_1795998868228.jpg',
+        order: 30,
+        mapQuery: '駒宮神社 日南市平山',
+        stampIcon: '🐎',
+        stampName: '駒宮神社 シャンシャン馬発祥',
+        stampShort: '駒宮神社',
+        stampColor: '#B91C1C',
+        lat: 31.6013,
+        lng: 131.4119
       }
     ];
 
@@ -688,6 +1112,27 @@
     let userLocation = null;
     let locationStatus = 'idle';
     let sortMode = 'distance';
+    let standaloneSearchQuery = '';
+
+    function handleStandaloneSearch(val) {
+      standaloneSearchQuery = val || '';
+      renderSpotsList();
+    }
+
+    function toggleStandaloneQuickTag(tag) {
+      const next = standaloneSearchQuery.trim() === tag ? '' : tag;
+      standaloneSearchQuery = next;
+      const inputEl = document.getElementById('standalone-spot-search');
+      if (inputEl) inputEl.value = next;
+      renderSpotsList();
+    }
+
+    function clearStandaloneSearch() {
+      standaloneSearchQuery = '';
+      const inputEl = document.getElementById('standalone-spot-search');
+      if (inputEl) inputEl.value = '';
+      renderSpotsList();
+    }
 
     function calcDistanceKm(lat1, lon1, lat2, lon2) {
       const R = 6371;
@@ -705,10 +1150,35 @@
       return `${km.toFixed(1)}km`;
     }
 
+    let currentLocationAddress = null;
+
+    function fetchStandaloneAddress(lat, lng) {
+      fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}&zoom=16&addressdetails=1&accept-language=ja`)
+        .then(r => r.ok ? r.json() : null)
+        .then(data => {
+          if (data && data.address) {
+            const addr = data.address;
+            const parts = [
+              addr.province || addr.state,
+              addr.city || addr.town || addr.village || addr.county,
+              addr.suburb || addr.quarter || addr.neighbourhood || addr.road,
+            ].filter(Boolean);
+            currentLocationAddress = parts.length ? parts.join('') : null;
+            updateLocationUI();
+          }
+        })
+        .catch(() => {});
+    }
+
     function updateLocationUI() {
       const statusEl = document.getElementById('standalone-location-status');
       const distBtn = document.getElementById('btn-sort-dist');
       const recomBtn = document.getElementById('btn-sort-recom');
+      const detailBox = document.getElementById('standalone-location-detail');
+      const placeEl = document.getElementById('standalone-location-place');
+      const subEl = document.getElementById('standalone-location-sub');
+      const gmapEl = document.getElementById('standalone-location-gmap');
+
       if (statusEl) {
         if (locationStatus === 'loading') statusEl.innerText = '現在地を取得中...';
         else if (locationStatus === 'ready') statusEl.innerText = '現在地から近い順に表示中 (GPS取得済)';
@@ -724,6 +1194,26 @@
           recomBtn.className = 'px-2.5 py-1 rounded-lg bg-rose-500 text-white shadow-2xs';
         }
       }
+      if (detailBox && placeEl && subEl && gmapEl) {
+        if (userLocation) {
+          detailBox.classList.remove('hidden');
+          let nearest = null;
+          let bestDist = Infinity;
+          SPOTS.forEach(s => {
+            const d = calcDistanceKm(userLocation.lat, userLocation.lng, s.lat, s.lng);
+            if (d < bestDist) {
+              bestDist = d;
+              nearest = s;
+            }
+          });
+          const nearestText = nearest ? `${nearest.name} から ${formatDist(bestDist)}` : '';
+          placeEl.innerText = currentLocationAddress || nearestText || `${userLocation.lat.toFixed(4)}, ${userLocation.lng.toFixed(4)}`;
+          subEl.innerText = `${currentLocationAddress && nearestText ? nearestText + ' ' : ''}(${userLocation.lat.toFixed(4)}, ${userLocation.lng.toFixed(4)})`;
+          gmapEl.href = `https://www.google.com/maps/search/?api=1&query=${userLocation.lat},${userLocation.lng}`;
+        } else {
+          detailBox.classList.add('hidden');
+        }
+      }
     }
 
     function requestStandaloneLocation() {
@@ -737,9 +1227,11 @@
       navigator.geolocation.getCurrentPosition(
         pos => {
           userLocation = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+          currentLocationAddress = null;
           locationStatus = 'ready';
           sortMode = 'distance';
           updateLocationUI();
+          fetchStandaloneAddress(userLocation.lat, userLocation.lng);
           renderSpotsList();
           renderGuideList();
         },
@@ -753,9 +1245,11 @@
 
     function simulateNichinanStandalone() {
       userLocation = { lat: 31.6022, lng: 131.3783 };
+      currentLocationAddress = null;
       locationStatus = 'simulated';
       sortMode = 'distance';
       updateLocationUI();
+      fetchStandaloneAddress(userLocation.lat, userLocation.lng);
       renderSpotsList();
       renderGuideList();
     }
@@ -888,11 +1382,61 @@
         }
       });
 
-      const displaySpots = [...SPOTS];
+      let displaySpots = [...SPOTS];
       if (sortMode === 'distance' && userLocation) {
         displaySpots.sort((a, b) => (a.distanceKm ?? 99999) - (b.distanceKm ?? 99999));
       } else {
         displaySpots.sort((a, b) => a.order - b.order);
+      }
+
+      const trimmedQuery = standaloneSearchQuery.trim().toLowerCase();
+      if (trimmedQuery) {
+        const tokens = trimmedQuery.split(/[\s\u3000]+/).filter(Boolean);
+        displaySpots = displaySpots.filter(spot => {
+          const text = [
+            spot.name,
+            spot.subtitle,
+            spot.category,
+            spot.description,
+            spot.jrTip,
+            spot.recommendPoint || '',
+            spot.photoTip,
+            spot.stampName,
+            spot.stampShort,
+            spot.mapQuery || '',
+            ...(spot.hashtags || [])
+          ].join(' ').toLowerCase();
+          return tokens.every(token => text.includes(token));
+        });
+      }
+
+      const searchCountEl = document.getElementById('standalone-search-count');
+      const searchClearEl = document.getElementById('standalone-search-clear');
+      if (searchCountEl && searchClearEl) {
+        if (trimmedQuery) {
+          searchCountEl.innerText = `${displaySpots.length}件ヒット`;
+          searchCountEl.classList.remove('hidden');
+          searchClearEl.classList.remove('hidden');
+        } else {
+          searchCountEl.classList.add('hidden');
+          searchClearEl.classList.add('hidden');
+        }
+      }
+
+      if (displaySpots.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-[28px] p-8 border-2 border-dashed border-pink-200 text-center space-y-3">
+            <div class="text-3xl">🔍</div>
+            <div class="space-y-1">
+              <p class="font-black text-slate-700 text-sm sm:text-base">該当するスポットが見つかりませんでした</p>
+              <p class="text-xs text-slate-400 font-medium">キーワードを変えて検索してみてください</p>
+            </div>
+            <button type="button" onclick="clearStandaloneSearch()" class="px-4 py-2 rounded-full bg-rose-400 hover:bg-rose-500 text-white text-xs font-black shadow-xs">
+              検索をリセット
+            </button>
+          </div>
+        `;
+        return;
       }
 
       displaySpots.forEach(spot => {
@@ -905,7 +1449,12 @@
         }`;
         card.innerHTML = `
           <div class="relative h-48 sm:h-52 w-full overflow-hidden">
-            <img src="${spot.imageUrl}" alt="${spot.name}" class="w-full h-full object-cover" />
+            ${spot.imageFit === 'contain' ? `
+              <img src="${spot.imageUrl}" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover scale-110 blur-md brightness-75" />
+              <img src="${spot.imageUrl}" alt="${spot.name}" class="relative w-full h-full object-contain" />
+            ` : `
+              <img src="${spot.imageUrl}" alt="${spot.name}" class="w-full h-full object-cover" />
+            `}
             <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent"></div>
             <div class="absolute top-3.5 left-3.5 flex flex-wrap items-center gap-1.5 max-w-[70%]">
               <span class="px-3 py-1 rounded-full text-[11px] font-black bg-white/95 text-slate-700 shadow-xs border border-pink-100">📍 ${spot.category}</span>
@@ -931,7 +1480,7 @@
             <div class="p-3 rounded-2xl bg-[#FFF6F3] border border-pink-100 flex items-start gap-2.5 text-slate-700 text-xs">
               <span class="text-lg shrink-0">✨</span>
               <div>
-                <strong class="text-rose-500 font-black">日南エモ旅おすすめPoint：</strong>
+                <strong class="text-rose-500 font-black">日南・串間エモ旅おすすめPoint：</strong>
                 <span class="text-slate-600 font-medium">${spot.jrTip}</span>
               </div>
             </div>
@@ -984,14 +1533,14 @@
             </div>
             <div class="p-4 rounded-2xl bg-[#FFF8F6] border border-pink-100 text-left opacity-80">
               <div class="flex items-center justify-between border-b border-pink-100 pb-2 mb-2">
-                <span class="text-xs font-black text-rose-400">🛍️ NICHINAN 1,000 YEN VOUCHER</span>
+                <span class="text-xs font-black text-rose-400">🛍️ NICHINAN & KUSHIMA 1,000 YEN VOUCHER</span>
                 <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-pink-100 text-rose-400">LOCKED</span>
               </div>
               <div class="flex items-baseline gap-2">
                 <span class="text-2xl font-black text-slate-400 font-mono">¥1,000</span>
-                <span class="text-xs font-black text-slate-600">日南のお店で使える商品券（1回限り）</span>
+                <span class="text-xs font-black text-slate-600">日南・串間のお店で使える商品券（1回限り）</span>
               </div>
-              <p class="text-[11px] text-slate-400 mt-1 font-medium leading-relaxed">油津商店街のカフェスイーツ、飫肥城下町グルメ、お土産など、好きなお店で1,000円引きとして使えるよ♡</p>
+              <p class="text-[11px] text-slate-400 mt-1 font-medium leading-relaxed">油津商店街のカフェスイーツ、飫肥城下町グルメ、串間市のショップ・グルメ・お土産など、日南市・串間市の好きなお店で1,000円引きとして使えるよ♡</p>
             </div>
             <button onclick="switchTab('home')" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-rose-400 via-pink-400 to-amber-300 text-white text-xs sm:text-sm font-black shadow-md shadow-pink-200">
               スタンプを集めに行く →
@@ -1004,7 +1553,7 @@
             <div class="flex items-center justify-between border-b border-white/30 pb-3 mb-3">
               <div class="flex items-center gap-2">
                 <span class="text-2xl">🛍️</span>
-                <span class="text-xs font-black text-white">日南市商店街＆グルメ応援・高校生エモ旅特典</span>
+                <span class="text-xs font-black text-white">日南市・串間市 商店街＆グルメ応援・エモ旅特典</span>
               </div>
               <span class="px-3 py-1 rounded-full bg-white text-rose-500 text-xs font-black shadow-xs">利用可能 ♡</span>
             </div>
@@ -1016,8 +1565,8 @@
                 <span class="text-4xl font-black font-mono tracking-tight text-slate-800">1,000</span>
                 <span class="text-xs font-black px-2 py-0.5 rounded-full bg-rose-50 text-rose-500 border border-pink-200">分 商品券</span>
               </div>
-              <p class="text-xs font-black text-slate-700">日南のお店で使える商品券 1,000円分</p>
-              <p class="text-[11px] text-slate-500 font-medium mt-0.5">油津商店街・飫肥城下町・カフェ・グルメ・お土産店のお会計で使えます♡</p>
+              <p class="text-xs font-black text-slate-700">日南・串間のお店で使える商品券 1,000円分</p>
+              <p class="text-[11px] text-slate-500 font-medium mt-0.5">日南市（油津・飫肥・南郷・北郷）・串間市のカフェ・グルメ・お土産店で使えます♡</p>
             </div>
 
             <div class="bg-black/15 backdrop-blur-md rounded-2xl p-3.5 grid grid-cols-2 gap-2 text-xs border border-white/20 mb-4">
@@ -1027,7 +1576,7 @@
               </div>
               <div>
                 <span class="text-[10px] text-pink-200 block font-bold">利用条件</span>
-                <span class="font-black text-sm">日南市内対象店舗（1会計1,000円引）</span>
+                <span class="font-black text-sm">日南市・串間市内対象店舗（1会計1,000円引）</span>
               </div>
             </div>
             <button onclick="openDriverModal()" class="w-full py-4 rounded-2xl bg-white hover:bg-pink-50 text-rose-500 font-black text-sm sm:text-base shadow-lg active:scale-95 transition-all">
@@ -1043,7 +1592,7 @@
               <span class="text-[8px] font-bold">使用済み</span>
             </div>
             <h3 class="text-lg font-black text-slate-700">商品券はご利用済みです♡</h3>
-            <p class="text-xs text-slate-400 font-medium">日南のお店でお買物やグルメを楽しんでくれてありがとう！美味しい思い出や素敵な買い物はできたかな？🛍️✨</p>
+            <p class="text-xs text-slate-400 font-medium">日南・串間のお店でお買物やグルメを楽しんでくれてありがとう！美味しい思い出や素敵な買い物はできたかな？🛍️✨</p>
             <button onclick="resetData()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-rose-400 via-pink-400 to-amber-300 text-white text-xs font-black shadow-md shadow-pink-200">
               ↺ もう一度最初から巡る（スタンプ・商品券をリセット）
             </button>
@@ -1085,7 +1634,7 @@
           <div class="p-3 rounded-2xl bg-[#FFF6F3] border border-pink-100 text-slate-700 text-xs flex items-start gap-2">
             <span class="text-base shrink-0">✨</span>
             <div>
-              <strong class="font-black text-rose-500 block mb-0.5">日南エモ旅おすすめPoint：</strong>
+              <strong class="font-black text-rose-500 block mb-0.5">日南・串間エモ旅おすすめPoint：</strong>
               <span class="text-slate-600 font-medium">${spot.jrTip}</span>
             </div>
           </div>
@@ -1139,6 +1688,12 @@
         span.innerText = tag;
         tagContainer.appendChild(span);
       });
+
+      const xLink = document.getElementById('modal-open-x-link');
+      if (xLink) {
+        const spotTitle = spot.name.split('（')[0].split('(')[0];
+        xLink.href = `https://x.com/intent/tweet?text=${encodeURIComponent(`${spotTitle} ${spot.hashtags.join(' ')}`)}`;
+      }
 
       currentPreviewUrl = '';
       document.getElementById('modal-file-input').value = '';
@@ -1244,7 +1799,7 @@
         saveState();
         renderApp();
         closeDriverModal();
-        alert('お会計で1,000円分商品券のご利用が完了しました。日南のお店をご利用いただきありがとうございました！🛍️✨');
+        alert('お会計で1,000円分商品券のご利用が完了しました。日南・串間のお店をご利用いただきありがとうございました！🛍️✨');
       }
     }
 

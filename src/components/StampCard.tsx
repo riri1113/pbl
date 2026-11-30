@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sparkles, CheckCircle2, ArrowRight } from 'lucide-react';
+import { Sparkles, CheckCircle2, ArrowRight, Instagram } from 'lucide-react';
 import { Spot, StampRecord } from '../types';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -52,9 +52,38 @@ export const StampCard: React.FC<StampCardProps> = ({
           </span>
         </div>
 
-        <p className="text-xs text-slate-500 mb-4 leading-relaxed font-medium">
+        <p className="text-xs text-slate-500 mb-3 leading-relaxed font-medium">
           {t('stampCardDesc')}
         </p>
+
+        {/* Quick SNS Launch Buttons (Icon-only) */}
+        <div className="flex items-center gap-2 mb-4">
+          <a
+            id="stamp-card-instagram-btn"
+            href="https://www.instagram.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            title={t('openInstagramBtn')}
+            aria-label={t('openInstagramBtn')}
+            className="w-9 h-9 rounded-full bg-[linear-gradient(135deg,#f58529,#dd2a7b,#8134af)] hover:opacity-95 text-white flex items-center justify-center shadow-2xs active:scale-95 transition-all"
+          >
+            <Instagram className="w-4 h-4" />
+          </a>
+
+          <a
+            id="stamp-card-x-btn"
+            href={`https://x.com/intent/tweet?text=${encodeURIComponent('#日南エモ旅 #日南市 #串間市')}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={t('openXBtn')}
+            aria-label={t('openXBtn')}
+            className="w-9 h-9 rounded-full bg-slate-900 hover:bg-slate-800 text-white flex items-center justify-center shadow-2xs active:scale-95 transition-all"
+          >
+            <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-current" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+            </svg>
+          </a>
+        </div>
 
         {/* Progress bar */}
         <div className="space-y-1.5 mb-5">

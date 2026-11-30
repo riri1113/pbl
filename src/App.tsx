@@ -4,7 +4,7 @@
  */
 
 import React, { useState, useEffect, useMemo } from 'react';
-import { MapPin, RotateCw, Sparkles } from 'lucide-react';
+import { MapPin, RotateCw, Sparkles, Map as MapIcon, ExternalLink, ChevronUp, ChevronDown, Palette, Moon, Sun, Search } from 'lucide-react';
 import { Header } from './components/Header';
 import { StampCard } from './components/StampCard';
 import { SpotCard } from './components/SpotCard';
@@ -16,15 +16,24 @@ import { CelebrationModal } from './components/CelebrationModal';
 import { StampSuccessModal } from './components/StampSuccessModal';
 import { CodeExportModal } from './components/CodeExportModal';
 import { ResetConfirmModal } from './components/ResetConfirmModal';
-import { Spot, StampRecord, TicketData, TabType, Coordinates } from './types';
+import { LocationMapPanel } from './components/LocationMapPanel';
+import { ThemeModal, DEFAULT_THEME_SETTINGS, THEME_PALETTES } from './components/ThemeModal';
+import { SpotSearchBar, matchesSpotSearch } from './components/SpotSearchBar';
+import { Spot, StampRecord, TicketData, TabType, Coordinates, ThemeSettings } from './types';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
-import { getLocalizedSpots, getLocalizedSpot } from './i18n/spotsI18n';
+import { getLocalizedSpots } from './i18n/spotsI18n';
 import { sounds } from './utils/audio';
 import { triggerConfetti } from './utils/confetti';
-import { calculateDistanceKm, DEFAULT_NICHINAN_COORDS } from './utils/distance';
-
+import {
+  calculateDistanceKm,
+  DEFAULT_NICHINAN_COORDS,
+  formatDistance,
+  getNearestSpot,
+  reverseGeocodeLocation,
+} from './utils/distance';
 const STORAGE_STAMPS_KEY = 'nichinan_jr_stamps_v2';
 const STORAGE_TICKET_KEY = 'nichinan_jr_ticket_v2';
+const STORAGE_THEME_KEY = 'nichinan_kushima_theme_v1';
 const TOTAL_REQUIRED_STAMPS = 5;
 
 function generateTicketCode(): string {
@@ -46,7 +55,7 @@ function MainApp() {
     ticketCode: generateTicketCode(),
     issuedAt: new Date().toISOString(),
     amount: 1000,
-    rewardTitle: '日南のお店で使える商品券1,000円分',
+    rewardTitle: '日南・串間のお店で使える商品券1,000円分',
   });
   const [currentTab, setCurrentTab] = useState<TabType>('home');
   const [modalSpotId, setModalSpotId] = useState<string | null>(null);
@@ -56,33 +65,52 @@ function MainApp() {
   const [showCodeExportModal, setShowCodeExportModal] = useState(false);
   const [showResetModal, setShowResetModal] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<'all' | 'gourmet' | 'sightseeing' | 'sea'>('all');
+  const [searchQuery, setSearchQuery] = useState<string>('');
   const [userLocation, setUserLocation] = useState<Coordinates | null>(null);
-  const [locationStatus, setLocationStatus] = useState<'idle' | 'loading' | 'ready' | 'denied' | 'simulated'>('idle');
+  const [locationAccuracy, setLocationAccuracy] = useState<number | null>(null);
+  const [locationAddress, setLocationAddress] = useState<string | null>(null);
+  const [locationStatus, setLocationStatus] = useState<'idle' | 'loading' | 'ready' | 'denied' | 'simulated' | 'custom'>('idle');
   const [sortMode, setSortMode] = useState<'distance' | 'recommend'>('distance');
+  const [isMapOpen, setIsMapOpen] = useState<boolean>(true);
+  const [themeSettings, setThemeSettings] = useState<ThemeSettings>(DEFAULT_THEME_SETTINGS);
+  const [showThemeModal, setShowThemeModal] = useState(false);
 
   const localizedSpots = useMemo(() => getLocalizedSpots(lang), [lang]);
 
-  // Request user's real geolocation
+  // Request user's real geolocation (with standard-accuracy fallback for desktop/indoor Wi-Fi)
   const requestLocation = () => {
     if (!('geolocation' in navigator)) {
       setLocationStatus('denied');
       return;
     }
     setLocationStatus('loading');
+    const onSuccess = (pos: GeolocationPosition) => {
+      setUserLocation({
+        lat: pos.coords.latitude,
+        lng: pos.coords.longitude,
+      });
+      setLocationAccuracy(Math.round(pos.coords.accuracy));
+      setLocationStatus('ready');
+      setSortMode('distance');
+    };
     navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        setUserLocation({
-          lat: pos.coords.latitude,
-          lng: pos.coords.longitude,
-        });
-        setLocationStatus('ready');
-        setSortMode('distance');
-      },
+      onSuccess,
       (err) => {
-        console.warn('Geolocation unavailable:', err);
+        if (err.code !== err.PERMISSION_DENIED) {
+          navigator.geolocation.getCurrentPosition(
+            onSuccess,
+            (fallbackErr) => {
+              console.warn('Geolocation unavailable:', fallbackErr);
+              setLocationStatus('denied');
+            },
+            { enableHighAccuracy: false, timeout: 10000, maximumAge: 120000 }
+          );
+          return;
+        }
+        console.warn('Geolocation denied:', err);
         setLocationStatus('denied');
       },
-      { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 }
+      { enableHighAccuracy: true, timeout: 6000, maximumAge: 60000 }
     );
   };
 
@@ -91,13 +119,66 @@ function MainApp() {
     requestLocation();
   }, []);
 
+  // Keep live position updated once geolocation permission is granted
+  useEffect(() => {
+    if (locationStatus !== 'ready' || !('geolocation' in navigator)) return;
+    const watchId = navigator.geolocation.watchPosition(
+      (pos) => {
+        setUserLocation({
+          lat: pos.coords.latitude,
+          lng: pos.coords.longitude,
+        });
+        setLocationAccuracy(Math.round(pos.coords.accuracy));
+      },
+      () => {
+        // ignore transient watch errors once initial fix succeeded
+      },
+      { enableHighAccuracy: true, maximumAge: 15000, timeout: 15000 }
+    );
+    return () => {
+      navigator.geolocation.clearWatch(watchId);
+    };
+  }, [locationStatus]);
+
+  // Reverse geocode whenever userLocation or language changes
+  useEffect(() => {
+    if (!userLocation) {
+      setLocationAddress(null);
+      return;
+    }
+    let cancelled = false;
+    reverseGeocodeLocation(userLocation.lat, userLocation.lng, lang).then((addr) => {
+      if (!cancelled) {
+        setLocationAddress(addr);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [userLocation?.lat, userLocation?.lng, lang]);
+
   // Simulate location in Nichinan City center (Nichinan Station) for testing
   const handleSimulateNichinan = () => {
     sounds.playClick();
     setUserLocation(DEFAULT_NICHINAN_COORDS);
+    setLocationAccuracy(null);
     setLocationStatus('simulated');
     setSortMode('distance');
   };
+
+  // Set custom location by tapping map
+  const handleSetCustomLocation = (coords: Coordinates) => {
+    sounds.playClick();
+    setUserLocation(coords);
+    setLocationAccuracy(null);
+    setLocationStatus('custom');
+    setSortMode('distance');
+  };
+
+  const nearestSpotInfo = useMemo(() => {
+    if (!userLocation) return null;
+    return getNearestSpot(userLocation.lat, userLocation.lng, localizedSpots);
+  }, [userLocation, localizedSpots]);
 
   // Calculate distance for each spot based on current user location
   const spotsWithDistance = useMemo<Spot[]>(() => {
@@ -138,10 +219,35 @@ function MainApp() {
       if (savedTicket) {
         setTicket(JSON.parse(savedTicket));
       }
+      const savedTheme = localStorage.getItem(STORAGE_THEME_KEY);
+      if (savedTheme) {
+        setThemeSettings({ ...DEFAULT_THEME_SETTINGS, ...JSON.parse(savedTheme) });
+      }
     } catch {
       // localStorage fallback
     }
   }, []);
+
+  // Sync theme attributes to <html> so CSS variables apply cleanly across the whole app & modals
+  useEffect(() => {
+    const root = document.documentElement;
+    root.setAttribute('data-theme-color', themeSettings.colorId);
+    root.setAttribute('data-bg-tone', themeSettings.bgTone);
+    root.setAttribute('data-fill-style', themeSettings.fillStyle);
+  }, [themeSettings]);
+
+  const updateThemeSettings = (next: ThemeSettings) => {
+    setThemeSettings(next);
+    try {
+      localStorage.setItem(STORAGE_THEME_KEY, JSON.stringify(next));
+    } catch {
+      // ignore
+    }
+  };
+
+  const resetThemeSettings = () => {
+    updateThemeSettings(DEFAULT_THEME_SETTINGS);
+  };
 
   // Save changes to localStorage
   const saveStamps = (newStamps: StampRecord[]) => {
@@ -185,7 +291,7 @@ function MainApp() {
       ticketCode: generateTicketCode(),
       issuedAt: new Date().toISOString(),
       amount: 1000,
-      rewardTitle: '日南のお店で使える商品券1,000円分',
+      rewardTitle: '日南・串間のお店で使える商品券1,000円分',
     };
     saveStamps([]);
     saveTicket(newTicket);
@@ -249,9 +355,435 @@ function MainApp() {
     saveTicket(usedTicket);
   };
 
+  const stampSection = (
+    <StampCard
+      key="stamp-section"
+      stamps={stamps}
+      spots={sortedSpots}
+      totalRequired={TOTAL_REQUIRED_STAMPS}
+      onNavigateTicket={() => setCurrentTab('ticket')}
+      onSelectSpot={(spot) => setModalSpotId(spot.id)}
+      onQuickDemoAdd={handleQuickDemoAdd}
+    />
+  );
+
+  const mapSection = (
+    <div key="map-section" className="p-3 sm:p-4 rounded-2xl bg-white border border-pink-100 shadow-2xs space-y-3">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+        <div className="flex items-center gap-1.5 text-xs font-black text-slate-700">
+          <MapPin className="w-4 h-4 text-rose-500 fill-rose-100 shrink-0" />
+          {locationStatus === 'loading' && (
+            <span className="text-slate-500 animate-pulse">{t('locationStatusLocating')}</span>
+          )}
+          {locationStatus === 'ready' && (
+            <span className="text-rose-600 flex items-center gap-1.5">
+              <span>{t('locationStatusActive')}</span>
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping inline-block" />
+            </span>
+          )}
+          {locationStatus === 'simulated' && (
+            <span className="text-rose-600 font-bold">{t('locationStatusSimulated')}</span>
+          )}
+          {locationStatus === 'custom' && (
+            <span className="text-rose-600 font-bold">{t('locationSimulatedCustom')}</span>
+          )}
+          {(locationStatus === 'denied' || locationStatus === 'idle') && (
+            <span className="text-slate-500 font-medium">{t('locationStatusDenied')}</span>
+          )}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-1.5 self-end sm:self-auto shrink-0">
+          {/* Toggle: Nearest First vs Recommended */}
+          <div className="flex items-center p-0.5 rounded-xl bg-pink-50/80 border border-pink-100 text-[11px] font-black">
+            <button
+              type="button"
+              onClick={() => {
+                sounds.playClick();
+                if (!userLocation) requestLocation();
+                setSortMode('distance');
+              }}
+              className={`px-2.5 py-1 rounded-lg transition-all flex items-center gap-1 ${
+                sortMode === 'distance'
+                  ? 'bg-rose-500 text-white shadow-2xs'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              <MapPin className="w-3 h-3" />
+              <span>{t('sortModeDistance')}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                sounds.playClick();
+                setSortMode('recommend');
+              }}
+              className={`px-2.5 py-1 rounded-lg transition-all flex items-center gap-1 ${
+                sortMode === 'recommend'
+                  ? 'bg-rose-500 text-white shadow-2xs'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              <Sparkles className="w-3 h-3" />
+              <span>{t('sortModeRecommend')}</span>
+            </button>
+          </div>
+
+          {/* Location Action buttons */}
+          {locationStatus === 'ready' ? (
+            <button
+              type="button"
+              onClick={() => {
+                sounds.playClick();
+                requestLocation();
+              }}
+              title={t('refreshLocationBtn')}
+              className="p-1.5 rounded-xl text-slate-500 hover:text-rose-500 hover:bg-pink-50 transition-colors"
+            >
+              <RotateCw className="w-3.5 h-3.5" />
+            </button>
+          ) : (
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={requestLocation}
+                className="px-2 py-1 rounded-lg text-[10px] font-black bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 active:scale-95 transition-all"
+              >
+                {t('refreshLocationBtn')}
+              </button>
+              <button
+                type="button"
+                onClick={handleSimulateNichinan}
+                className="px-2 py-1 rounded-lg text-[10px] font-black bg-slate-50 hover:bg-slate-100 text-slate-600 border border-slate-200 active:scale-95 transition-all"
+              >
+                {t('simulateNichinanBtn')}
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Current Location Details Card (Where You Are) */}
+      {userLocation ? (
+        <div className="p-2.5 sm:p-3 rounded-xl bg-gradient-to-r from-blue-50/80 via-pink-50/40 to-amber-50/50 border border-blue-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="space-y-1 min-w-0">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-blue-600 text-white shrink-0">
+                {t('currentLocationLabel')}
+              </span>
+              <span className="text-xs sm:text-sm font-black text-slate-800 truncate">
+                {locationAddress ||
+                  (nearestSpotInfo
+                    ? t('nearestSpotHint', {
+                        spot: nearestSpotInfo.spot.name,
+                        distance: formatDistance(nearestSpotInfo.distanceKm),
+                      })
+                    : `${userLocation.lat.toFixed(4)}, ${userLocation.lng.toFixed(4)}`)}
+              </span>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-500 font-bold">
+              {locationAddress && nearestSpotInfo && (
+                <span className="text-rose-500">
+                  {t('nearestSpotHint', {
+                    spot: nearestSpotInfo.spot.name,
+                    distance: formatDistance(nearestSpotInfo.distanceKm),
+                  })}
+                </span>
+              )}
+              <span className="text-[10px] text-slate-400 font-mono">
+                ({userLocation.lat.toFixed(4)}, {userLocation.lng.toFixed(4)})
+              </span>
+              {locationAccuracy !== null && locationStatus === 'ready' && (
+                <span className="px-1.5 py-0.5 rounded-md bg-white/80 border border-blue-100 text-[10px] text-blue-600 font-bold">
+                  {t('accuracyLabel', { meters: locationAccuracy })}
+                </span>
+              )}
+            </div>
+          </div>
+
+          <div className="flex items-center gap-1.5 shrink-0">
+            <a
+              href={`https://www.google.com/maps/search/?api=1&query=${userLocation.lat},${userLocation.lng}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-2.5 py-1.5 rounded-xl bg-white hover:bg-blue-50 text-blue-700 border border-blue-200 text-[11px] font-black flex items-center gap-1 shadow-2xs active:scale-95 transition-all"
+            >
+              <ExternalLink className="w-3 h-3" />
+              <span>{t('openCurrentInGoogleMaps')}</span>
+            </a>
+            <button
+              type="button"
+              onClick={() => {
+                sounds.playClick();
+                setIsMapOpen((prev) => !prev);
+              }}
+              className="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-[11px] font-black flex items-center gap-1 active:scale-95 transition-all"
+            >
+              <MapIcon className="w-3 h-3" />
+              <span>{isMapOpen ? t('toggleMapHide') : t('toggleMapShow')}</span>
+              {isMapOpen ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
+            </button>
+          </div>
+        </div>
+      ) : (
+        <div className="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-amber-900">
+          <span className="font-bold leading-relaxed">{t('locationDeniedMapHint')}</span>
+          <button
+            type="button"
+            onClick={() => {
+              sounds.playClick();
+              setIsMapOpen((prev) => !prev);
+            }}
+            className="px-2.5 py-1.5 rounded-xl bg-white hover:bg-amber-100 text-amber-800 border border-amber-200 text-[11px] font-black flex items-center gap-1 shrink-0 self-end sm:self-auto"
+          >
+            <MapIcon className="w-3 h-3" />
+            <span>{isMapOpen ? t('toggleMapHide') : t('toggleMapShow')}</span>
+          </button>
+        </div>
+      )}
+
+      {/* Interactive Location & Spots Map */}
+      {isMapOpen && (
+        <LocationMapPanel
+          userLocation={userLocation}
+          accuracyMeters={locationAccuracy}
+          spots={sortedSpots}
+          stamps={stamps}
+          onSelectSpotModal={(targetSpot) => setModalSpotId(targetSpot.id)}
+          onSetCustomLocation={handleSetCustomLocation}
+        />
+      )}
+    </div>
+  );
+
+  const spotsSection = (
+    <div key="spots-section" className="space-y-4">
+      {/* Spots list section header with inline layout switcher + category filters */}
+      <div className="space-y-3 pt-1">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <span className="w-2.5 h-6 rounded-full bg-gradient-to-b from-rose-400 to-pink-400" />
+            <h3 className="font-black text-slate-800 text-base sm:text-lg">
+              {t('spotsListTitle', { count: sortedSpots.length })}
+            </h3>
+          </div>
+          <span className="text-xs text-rose-400 font-black">
+            {t('stampsAcquired', { count: stamps.length, total: sortedSpots.length })}
+          </span>
+        </div>
+
+        {/* Search Bar */}
+        <SpotSearchBar
+          id="home-spot-search"
+          value={searchQuery}
+          onChange={setSearchQuery}
+          resultCount={
+            sortedSpots.filter((spot) => {
+              if (!matchesSpotSearch(spot, searchQuery)) return false;
+              if (selectedCategory === 'all') return true;
+              if (selectedCategory === 'gourmet') {
+                return (
+                  spot.id === 'aburatsu-coffee' ||
+                  spot.id === 'bibinya' ||
+                  spot.id === 'obiten-kura' ||
+                  spot.id === 'kanetomo-cafe' ||
+                  spot.id === 'shiba-berry' ||
+                  spot.id === 'minami-strawberry' ||
+                  spot.id === 'nikoniko-shop' ||
+                  spot.id === 'ueno-pan' ||
+                  spot.id === 'orange-tei'
+                );
+              }
+              if (selectedCategory === 'sightseeing') {
+                return (
+                  spot.id === 'udo-jingu' ||
+                  spot.id === 'sunmesse' ||
+                  spot.id === 'obi-castle' ||
+                  spot.id === 'aburatsu-shotengai' ||
+                  spot.id === 'aburatsu-redbrick' ||
+                  spot.id === 'michi-kitago' ||
+                  spot.id === 'michi-sakatani' ||
+                  spot.id === 'komura-memorial' ||
+                  spot.id === 'nango-tropical-dome' ||
+                  spot.id === 'inohae-valley' ||
+                  spot.id === 'obuse-falls' ||
+                  spot.id === 'yowara-jingu' ||
+                  spot.id === 'kushima-jingu' ||
+                  spot.id === 'komamiya-jingu'
+                );
+              }
+              if (selectedCategory === 'sea') {
+                return (
+                  spot.id === 'michi-no-eki-nango' ||
+                  spot.id === 'sakaematsu-beach' ||
+                  spot.id === 'futo-beach' ||
+                  spot.id === 'futo-totoro' ||
+                  spot.id === 'toi-misaki' ||
+                  spot.id === 'kojima-island' ||
+                  spot.id === 'iruka-land'
+                );
+              }
+              return true;
+            }).length
+          }
+        />
+
+        {/* Category Filter Pills */}
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs no-scrollbar">
+          <button
+            onClick={() => {
+              sounds.playClick();
+              setSelectedCategory('all');
+            }}
+            className={`px-3.5 py-1.5 rounded-full font-black transition-all shrink-0 ${
+              selectedCategory === 'all'
+                ? 'bg-rose-400 text-white shadow-xs'
+                : 'bg-white text-slate-600 border border-pink-100 hover:bg-pink-50'
+            }`}
+          >
+            {t('categoryAll', { count: sortedSpots.length })}
+          </button>
+          <button
+            onClick={() => {
+              sounds.playClick();
+              setSelectedCategory('gourmet');
+            }}
+            className={`px-3.5 py-1.5 rounded-full font-black transition-all shrink-0 flex items-center gap-1 ${
+              selectedCategory === 'gourmet'
+                ? 'bg-rose-400 text-white shadow-xs'
+                : 'bg-white text-slate-600 border border-pink-100 hover:bg-pink-50'
+            }`}
+          >
+            {t('categoryGourmet')}
+          </button>
+          <button
+            onClick={() => {
+              sounds.playClick();
+              setSelectedCategory('sightseeing');
+            }}
+            className={`px-3.5 py-1.5 rounded-full font-black transition-all shrink-0 flex items-center gap-1 ${
+              selectedCategory === 'sightseeing'
+                ? 'bg-rose-400 text-white shadow-xs'
+                : 'bg-white text-slate-600 border border-pink-100 hover:bg-pink-50'
+            }`}
+          >
+            {t('categorySightseeing')}
+          </button>
+          <button
+            onClick={() => {
+              sounds.playClick();
+              setSelectedCategory('sea');
+            }}
+            className={`px-3.5 py-1.5 rounded-full font-black transition-all shrink-0 flex items-center gap-1 ${
+              selectedCategory === 'sea'
+                ? 'bg-rose-400 text-white shadow-xs'
+                : 'bg-white text-slate-600 border border-pink-100 hover:bg-pink-50'
+            }`}
+          >
+            {t('categorySea')}
+          </button>
+        </div>
+      </div>
+
+      {/* List of Spot Cards filtered */}
+      <div className="space-y-4">
+        {(() => {
+          const filteredHomeSpots = sortedSpots.filter((spot) => {
+            if (!matchesSpotSearch(spot, searchQuery)) return false;
+            if (selectedCategory === 'all') return true;
+            if (selectedCategory === 'gourmet') {
+              return (
+                spot.id === 'aburatsu-coffee' ||
+                spot.id === 'bibinya' ||
+                spot.id === 'obiten-kura' ||
+                spot.id === 'kanetomo-cafe' ||
+                spot.id === 'shiba-berry' ||
+                spot.id === 'minami-strawberry' ||
+                spot.id === 'nikoniko-shop' ||
+                spot.id === 'ueno-pan' ||
+                spot.id === 'orange-tei'
+              );
+            }
+            if (selectedCategory === 'sightseeing') {
+              return (
+                spot.id === 'udo-jingu' ||
+                spot.id === 'sunmesse' ||
+                spot.id === 'obi-castle' ||
+                spot.id === 'aburatsu-shotengai' ||
+                spot.id === 'aburatsu-redbrick' ||
+                spot.id === 'michi-kitago' ||
+                spot.id === 'michi-sakatani' ||
+                spot.id === 'komura-memorial' ||
+                spot.id === 'nango-tropical-dome' ||
+                spot.id === 'inohae-valley' ||
+                spot.id === 'obuse-falls' ||
+                spot.id === 'yowara-jingu' ||
+                spot.id === 'kushima-jingu' ||
+                spot.id === 'komamiya-jingu'
+              );
+            }
+            if (selectedCategory === 'sea') {
+              return (
+                spot.id === 'michi-no-eki-nango' ||
+                spot.id === 'sakaematsu-beach' ||
+                spot.id === 'futo-beach' ||
+                spot.id === 'futo-totoro' ||
+                spot.id === 'toi-misaki' ||
+                spot.id === 'kojima-island' ||
+                spot.id === 'iruka-land'
+              );
+            }
+            return true;
+          });
+
+          if (filteredHomeSpots.length === 0) {
+            return (
+              <div className="bg-white rounded-[28px] p-8 border-2 border-dashed border-pink-200 text-center space-y-3">
+                <div className="w-12 h-12 rounded-2xl bg-pink-50 text-rose-400 flex items-center justify-center mx-auto">
+                  <Search className="w-6 h-6" />
+                </div>
+                <div className="space-y-1">
+                  <p className="font-black text-slate-700 text-sm sm:text-base">{t('searchNoResults')}</p>
+                  <p className="text-xs text-slate-400 font-medium">{t('searchNoResultsHint')}</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    sounds.playClick();
+                    setSearchQuery('');
+                    setSelectedCategory('all');
+                  }}
+                  className="px-4 py-2 rounded-full bg-rose-400 hover:bg-rose-500 text-white text-xs font-black shadow-xs transition-all active:scale-95"
+                >
+                  {t('searchResetFilterBtn')}
+                </button>
+              </div>
+            );
+          }
+
+          return filteredHomeSpots.map((spot) => {
+            const stamp = stamps.find((s) => s.spotId === spot.id);
+            return (
+              <SpotCard
+                key={spot.id}
+                spot={spot}
+                stamp={stamp}
+                onOpenModal={(targetSpot) => setModalSpotId(targetSpot.id)}
+              />
+            );
+          });
+        })()}
+      </div>
+    </div>
+  );
+
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFF9F6] text-slate-700">
-      {/* App Header with Language Switcher */}
+    <div
+      data-theme-color={themeSettings.colorId}
+      data-bg-tone={themeSettings.bgTone}
+      data-fill-style={themeSettings.fillStyle}
+      className="min-h-screen flex flex-col theme-app-bg text-slate-700 transition-colors duration-200"
+    >
+      {/* App Header */}
       <Header
         stampCount={stamps.length}
         totalRequired={TOTAL_REQUIRED_STAMPS}
@@ -263,228 +795,88 @@ function MainApp() {
       />
 
       {/* Main Container */}
-      <main className="flex-1 max-w-2xl w-full mx-auto px-4 pt-4 pb-28 space-y-6">
+      <main className="flex-1 max-w-2xl w-full mx-auto px-4 pt-4 pb-28 space-y-5">
+        {/* Top Color & Mood Bar */}
+        <div className="p-2 sm:px-3 rounded-2xl bg-white border border-pink-100 shadow-2xs flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 px-0.5">
+            {THEME_PALETTES.map((palette) => {
+              const active = themeSettings.colorId === palette.id;
+              return (
+                <button
+                  key={palette.id}
+                  id={`quick-color-${palette.id}`}
+                  type="button"
+                  onClick={() => {
+                    sounds.playClick();
+                    updateThemeSettings({ ...themeSettings, colorId: palette.id });
+                  }}
+                  title={t(palette.labelKey)}
+                  aria-label={t(palette.labelKey)}
+                  className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-all ${
+                    active
+                      ? 'ring-2 ring-offset-2 ring-rose-500 scale-105'
+                      : 'hover:scale-110 opacity-85 hover:opacity-100'
+                  }`}
+                >
+                  <span className={`w-6 h-6 rounded-full ${palette.swatchClass} ring-1 ring-black/15 shadow-2xs`} />
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="flex items-center gap-1.5 shrink-0 ml-auto">
+            <span className="hidden sm:inline-block px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 border border-rose-200 text-[10px] font-black">
+              {t(
+                THEME_PALETTES.find((p) => p.id === themeSettings.colorId)?.labelKey ||
+                  'themeColorSakura'
+              )}
+            </span>
+            <button
+              id="quick-bg-night-toggle"
+              type="button"
+              onClick={() => {
+                sounds.playClick();
+                updateThemeSettings({
+                  ...themeSettings,
+                  bgTone: themeSettings.bgTone === 'night' ? 'pastel' : 'night',
+                });
+              }}
+              title={t('themeBgNight')}
+              aria-label={t('themeBgNight')}
+              className={`min-h-[34px] w-9 rounded-xl border flex items-center justify-center transition-all active:scale-95 ${
+                themeSettings.bgTone === 'night'
+                  ? 'bg-slate-800 border-slate-600 text-amber-300'
+                  : 'bg-pink-50/70 border-pink-100 text-slate-600 hover:text-rose-500'
+              }`}
+            >
+              {themeSettings.bgTone === 'night' ? (
+                <Sun className="w-4 h-4" />
+              ) : (
+                <Moon className="w-4 h-4" />
+              )}
+            </button>
+
+            <button
+              id="open-theme-customizer-btn"
+              type="button"
+              onClick={() => {
+                sounds.playClick();
+                setShowThemeModal(true);
+              }}
+              className="min-h-[34px] px-2.5 py-1 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-[11px] font-black flex items-center gap-1 whitespace-nowrap shrink-0 active:scale-95 transition-all"
+            >
+              <Palette className="w-3.5 h-3.5" />
+              <span>{t('themeBtn')}</span>
+            </button>
+          </div>
+        </div>
+
         {/* TAB 1: HOME & STAMPS */}
         {currentTab === 'home' && (
           <div className="space-y-5 animate-in fade-in duration-300">
-            {/* Visual Stamp Card */}
-            <StampCard
-              stamps={stamps}
-              spots={sortedSpots}
-              totalRequired={TOTAL_REQUIRED_STAMPS}
-              onNavigateTicket={() => setCurrentTab('ticket')}
-              onSelectSpot={(spot) => setModalSpotId(spot.id)}
-              onQuickDemoAdd={handleQuickDemoAdd}
-            />
-
-            {/* Location & Sorting Control Bar */}
-            <div className="p-3 sm:p-3.5 rounded-2xl bg-white border border-pink-100 shadow-2xs space-y-2.5">
-              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
-                <div className="flex items-center gap-1.5 text-xs font-black text-slate-700">
-                  <MapPin className="w-4 h-4 text-rose-500 fill-rose-100 shrink-0" />
-                  {locationStatus === 'loading' && (
-                    <span className="text-slate-500 animate-pulse">{t('locationStatusLocating')}</span>
-                  )}
-                  {locationStatus === 'ready' && (
-                    <span className="text-rose-600 flex items-center gap-1.5">
-                      <span>{t('locationStatusActive')}</span>
-                      <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping inline-block" />
-                    </span>
-                  )}
-                  {locationStatus === 'simulated' && (
-                    <span className="text-rose-600 font-bold">{t('locationStatusSimulated')}</span>
-                  )}
-                  {(locationStatus === 'denied' || locationStatus === 'idle') && (
-                    <span className="text-slate-500 font-medium">{t('locationStatusDenied')}</span>
-                  )}
-                </div>
-
-                <div className="flex items-center gap-1.5 self-end sm:self-auto shrink-0">
-                  {/* Toggle: Nearest First vs Recommended */}
-                  <div className="flex items-center p-0.5 rounded-xl bg-pink-50/80 border border-pink-100 text-[11px] font-black">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        sounds.playClick();
-                        if (!userLocation) requestLocation();
-                        setSortMode('distance');
-                      }}
-                      className={`px-2.5 py-1 rounded-lg transition-all flex items-center gap-1 ${
-                        sortMode === 'distance'
-                          ? 'bg-rose-500 text-white shadow-2xs'
-                          : 'text-slate-600 hover:text-slate-900'
-                      }`}
-                    >
-                      <MapPin className="w-3 h-3" />
-                      <span>{t('sortModeDistance')}</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        sounds.playClick();
-                        setSortMode('recommend');
-                      }}
-                      className={`px-2.5 py-1 rounded-lg transition-all flex items-center gap-1 ${
-                        sortMode === 'recommend'
-                          ? 'bg-rose-500 text-white shadow-2xs'
-                          : 'text-slate-600 hover:text-slate-900'
-                      }`}
-                    >
-                      <Sparkles className="w-3 h-3" />
-                      <span>{t('sortModeRecommend')}</span>
-                    </button>
-                  </div>
-
-                  {/* Location Action buttons */}
-                  {locationStatus === 'ready' ? (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        sounds.playClick();
-                        requestLocation();
-                      }}
-                      title={t('refreshLocationBtn')}
-                      className="p-1.5 rounded-xl text-slate-500 hover:text-rose-500 hover:bg-pink-50 transition-colors"
-                    >
-                      <RotateCw className="w-3.5 h-3.5" />
-                    </button>
-                  ) : (
-                    <div className="flex items-center gap-1">
-                      <button
-                        type="button"
-                        onClick={requestLocation}
-                        className="px-2 py-1 rounded-lg text-[10px] font-black bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 active:scale-95 transition-all"
-                      >
-                        {t('refreshLocationBtn')}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={handleSimulateNichinan}
-                        className="px-2 py-1 rounded-lg text-[10px] font-black bg-slate-50 hover:bg-slate-100 text-slate-600 border border-slate-200 active:scale-95 transition-all"
-                      >
-                        {t('simulateNichinanBtn')}
-                      </button>
-                    </div>
-                  )}
-                </div>
-              </div>
-            </div>
-
-            {/* Spots list section header with category filters */}
-            <div className="space-y-3 pt-1">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-6 rounded-full bg-gradient-to-b from-rose-400 to-pink-400" />
-                  <h3 className="font-black text-slate-800 text-base sm:text-lg">
-                    {t('spotsListTitle', { count: sortedSpots.length })}
-                  </h3>
-                </div>
-                <span className="text-xs text-rose-400 font-black">
-                  {t('stampsAcquired', { count: stamps.length, total: sortedSpots.length })}
-                </span>
-              </div>
-
-              {/* Category Filter Pills */}
-              <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs no-scrollbar">
-                <button
-                  onClick={() => {
-                    sounds.playClick();
-                    setSelectedCategory('all');
-                  }}
-                  className={`px-3.5 py-1.5 rounded-full font-black transition-all shrink-0 ${
-                    selectedCategory === 'all'
-                      ? 'bg-rose-400 text-white shadow-xs'
-                      : 'bg-white text-slate-600 border border-pink-100 hover:bg-pink-50'
-                  }`}
-                >
-                  {t('categoryAll', { count: sortedSpots.length })}
-                </button>
-                <button
-                  onClick={() => {
-                    sounds.playClick();
-                    setSelectedCategory('gourmet');
-                  }}
-                  className={`px-3.5 py-1.5 rounded-full font-black transition-all shrink-0 flex items-center gap-1 ${
-                    selectedCategory === 'gourmet'
-                      ? 'bg-rose-400 text-white shadow-xs'
-                      : 'bg-white text-slate-600 border border-pink-100 hover:bg-pink-50'
-                  }`}
-                >
-                  {t('categoryGourmet')}
-                </button>
-                <button
-                  onClick={() => {
-                    sounds.playClick();
-                    setSelectedCategory('sightseeing');
-                  }}
-                  className={`px-3.5 py-1.5 rounded-full font-black transition-all shrink-0 flex items-center gap-1 ${
-                    selectedCategory === 'sightseeing'
-                      ? 'bg-rose-400 text-white shadow-xs'
-                      : 'bg-white text-slate-600 border border-pink-100 hover:bg-pink-50'
-                  }`}
-                >
-                  {t('categorySightseeing')}
-                </button>
-                <button
-                  onClick={() => {
-                    sounds.playClick();
-                    setSelectedCategory('sea');
-                  }}
-                  className={`px-3.5 py-1.5 rounded-full font-black transition-all shrink-0 flex items-center gap-1 ${
-                    selectedCategory === 'sea'
-                      ? 'bg-rose-400 text-white shadow-xs'
-                      : 'bg-white text-slate-600 border border-pink-100 hover:bg-pink-50'
-                  }`}
-                >
-                  {t('categorySea')}
-                </button>
-              </div>
-            </div>
-
-            {/* List of Spot Cards filtered */}
-            <div className="space-y-4">
-              {sortedSpots
-                .filter((spot) => {
-                  if (selectedCategory === 'all') return true;
-                  if (selectedCategory === 'gourmet') {
-                    return (
-                      spot.id === 'aburatsu-coffee' ||
-                      spot.id === 'bibinya' ||
-                      spot.id === 'obiten-kura' ||
-                      spot.id === 'iina-pudding'
-                    );
-                  }
-                  if (selectedCategory === 'sightseeing') {
-                    return (
-                      spot.id === 'udo-jingu' ||
-                      spot.id === 'sunmesse' ||
-                      spot.id === 'obi-castle' ||
-                      spot.id === 'aburatsu-shotengai' ||
-                      spot.id === 'aburatsu-redbrick'
-                    );
-                  }
-                  if (selectedCategory === 'sea') {
-                    return (
-                      spot.id === 'michi-no-eki-nango' ||
-                      spot.id === 'sakaematsu-beach' ||
-                      spot.id === 'futo-beach' ||
-                      spot.id === 'futo-totoro'
-                    );
-                  }
-                  return true;
-                })
-                .map((spot) => {
-                  const stamp = stamps.find((s) => s.spotId === spot.id);
-                  return (
-                    <SpotCard
-                      key={spot.id}
-                      spot={spot}
-                      stamp={stamp}
-                      onOpenModal={(targetSpot) => setModalSpotId(targetSpot.id)}
-                    />
-                  );
-                })}
-            </div>
+            {stampSection}
+            {mapSection}
+            {spotsSection}
           </div>
         )}
 
@@ -564,6 +956,16 @@ function MainApp() {
         onClose={() => setShowResetModal(false)}
         onConfirm={handleExecuteReset}
       />
+
+      {/* Theme Color Selector Modal */}
+      {showThemeModal && (
+        <ThemeModal
+          settings={themeSettings}
+          onUpdate={updateThemeSettings}
+          onReset={resetThemeSettings}
+          onClose={() => setShowThemeModal(false)}
+        />
+      )}
 
       {/* Bottom Navigation */}
       <BottomNav

@@ -42,7 +42,7 @@ export const CelebrationModal: React.FC<CelebrationModalProps> = ({
           <div className="flex items-center justify-between text-[11px] font-black opacity-95">
             <span className="flex items-center gap-1">
               <span>🛍️</span>
-              <span>NICHINAN 1,000 YEN VOUCHER</span>
+              <span>NICHINAN & KUSHIMA 1,000 YEN VOUCHER</span>
             </span>
             <span className="bg-white/30 backdrop-blur-xs px-2.5 py-0.5 rounded-full text-[10px]">{t('activeAvailable')}</span>
           </div>

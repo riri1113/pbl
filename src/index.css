@@ -5,3 +5,408 @@
     font-family: 'Zen Maru Gothic', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
 }
+
+/* =========================================================
+   Theme Color Palettes & Background Tones (色・テーマ設定)
+   ========================================================= */
+
+:root,
+[data-theme-color="sakura"] {
+  --theme-page-bg: #FFF9F6;
+  --theme-grad-from: #fb7185;
+  --theme-grad-via: #f472b6;
+  --theme-grad-to: #fcd34d;
+}
+
+[data-theme-color="red"] {
+  --color-rose-50: #fef2f2;
+  --color-rose-100: #fee2e2;
+  --color-rose-200: #fecaca;
+  --color-rose-300: #fca5a5;
+  --color-rose-400: #f87171;
+  --color-rose-500: #dc2626;
+  --color-rose-600: #b91c1c;
+  --color-rose-700: #991b1b;
+
+  --color-pink-50: #fff1f2;
+  --color-pink-100: #ffe4e6;
+  --color-pink-200: #fecdd3;
+  --color-pink-300: #fda4af;
+  --color-pink-400: #fb7185;
+  --color-pink-500: #ef4444;
+  --color-pink-600: #dc2626;
+  --color-pink-900: #7f1d1d;
+
+  --theme-page-bg: #FFF5F5;
+  --theme-grad-from: #ef4444;
+  --theme-grad-via: #f87171;
+  --theme-grad-to: #fb923c;
+}
+
+[data-theme-color="citrus"] {
+  --color-rose-50: #fff7ed;
+  --color-rose-100: #ffedd5;
+  --color-rose-200: #fed7aa;
+  --color-rose-300: #fdba74;
+  --color-rose-400: #fb923c;
+  --color-rose-500: #ea580c;
+  --color-rose-600: #c2410c;
+  --color-rose-700: #9a3412;
+
+  --color-pink-50: #fffbeb;
+  --color-pink-100: #fef3c7;
+  --color-pink-200: #fde68a;
+  --color-pink-300: #fcd34d;
+  --color-pink-400: #fbbf24;
+  --color-pink-500: #f59e0b;
+  --color-pink-600: #d97706;
+  --color-pink-900: #78350f;
+
+  --theme-page-bg: #FFF9F0;
+  --theme-grad-from: #f97316;
+  --theme-grad-via: #fb923c;
+  --theme-grad-to: #facc15;
+}
+
+[data-theme-color="yellow"] {
+  --color-rose-50: #fefce8;
+  --color-rose-100: #fef9c3;
+  --color-rose-200: #fef08a;
+  --color-rose-300: #fde047;
+  --color-rose-400: #eab308;
+  --color-rose-500: #ca8a04;
+  --color-rose-600: #a16207;
+  --color-rose-700: #854d0e;
+
+  --color-pink-50: #fffbeb;
+  --color-pink-100: #fef3c7;
+  --color-pink-200: #fde68a;
+  --color-pink-300: #fcd34d;
+  --color-pink-400: #facc15;
+  --color-pink-500: #eab308;
+  --color-pink-600: #ca8a04;
+  --color-pink-900: #713f12;
+
+  --theme-page-bg: #FEFDF2;
+  --theme-grad-from: #eab308;
+  --theme-grad-via: #f59e0b;
+  --theme-grad-to: #fde047;
+}
+
+[data-theme-color="forest"] {
+  --color-rose-50: #ecfdf5;
+  --color-rose-100: #d1fae5;
+  --color-rose-200: #a7f3d0;
+  --color-rose-300: #6ee7b7;
+  --color-rose-400: #34d399;
+  --color-rose-500: #059669;
+  --color-rose-600: #047857;
+  --color-rose-700: #065f46;
+
+  --color-pink-50: #f0fdf4;
+  --color-pink-100: #dcfce7;
+  --color-pink-200: #bbf7d0;
+  --color-pink-300: #86efac;
+  --color-pink-400: #4ade80;
+  --color-pink-500: #22c55e;
+  --color-pink-600: #16a34a;
+  --color-pink-900: #14532d;
+
+  --theme-page-bg: #F2FBF6;
+  --theme-grad-from: #10b981;
+  --theme-grad-via: #34d399;
+  --theme-grad-to: #84cc16;
+}
+
+[data-theme-color="mint"] {
+  --color-rose-50: #f0fdfa;
+  --color-rose-100: #ccfbf1;
+  --color-rose-200: #99f6e4;
+  --color-rose-300: #5eead4;
+  --color-rose-400: #2dd4bf;
+  --color-rose-500: #0d9488;
+  --color-rose-600: #0f766e;
+  --color-rose-700: #115e59;
+
+  --color-pink-50: #ecfeff;
+  --color-pink-100: #cffafe;
+  --color-pink-200: #a5f3fc;
+  --color-pink-300: #67e8f9;
+  --color-pink-400: #22d3ee;
+  --color-pink-500: #06b6d4;
+  --color-pink-600: #0891b2;
+  --color-pink-900: #164e63;
+
+  --theme-page-bg: #F0FCFA;
+  --theme-grad-from: #0d9488;
+  --theme-grad-via: #2dd4bf;
+  --theme-grad-to: #22d3ee;
+}
+
+[data-theme-color="skyblue"] {
+  --color-rose-50: #f0f9ff;
+  --color-rose-100: #e0f2fe;
+  --color-rose-200: #bae6fd;
+  --color-rose-300: #7dd3fc;
+  --color-rose-400: #38bdf8;
+  --color-rose-500: #0284c7;
+  --color-rose-600: #0369a1;
+  --color-rose-700: #075985;
+
+  --color-pink-50: #ecfeff;
+  --color-pink-100: #cffafe;
+  --color-pink-200: #a5f3fc;
+  --color-pink-300: #67e8f9;
+  --color-pink-400: #22d3ee;
+  --color-pink-500: #06b6d4;
+  --color-pink-600: #0891b2;
+  --color-pink-900: #164e63;
+
+  --theme-page-bg: #F2FAFF;
+  --theme-grad-from: #0ea5e9;
+  --theme-grad-via: #38bdf8;
+  --theme-grad-to: #67e8f9;
+}
+
+[data-theme-color="ocean"] {
+  --color-rose-50: #eff6ff;
+  --color-rose-100: #dbeafe;
+  --color-rose-200: #bfdbfe;
+  --color-rose-300: #93c5fd;
+  --color-rose-400: #60a5fa;
+  --color-rose-500: #2563eb;
+  --color-rose-600: #1d4ed8;
+  --color-rose-700: #1e40af;
+
+  --color-pink-50: #f0f9ff;
+  --color-pink-100: #e0f2fe;
+  --color-pink-200: #bae6fd;
+  --color-pink-300: #7dd3fc;
+  --color-pink-400: #38bdf8;
+  --color-pink-500: #0284c7;
+  --color-pink-600: #0369a1;
+  --color-pink-900: #1e3a8a;
+
+  --theme-page-bg: #F2F7FF;
+  --theme-grad-from: #2563eb;
+  --theme-grad-via: #3b82f6;
+  --theme-grad-to: #38bdf8;
+}
+
+[data-theme-color="navy"] {
+  --color-rose-50: #eef2ff;
+  --color-rose-100: #e0e7ff;
+  --color-rose-200: #c7d2fe;
+  --color-rose-300: #a5b4fc;
+  --color-rose-400: #6366f1;
+  --color-rose-500: #3730a3;
+  --color-rose-600: #312e81;
+  --color-rose-700: #1e1b4b;
+
+  --color-pink-50: #eff6ff;
+  --color-pink-100: #dbeafe;
+  --color-pink-200: #bfdbfe;
+  --color-pink-300: #93c5fd;
+  --color-pink-400: #4f46e5;
+  --color-pink-500: #4338ca;
+  --color-pink-600: #3730a3;
+  --color-pink-900: #1e1b4b;
+
+  --theme-page-bg: #F3F4FC;
+  --theme-grad-from: #1e293b;
+  --theme-grad-via: #3730a3;
+  --theme-grad-to: #6366f1;
+}
+
+[data-theme-color="lavender"] {
+  --color-rose-50: #f5f3ff;
+  --color-rose-100: #ede9fe;
+  --color-rose-200: #ddd6fe;
+  --color-rose-300: #c4b5fd;
+  --color-rose-400: #a78bfa;
+  --color-rose-500: #7c3aed;
+  --color-rose-600: #6d28d9;
+  --color-rose-700: #5b21b6;
+
+  --color-pink-50: #faf5ff;
+  --color-pink-100: #f3e8ff;
+  --color-pink-200: #e9d5ff;
+  --color-pink-300: #d8b4fe;
+  --color-pink-400: #c084fc;
+  --color-pink-500: #a855f7;
+  --color-pink-600: #9333ea;
+  --color-pink-900: #581c87;
+
+  --theme-page-bg: #F8F5FF;
+  --theme-grad-from: #8b5cf6;
+  --theme-grad-via: #c084fc;
+  --theme-grad-to: #f472b6;
+}
+
+[data-theme-color="retro"] {
+  --color-rose-50: #fdf6f0;
+  --color-rose-100: #f9e6d8;
+  --color-rose-200: #f0ccb3;
+  --color-rose-300: #e0a783;
+  --color-rose-400: #b46b47;
+  --color-rose-500: #8d4b2d;
+  --color-rose-600: #733b22;
+  --color-rose-700: #5c2d19;
+
+  --color-pink-50: #faf4ed;
+  --color-pink-100: #f3e5d5;
+  --color-pink-200: #e5caaf;
+  --color-pink-300: #d4aa84;
+  --color-pink-400: #c07f54;
+  --color-pink-500: #9f5d38;
+  --color-pink-600: #824727;
+  --color-pink-900: #4a2311;
+
+  --theme-page-bg: #FAF4EC;
+  --theme-grad-from: #7c3f23;
+  --theme-grad-via: #b46b47;
+  --theme-grad-to: #d97706;
+}
+
+[data-theme-color="gray"] {
+  --color-rose-50: #f8fafc;
+  --color-rose-100: #f1f5f9;
+  --color-rose-200: #e2e8f0;
+  --color-rose-300: #cbd5e1;
+  --color-rose-400: #64748b;
+  --color-rose-500: #475569;
+  --color-rose-600: #334155;
+  --color-rose-700: #1e293b;
+
+  --color-pink-50: #f9fafb;
+  --color-pink-100: #f3f4f6;
+  --color-pink-200: #e5e7eb;
+  --color-pink-300: #d1d5db;
+  --color-pink-400: #94a3b8;
+  --color-pink-500: #64748b;
+  --color-pink-600: #475569;
+  --color-pink-900: #0f172a;
+
+  --theme-page-bg: #F6F7F9;
+  --theme-grad-from: #334155;
+  --theme-grad-via: #64748b;
+  --theme-grad-to: #94a3b8;
+}
+
+/* Override accent end of primary gradients when not using sakura */
+[data-theme-color]:not([data-theme-color="sakura"]) .to-amber-300 {
+  --tw-gradient-to: var(--theme-grad-to);
+}
+
+/* Solid fill style option */
+[data-fill-style="solid"] .from-rose-400,
+[data-fill-style="solid"] .from-pink-400 {
+  --tw-gradient-from: var(--color-rose-500);
+}
+
+[data-fill-style="solid"] .via-pink-400,
+[data-fill-style="solid"] .via-rose-400 {
+  --tw-gradient-via: var(--color-rose-500);
+}
+
+[data-fill-style="solid"] .to-amber-300,
+[data-fill-style="solid"] .to-pink-500,
+[data-fill-style="solid"] .to-pink-400,
+[data-fill-style="solid"] .to-rose-400 {
+  --tw-gradient-to: var(--color-rose-500);
+}
+
+/* Background tone variations */
+.theme-app-bg {
+  background-color: var(--theme-page-bg);
+}
+
+[data-bg-tone="pure"] .theme-app-bg {
+  background-color: #f8fafc;
+}
+
+[data-bg-tone="cream"] .theme-app-bg {
+  background-color: #fbf5e9;
+}
+
+[data-bg-tone="cream"] .bg-white,
+[data-bg-tone="cream"] .bg-white\/95,
+[data-bg-tone="cream"] .bg-white\/90 {
+  background-color: #fffdf7;
+}
+
+/* Night mode tone */
+[data-bg-tone="night"] .theme-app-bg {
+  background-color: #0f172a;
+  color: #e2e8f0;
+}
+
+[data-bg-tone="night"] .bg-white,
+[data-bg-tone="night"] .bg-white\/95,
+[data-bg-tone="night"] .bg-white\/90,
+[data-bg-tone="night"] .bg-\[\#FFFDFC\] {
+  background-color: #1e293b;
+}
+
+[data-bg-tone="night"] .bg-white\/70 {
+  background-color: rgba(30, 41, 59, 0.78);
+}
+
+[data-bg-tone="night"] .bg-slate-50,
+[data-bg-tone="night"] .bg-slate-100,
+[data-bg-tone="night"] .bg-\[\#FFF6F3\],
+[data-bg-tone="night"] .bg-\[\#FFF8F6\],
+[data-bg-tone="night"] .bg-\[\#FCF8FF\],
+[data-bg-tone="night"] .bg-\[\#F4F9F4\],
+[data-bg-tone="night"] .bg-\[\#F0F7FF\] {
+  background-color: #263449;
+}
+
+[data-bg-tone="night"] .text-slate-800,
+[data-bg-tone="night"] .text-slate-700 {
+  color: #f1f5f9;
+}
+
+[data-bg-tone="night"] .text-slate-600,
+[data-bg-tone="night"] .text-slate-500 {
+  color: #cbd5e1;
+}
+
+[data-bg-tone="night"] .text-slate-400 {
+  color: #94a3b8;
+}
+
+[data-bg-tone="night"] .border-pink-100,
+[data-bg-tone="night"] .border-pink-100\/80,
+[data-bg-tone="night"] .border-pink-100\/90,
+[data-bg-tone="night"] .border-pink-200,
+[data-bg-tone="night"] .border-slate-200,
+[data-bg-tone="night"] .border-slate-200\/60 {
+  border-color: rgba(148, 163, 184, 0.25);
+}
+
+[data-bg-tone="night"] .bg-pink-50,
+[data-bg-tone="night"] .bg-pink-50\/80,
+[data-bg-tone="night"] .bg-pink-50\/70,
+[data-bg-tone="night"] .bg-pink-50\/60,
+[data-bg-tone="night"] .bg-rose-50 {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-bg-tone="night"] .text-rose-500,
+[data-bg-tone="night"] .text-rose-400,
+[data-bg-tone="night"] .text-rose-600 {
+  color: var(--color-rose-300);
+}
+
+[data-bg-tone="night"] .bg-white.text-rose-500,
+[data-bg-tone="night"] .bg-white\/95.text-rose-500,
+[data-bg-tone="night"] .bg-white\/95.text-rose-600 {
+  color: var(--color-rose-300);
+}
+
+[data-bg-tone="night"] .bg-white\/95.text-slate-700,
+[data-bg-tone="night"] .bg-white\/95.text-slate-800,
+[data-bg-tone="night"] .bg-white\/90.text-slate-700 {
+  color: #f1f5f9;
+}

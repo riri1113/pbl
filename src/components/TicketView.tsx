@@ -75,7 +75,7 @@ export const TicketView: React.FC<TicketViewProps> = ({
             <div className="flex items-center justify-between border-b border-pink-100 pb-2 mb-2">
               <span className="text-xs font-black text-rose-400 flex items-center gap-1">
                 <ShoppingBag className="w-3.5 h-3.5" />
-                NICHINAN 1,000 YEN VOUCHER
+                NICHINAN & KUSHIMA 1,000 YEN VOUCHER
               </span>
               <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-pink-100 text-rose-400">
                 LOCKED
