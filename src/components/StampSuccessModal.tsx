@@ -10,6 +10,7 @@ interface StampSuccessModalProps {
   totalRequired: number;
   onClose: () => void;
   onGoToTicket?: () => void;
+  onGoToStampBook?: () => void;
 }
 
 export const StampSuccessModal: React.FC<StampSuccessModalProps> = ({
@@ -18,6 +19,7 @@ export const StampSuccessModal: React.FC<StampSuccessModalProps> = ({
   totalRequired,
   onClose,
   onGoToTicket,
+  onGoToStampBook,
 }) => {
   const { lang, t } = useLanguage();
   const isComplete = totalStamps >= totalRequired;
@@ -122,7 +124,11 @@ export const StampSuccessModal: React.FC<StampSuccessModalProps> = ({
               type="button"
               onClick={() => {
                 sounds.playClick();
-                onClose();
+                if (onGoToStampBook) {
+                  onGoToStampBook();
+                } else {
+                  onClose();
+                }
               }}
               className="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-rose-400 via-pink-400 to-amber-300 hover:from-rose-500 hover:to-pink-500 text-white font-black text-xs sm:text-sm shadow-md shadow-pink-200 active:scale-95 transition-all flex items-center justify-center gap-1.5"
             >

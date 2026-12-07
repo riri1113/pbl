@@ -1,5 +1,5 @@
 import React from 'react';
-import { Award, ShoppingBag, Compass } from 'lucide-react';
+import { MapPin, Award, ShoppingBag, Compass } from 'lucide-react';
 import { TabType } from '../types';
 import { useLanguage } from '../context/LanguageContext';
 import { sounds } from '../utils/audio';
@@ -9,6 +9,8 @@ interface BottomNavProps {
   onTabChange: (tab: TabType) => void;
   ticketUnlocked: boolean;
   ticketUsed: boolean;
+  stampCount?: number;
+  totalRequired?: number;
 }
 
 export const BottomNav: React.FC<BottomNavProps> = ({
@@ -16,6 +18,8 @@ export const BottomNav: React.FC<BottomNavProps> = ({
   onTabChange,
   ticketUnlocked,
   ticketUsed,
+  stampCount = 0,
+  totalRequired = 5,
 }) => {
   const { t } = useLanguage();
 
@@ -24,7 +28,14 @@ export const BottomNav: React.FC<BottomNavProps> = ({
       id: 'home' as TabType,
       label: t('tabHomeFull'),
       shortLabel: t('tabHome'),
+      icon: MapPin,
+    },
+    {
+      id: 'stampbook' as TabType,
+      label: t('tabStampBookFull'),
+      shortLabel: t('tabStampBook'),
       icon: Award,
+      stampBadge: stampCount > 0 ? `${Math.min(stampCount, totalRequired)}/${totalRequired}` : undefined,
     },
     {
       id: 'ticket' as TabType,
@@ -49,7 +60,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
 
   return (
     <nav className="fixed bottom-0 left-0 right-0 z-40 bg-white/90 backdrop-blur-lg border-t border-pink-100 shadow-xl shadow-pink-500/5 pb-safe">
-      <div className="max-w-md mx-auto px-4 h-16 flex items-center justify-around">
+      <div className="max-w-lg mx-auto px-2 sm:px-4 h-16 flex items-center justify-around gap-1">
         {tabs.map((tab) => {
           const isActive = currentTab === tab.id;
           const Icon = tab.icon;
@@ -60,7 +71,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
               id={`nav-tab-${tab.id}`}
               type="button"
               onClick={() => handleSelect(tab.id)}
-              className={`relative flex flex-col items-center justify-center w-24 h-13 rounded-2xl transition-all ${
+              className={`relative flex flex-col items-center justify-center flex-1 max-w-[96px] h-13 px-1 rounded-2xl transition-all ${
                 isActive
                   ? 'text-rose-500 font-black bg-pink-50/80 shadow-2xs'
                   : 'text-slate-400 hover:text-rose-400 font-bold'
@@ -76,9 +87,16 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                     <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-500" />
                   </span>
                 )}
+
+                {/* Stamp progress pill */}
+                {tab.stampBadge && (
+                  <span className="absolute -top-1.5 -right-4 px-1 py-0.2 rounded-full bg-rose-500 text-white text-[8px] font-black leading-tight shadow-2xs">
+                    {tab.stampBadge}
+                  </span>
+                )}
               </div>
 
-              <span className="text-[11px] mt-1 leading-none tracking-tight font-black">
+              <span className="text-[10px] sm:text-[11px] mt-1 leading-none tracking-tight font-black whitespace-nowrap">
                 {tab.shortLabel}
               </span>
 

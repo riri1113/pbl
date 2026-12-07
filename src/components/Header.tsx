@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Volume2, VolumeX, RotateCcw, Sparkles, FileCode2, Globe, Check } from 'lucide-react';
+import { Volume2, VolumeX, RotateCcw, Sparkles, FileCode2, Globe, Check, HelpCircle, LogOut } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { sounds } from '../utils/audio';
 import { SupportedLang } from '../types';
@@ -12,6 +12,8 @@ interface HeaderProps {
   onToggleSound: () => void;
   onOpenTicket: () => void;
   onOpenCodeExport?: () => void;
+  onOpenTutorial?: () => void;
+  onLogout?: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -22,6 +24,8 @@ export const Header: React.FC<HeaderProps> = ({
   onToggleSound,
   onOpenTicket,
   onOpenCodeExport,
+  onOpenTutorial,
+  onLogout,
 }) => {
   const { lang, setLang, t, languages } = useLanguage();
   const [isLangMenuOpen, setIsLangMenuOpen] = useState(false);
@@ -172,6 +176,24 @@ export const Header: React.FC<HeaderProps> = ({
             )}
           </div>
 
+          {/* Tutorial Mode button */}
+          {onOpenTutorial && (
+            <button
+              id="header-tutorial-btn"
+              type="button"
+              onClick={() => {
+                sounds.playClick();
+                onOpenTutorial();
+              }}
+              title={t('tutorialTooltip')}
+              aria-label={t('tutorialTooltip')}
+              className="h-8 px-2.5 rounded-full bg-white hover:bg-pink-50 flex items-center gap-1 text-rose-500 text-[11px] font-black transition-all shadow-xs border border-white active:scale-95 whitespace-nowrap"
+            >
+              <HelpCircle className="w-3.5 h-3.5 shrink-0" />
+              <span>{t('tutorialBtnLabel')}</span>
+            </button>
+          )}
+
           {/* Code Export button */}
           {onOpenCodeExport && (
             <button
@@ -214,6 +236,23 @@ export const Header: React.FC<HeaderProps> = ({
             <RotateCcw className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">{t('reset')}</span>
           </button>
+
+          {/* Lock / Logout */}
+          {onLogout && (
+            <button
+              id="header-logout-btn"
+              type="button"
+              onClick={() => {
+                sounds.playClick();
+                onLogout();
+              }}
+              title={t('logoutTooltip')}
+              aria-label={t('logoutTooltip')}
+              className="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white transition-colors border border-white/20 active:scale-95"
+            >
+              <LogOut className="w-3.5 h-3.5" />
+            </button>
+          )}
         </div>
       </div>
     </header>

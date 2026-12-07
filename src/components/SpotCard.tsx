@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Check, Copy, Sparkles, Share2, Navigation, MapPin, Instagram } from 'lucide-react';
+import { Check, Copy, Sparkles, Share2, Navigation, MapPin, Instagram, Compass } from 'lucide-react';
 import { Spot, StampRecord } from '../types';
 import { useLanguage } from '../context/LanguageContext';
 import { formatDistance } from '../utils/distance';
@@ -8,12 +8,14 @@ interface SpotCardProps {
   spot: Spot;
   stamp?: StampRecord;
   onOpenModal: (spot: Spot) => void;
+  onOpenGuide?: (spot: Spot) => void;
 }
 
 export const SpotCard: React.FC<SpotCardProps> = ({
   spot,
   stamp,
   onOpenModal,
+  onOpenGuide,
 }) => {
   const { t } = useLanguage();
   const [copied, setCopied] = useState(false);
@@ -107,31 +109,14 @@ export const SpotCard: React.FC<SpotCardProps> = ({
           <h3 className="font-black text-lg sm:text-xl drop-shadow-md leading-snug tracking-tight">
             {spot.name}
           </h3>
-          <p className="text-xs text-pink-200 font-bold line-clamp-1 drop-shadow-xs mt-0.5">
-            {spot.subtitle}
-          </p>
         </div>
       </div>
 
       {/* Card Body */}
       <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3 bg-white">
-        <div className="space-y-3">
-          {/* Description */}
-          <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed font-medium">
-            {spot.description}
-          </p>
-
-          {/* Nichinan & Kushima Highlights */}
-          <div className="p-3 rounded-2xl bg-[#FFF6F3] border border-pink-100 flex items-start gap-2.5 text-slate-700">
-            <span className="text-lg shrink-0 select-none">✨</span>
-            <div className="text-xs leading-relaxed">
-              <strong className="text-rose-500 font-black">{t('jrAccessPoint')} </strong>
-              <span className="text-slate-600 font-medium">{spot.jrTip}</span>
-            </div>
-          </div>
-
-          {/* Hashtags with copy button */}
-          <div className="space-y-1.5 pt-1">
+        <div className="space-y-2.5">
+          {/* Hashtags with copy, SNS, and Spot Guide buttons */}
+          <div className="space-y-1.5">
             <div className="flex flex-wrap items-center justify-between gap-1.5 text-[11px] font-bold text-slate-400">
               <span className="flex items-center gap-1 font-bold text-slate-500">
                 <Share2 className="w-3 h-3 text-pink-400" />
@@ -195,6 +180,23 @@ export const SpotCard: React.FC<SpotCardProps> = ({
                     <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
                   </svg>
                 </a>
+
+                {onOpenGuide && (
+                  <button
+                    id={`spot-guide-btn-${spot.id}`}
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onOpenGuide(spot);
+                    }}
+                    title={t('openGuideBtn')}
+                    aria-label={t('openGuideBtn')}
+                    className="h-7 px-2.5 rounded-full flex items-center justify-center gap-1 bg-gradient-to-r from-emerald-400 to-teal-500 hover:opacity-95 text-white text-[10px] font-black shadow-2xs active:scale-95 transition-all"
+                  >
+                    <Compass className="w-3.5 h-3.5" />
+                    <span>{t('openGuideBtnShort')}</span>
+                  </button>
+                )}
               </div>
             </div>
 

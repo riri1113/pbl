@@ -1,28 +1,105 @@
-import React, { useState, useRef } from 'react';
-import { X, Copy, Check, Upload, Instagram, AlertCircle, Navigation } from 'lucide-react';
-import { Spot, StampRecord } from '../types';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
+import { X, Copy, Check, Camera, RefreshCw, Instagram, AlertCircle, Navigation, Lock, MapPin, RotateCw } from 'lucide-react';
+import { Coordinates, Spot, StampRecord } from '../types';
 import { useLanguage } from '../context/LanguageContext';
 import { sounds } from '../utils/audio';
+import { calculateDistanceKm, formatDistance } from '../utils/distance';
+
+export const CAMERA_UNLOCK_RADIUS_KM = 0.3; // 300m
+const CAMERA_UNLOCK_RADIUS_METERS = Math.round(CAMERA_UNLOCK_RADIUS_KM * 1000);
 
 interface StampModalProps {
   spot: Spot | null;
   stamp?: StampRecord;
+  userLocation: Coordinates | null;
+  locationStatus: 'idle' | 'loading' | 'ready' | 'denied' | 'simulated' | 'custom';
+  onRefreshLocation: () => void;
   onClose: () => void;
   onSubmitStamp: (spotId: string, photoDataUrl: string) => void;
 }
 
+const MAX_PHOTO_DIMENSION = 1280;
+
+const resizeImageToDataUrl = (
+  source: HTMLVideoElement | HTMLImageElement,
+  srcWidth: number,
+  srcHeight: number
+): string => {
+  const scale = Math.min(1, MAX_PHOTO_DIMENSION / Math.max(srcWidth, srcHeight));
+  const width = Math.max(1, Math.round(srcWidth * scale));
+  const height = Math.max(1, Math.round(srcHeight * scale));
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return '';
+  ctx.drawImage(source, 0, 0, width, height);
+  return canvas.toDataURL('image/jpeg', 0.85);
+};
+
 export const StampModal: React.FC<StampModalProps> = ({
   spot,
   stamp,
+  userLocation,
+  locationStatus,
+  onRefreshLocation,
   onClose,
   onSubmitStamp,
 }) => {
   const { lang, t } = useLanguage();
-  const [selectedImage, setSelectedImage] = useState<string | null>(stamp?.photoDataUrl || null);
+  const [capturedImage, setCapturedImage] = useState<string | null>(stamp?.photoDataUrl || null);
   const [copied, setCopied] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [isCameraOpen, setIsCameraOpen] = useState(false);
+  const [facingMode, setFacingMode] = useState<'environment' | 'user'>('environment');
+
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const streamRef = useRef<MediaStream | null>(null);
+  const cameraInputRef = useRef<HTMLInputElement>(null);
+
+  const stopCamera = useCallback(() => {
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach((track) => track.stop());
+      streamRef.current = null;
+    }
+    setIsCameraOpen(false);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (streamRef.current) {
+        streamRef.current.getTracks().forEach((track) => track.stop());
+        streamRef.current = null;
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    if (isCameraOpen && videoRef.current && streamRef.current) {
+      videoRef.current.srcObject = streamRef.current;
+      videoRef.current.play().catch(() => {});
+    }
+  }, [isCameraOpen]);
+
+  const handleClose = () => {
+    stopCamera();
+    onClose();
+  };
+
+  const distanceKm =
+    spot && userLocation
+      ? calculateDistanceKm(userLocation.lat, userLocation.lng, spot.lat, spot.lng)
+      : null;
+  const isRealGps = locationStatus === 'ready' && userLocation !== null;
+  const isSimulatedLocation = locationStatus === 'simulated' || locationStatus === 'custom';
+  const isAtSpot = isRealGps && distanceKm !== null && distanceKm <= CAMERA_UNLOCK_RADIUS_KM;
+
+  useEffect(() => {
+    if (!isAtSpot && isCameraOpen) {
+      stopCamera();
+    }
+  }, [isAtSpot, isCameraOpen, stopCamera]);
 
   if (!spot) return null;
 
@@ -36,39 +113,115 @@ export const StampModal: React.FC<StampModalProps> = ({
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      if (!file.type.startsWith('image/')) {
-        setErrorMsg(t('fileError'));
+  const startCamera = async (targetFacing: 'environment' | 'user' = facingMode) => {
+    if (!isAtSpot) {
+      setErrorMsg(t('cameraLockedError'));
+      return;
+    }
+    setErrorMsg(null);
+    sounds.playClick();
+
+    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+      try {
+        if (streamRef.current) {
+          streamRef.current.getTracks().forEach((track) => track.stop());
+          streamRef.current = null;
+        }
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: targetFacing } },
+          audio: false,
+        });
+        streamRef.current = stream;
+        setFacingMode(targetFacing);
+        setIsCameraOpen(true);
+        return;
+      } catch {
+        const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+        if (isMobile && cameraInputRef.current) {
+          cameraInputRef.current.click();
+          return;
+        }
+        setErrorMsg(t('cameraError'));
         return;
       }
-      setErrorMsg(null);
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        setSelectedImage(event.target?.result as string);
-      };
-      reader.readAsDataURL(file);
+    }
+
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+    if (isMobile && cameraInputRef.current) {
+      cameraInputRef.current.click();
+    } else {
+      setErrorMsg(t('cameraError'));
     }
   };
 
-  // Demo auto-fill helper for instant testing
-  const handleUseDemoScreenshot = () => {
-    setSelectedImage(spot.imageUrl);
+  const handleTakeSnapshot = () => {
+    if (!isAtSpot) {
+      stopCamera();
+      setErrorMsg(t('cameraLockedError'));
+      return;
+    }
+    const video = videoRef.current;
+    if (!video || !video.videoWidth || !video.videoHeight) return;
+
+    const dataUrl = resizeImageToDataUrl(video, video.videoWidth, video.videoHeight);
+    if (dataUrl) {
+      setCapturedImage(dataUrl);
+      setErrorMsg(null);
+      sounds.playClick();
+    }
+    stopCamera();
+  };
+
+  const handleSwitchCamera = () => {
+    const nextFacing = facingMode === 'environment' ? 'user' : 'environment';
+    startCamera(nextFacing);
+  };
+
+  const handleCameraFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (!isAtSpot) {
+      setErrorMsg(t('cameraLockedError'));
+      e.target.value = '';
+      return;
+    }
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      setErrorMsg(t('fileError'));
+      return;
+    }
     setErrorMsg(null);
-    sounds.playClick();
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      const result = event.target?.result as string;
+      const img = new Image();
+      img.onload = () => {
+        const resized = resizeImageToDataUrl(img, img.width, img.height);
+        setCapturedImage(resized || result);
+      };
+      img.onerror = () => {
+        setCapturedImage(result);
+      };
+      img.src = result;
+    };
+    reader.readAsDataURL(file);
+    e.target.value = '';
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!selectedImage) {
+    if (!isAtSpot) {
+      setErrorMsg(t('cameraLockedError'));
+      return;
+    }
+    if (!capturedImage) {
       setErrorMsg(t('noImageError'));
       return;
     }
 
     setIsSubmitting(true);
     setTimeout(() => {
-      onSubmitStamp(spot.id, selectedImage);
+      stopCamera();
+      onSubmitStamp(spot.id, capturedImage);
       setIsSubmitting(false);
       onClose();
     }, 400);
@@ -79,7 +232,7 @@ export const StampModal: React.FC<StampModalProps> = ({
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200"
-      onClick={onClose}
+      onClick={handleClose}
     >
       <div
         id="stamp-modal-container"
@@ -108,7 +261,7 @@ export const StampModal: React.FC<StampModalProps> = ({
           <button
             id="modal-close-btn"
             type="button"
-            onClick={onClose}
+            onClick={handleClose}
             aria-label={t('close')}
             className="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white transition-colors border border-white/20"
           >
@@ -275,74 +428,156 @@ export const StampModal: React.FC<StampModalProps> = ({
               </p>
             </div>
 
-            {/* STEP 3: Upload Screenshot */}
+            {/* STEP 3: Take a Photo (Camera Only — GPS Geofence Locked) */}
             <div className="p-4 rounded-2xl bg-white border border-pink-100 space-y-2.5 shadow-2xs">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-black text-slate-700 flex items-center gap-1.5">
-                  <span className="w-5 h-5 rounded-full bg-rose-400 text-white flex items-center justify-center text-[11px] font-black">
+                  <span className={`w-5 h-5 rounded-full text-white flex items-center justify-center text-[11px] font-black ${
+                    isAlreadyStamped || isAtSpot ? 'bg-rose-400' : 'bg-slate-400'
+                  }`}>
                     3
                   </span>
                   {t('step3Title')}
                 </span>
 
-                {/* Quick demo helper */}
                 {!isAlreadyStamped && (
-                  <button
-                    type="button"
-                    onClick={handleUseDemoScreenshot}
-                    className="text-[10px] text-rose-500 hover:text-rose-600 font-black underline flex items-center gap-1"
-                  >
-                    <span>{t('step3DemoBtn')}</span>
-                  </button>
+                  isAtSpot && distanceKm !== null ? (
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-black">
+                      <MapPin className="w-3 h-3 text-emerald-500" />
+                      <span>{t('cameraUnlockedBadge', { distance: formatDistance(distanceKm) })}</span>
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 text-[10px] font-black">
+                      <Lock className="w-3 h-3 text-slate-500" />
+                      <span>{CAMERA_UNLOCK_RADIUS_METERS}m 以内限定</span>
+                    </span>
+                  )
                 )}
               </div>
 
-              {/* Upload Input Area */}
+              {/* Hidden mobile native camera fallback */}
               <input
-                ref={fileInputRef}
+                ref={cameraInputRef}
                 type="file"
                 accept="image/*"
-                onChange={handleFileChange}
+                capture="environment"
+                onChange={handleCameraFileChange}
                 className="hidden"
-                id="screenshot-file-input"
+                id="camera-capture-input"
               />
 
-              {selectedImage ? (
-                <div className="relative rounded-2xl overflow-hidden border-2 border-pink-300 bg-slate-900 group">
-                  <img
-                    src={selectedImage}
-                    alt="Submission screenshot preview"
-                    className="w-full h-44 object-cover"
+              {!isAlreadyStamped && !isAtSpot ? (
+                <div className="rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50/90 p-5 text-center space-y-3">
+                  <div className="w-11 h-11 rounded-2xl bg-slate-200/80 text-slate-500 mx-auto flex items-center justify-center">
+                    <Lock className="w-5 h-5" />
+                  </div>
+                  <div className="space-y-1">
+                    <p className="text-xs font-black text-slate-700">
+                      {t('cameraLockedTitle')}
+                    </p>
+                    <p className="text-[11px] text-slate-500 font-medium leading-relaxed">
+                      {locationStatus === 'loading'
+                        ? t('cameraLockedChecking')
+                        : isSimulatedLocation
+                          ? t('cameraLockedSimulated')
+                          : isRealGps && distanceKm !== null
+                            ? t('cameraLockedDistance', {
+                                radius: CAMERA_UNLOCK_RADIUS_METERS,
+                                distance: formatDistance(distanceKm),
+                              })
+                            : t('cameraLockedGpsRequired')}
+                    </p>
+                  </div>
+                  <button
+                    id="modal-refresh-gps-btn"
+                    type="button"
+                    onClick={() => {
+                      sounds.playClick();
+                      setErrorMsg(null);
+                      onRefreshLocation();
+                    }}
+                    disabled={locationStatus === 'loading'}
+                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-rose-500 hover:bg-rose-600 text-white text-xs font-black shadow-xs active:scale-95 transition-all disabled:opacity-60"
+                  >
+                    <RotateCw className={`w-3.5 h-3.5 ${locationStatus === 'loading' ? 'animate-spin' : ''}`} />
+                    <span>{t('cameraCheckLocationBtn')}</span>
+                  </button>
+                </div>
+              ) : isCameraOpen ? (
+                <div className="relative rounded-2xl overflow-hidden border-2 border-pink-300 bg-slate-900">
+                  <video
+                    ref={videoRef}
+                    autoPlay
+                    playsInline
+                    muted
+                    className="w-full h-56 object-cover"
                   />
-                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+                  <div className="p-3 bg-slate-900/90 flex items-center justify-between gap-2">
                     <button
                       type="button"
-                      onClick={() => fileInputRef.current?.click()}
-                      className="px-3.5 py-1.5 rounded-full bg-white text-slate-900 font-black text-xs shadow-md"
+                      onClick={stopCamera}
+                      className="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition-colors"
                     >
-                      {t('step3ChangeImage')}
+                      {t('cameraCancelBtn')}
+                    </button>
+                    <button
+                      id="camera-shutter-btn"
+                      type="button"
+                      onClick={handleTakeSnapshot}
+                      className="px-5 py-2 rounded-full bg-gradient-to-r from-rose-400 to-pink-500 hover:from-rose-500 hover:to-pink-600 text-white text-xs sm:text-sm font-black shadow-md flex items-center gap-1.5 active:scale-95 transition-all"
+                    >
+                      <Camera className="w-4 h-4" />
+                      <span>{t('cameraSnapBtn')}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleSwitchCamera}
+                      aria-label={t('cameraSwitchBtn')}
+                      className="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-bold flex items-center gap-1 transition-colors"
+                    >
+                      <RefreshCw className="w-3.5 h-3.5" />
+                      <span>{t('cameraSwitchBtn')}</span>
                     </button>
                   </div>
-                  <div className="absolute bottom-2 left-2 px-2.5 py-0.5 rounded-full bg-white/90 text-rose-500 text-[10px] font-black backdrop-blur-xs flex items-center gap-1">
+                </div>
+              ) : capturedImage ? (
+                <div className="relative rounded-2xl overflow-hidden border-2 border-pink-300 bg-slate-900">
+                  <img
+                    src={capturedImage}
+                    alt="Captured spot photo"
+                    className="w-full h-44 object-cover"
+                  />
+                  <div className="absolute bottom-2 left-2 px-2.5 py-0.5 rounded-full bg-white/95 text-rose-500 text-[10px] font-black backdrop-blur-xs flex items-center gap-1 shadow-xs">
                     <Check className="w-3 h-3 text-rose-500 stroke-[3]" />
                     <span>{t('step3ImageSelected')}</span>
                   </div>
+                  {!isAlreadyStamped && isAtSpot && (
+                    <button
+                      type="button"
+                      onClick={() => startCamera()}
+                      className="absolute bottom-2 right-2 px-3 py-1 rounded-full bg-white/95 hover:bg-white text-slate-800 font-black text-[11px] shadow-md flex items-center gap-1 active:scale-95 transition-all"
+                    >
+                      <Camera className="w-3.5 h-3.5 text-rose-500" />
+                      <span>{t('step3ChangeImage')}</span>
+                    </button>
+                  )}
                 </div>
               ) : (
-                <div
-                  onClick={() => fileInputRef.current?.click()}
-                  className="border-2 border-dashed border-pink-200 hover:border-pink-300 rounded-2xl p-6 text-center bg-[#FFFDFC] cursor-pointer transition-colors group"
+                <button
+                  type="button"
+                  onClick={() => startCamera()}
+                  className="w-full border-2 border-dashed border-emerald-300 hover:border-emerald-400 rounded-2xl p-6 text-center bg-emerald-50/40 cursor-pointer transition-colors group"
                 >
-                  <div className="w-10 h-10 rounded-2xl bg-pink-50 text-rose-400 mx-auto flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
-                    <Upload className="w-5 h-5" />
+                  <div className="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-600 mx-auto flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
+                    <Camera className="w-6 h-6" />
                   </div>
                   <p className="text-xs font-black text-slate-700 mb-1">
                     {t('step3TapToUpload')}
                   </p>
-                  <p className="text-[10px] text-slate-400 font-medium">
+                  <p className="text-[10px] text-slate-500 font-medium">
                     {t('step3UploadHint')}
                   </p>
-                </div>
+                </button>
               )}
 
               {errorMsg && (
@@ -359,7 +594,7 @@ export const StampModal: React.FC<StampModalProps> = ({
         <div className="p-4 border-t border-pink-100 bg-[#FFFDFC] flex items-center justify-end gap-2.5">
           <button
             type="button"
-            onClick={onClose}
+            onClick={handleClose}
             className="px-4 py-2 rounded-full text-xs font-bold text-slate-400 hover:text-slate-600 transition-colors"
           >
             {t('close')}
@@ -370,10 +605,14 @@ export const StampModal: React.FC<StampModalProps> = ({
               id="submit-stamp-btn"
               type="button"
               onClick={handleSubmit}
-              disabled={isSubmitting}
-              className="px-5 py-2.5 rounded-full bg-gradient-to-r from-rose-400 via-pink-400 to-amber-300 hover:from-rose-500 hover:to-pink-500 text-white text-xs sm:text-sm font-black shadow-md shadow-pink-200 active:scale-95 transition-all flex items-center gap-2 disabled:opacity-50"
+              disabled={isSubmitting || !isAtSpot}
+              className="px-5 py-2.5 rounded-full bg-gradient-to-r from-rose-400 via-pink-400 to-amber-300 hover:from-rose-500 hover:to-pink-500 text-white text-xs sm:text-sm font-black shadow-md shadow-pink-200 active:scale-95 transition-all flex items-center gap-2 disabled:opacity-45 disabled:cursor-not-allowed"
             >
-              <span className="text-base select-none">{spot.stampIcon}</span>
+              {!isAtSpot ? (
+                <Lock className="w-3.5 h-3.5 shrink-0" />
+              ) : (
+                <span className="text-base select-none">{spot.stampIcon}</span>
+              )}
               <span>{isSubmitting ? t('submitting') : `${spot.stampShort} スタンプを捺す♡`}</span>
             </button>
           )}

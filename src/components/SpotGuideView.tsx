@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Camera, Sparkles, Navigation, Copy, Check, Compass, MapPin, Search, Instagram } from 'lucide-react';
 import { Spot, StampRecord } from '../types';
 import { useLanguage } from '../context/LanguageContext';
@@ -9,17 +9,46 @@ interface SpotGuideViewProps {
   spots: Spot[];
   stamps: StampRecord[];
   onSelectSpotToStamp: (spot: Spot) => void;
+  focusSpotId?: string | null;
+  onClearFocusSpot?: () => void;
 }
 
 export const SpotGuideView: React.FC<SpotGuideViewProps> = ({
   spots,
   stamps,
   onSelectSpotToStamp,
+  focusSpotId,
+  onClearFocusSpot,
 }) => {
   const { t } = useLanguage();
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [activeCategory, setActiveCategory] = useState<'all' | 'gourmet' | 'sightseeing' | 'sea'>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
+  const [highlightedId, setHighlightedId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!focusSpotId) return;
+    setActiveCategory('all');
+    setSearchQuery('');
+    setHighlightedId(focusSpotId);
+
+    const scrollTimer = window.setTimeout(() => {
+      const el = document.getElementById(`guide-spot-${focusSpotId}`);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      onClearFocusSpot?.();
+    }, 100);
+
+    const clearTimer = window.setTimeout(() => {
+      setHighlightedId((prev) => (prev === focusSpotId ? null : prev));
+    }, 2600);
+
+    return () => {
+      window.clearTimeout(scrollTimer);
+      window.clearTimeout(clearTimer);
+    };
+  }, [focusSpotId, onClearFocusSpot]);
 
   const handleCopy = (spotId: string, hashtags: string[]) => {
     navigator.clipboard.writeText(hashtags.join(' '));
@@ -60,7 +89,9 @@ export const SpotGuideView: React.FC<SpotGuideViewProps> = ({
         spot.id === 'obuse-falls' ||
         spot.id === 'yowara-jingu' ||
         spot.id === 'kushima-jingu' ||
-        spot.id === 'komamiya-jingu'
+        spot.id === 'komamiya-jingu' ||
+        spot.id === 'nemu-no-hana' ||
+        spot.id === 'nichinan-shintoku'
       );
     }
     if (activeCategory === 'sea') {
@@ -71,7 +102,9 @@ export const SpotGuideView: React.FC<SpotGuideViewProps> = ({
         spot.id === 'futo-totoro' ||
         spot.id === 'toi-misaki' ||
         spot.id === 'kojima-island' ||
-        spot.id === 'iruka-land'
+        spot.id === 'iruka-land' ||
+        spot.id === 'marine-viewer-nango' ||
+        spot.id === 'nango-prince-hotel'
       );
     }
     return true;
@@ -223,7 +256,11 @@ export const SpotGuideView: React.FC<SpotGuideViewProps> = ({
               <div
                 key={spot.id}
                 id={`guide-spot-${spot.id}`}
-                className="bg-white rounded-[28px] overflow-hidden border-2 border-pink-100 shadow-sm hover:shadow-md transition-all"
+                className={`bg-white rounded-[28px] overflow-hidden border-2 transition-all duration-500 ${
+                  highlightedId === spot.id
+                    ? 'border-rose-400 ring-4 ring-rose-200 shadow-lg shadow-rose-200/60'
+                    : 'border-pink-100 shadow-sm hover:shadow-md'
+                }`}
               >
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-0">
                   {/* Photo Section */}
@@ -281,9 +318,14 @@ export const SpotGuideView: React.FC<SpotGuideViewProps> = ({
 
                   {/* Guide Info Section */}
                   <div className="md:col-span-7 p-4 sm:p-5 flex flex-col justify-between space-y-3">
-                    <p className="text-xs text-slate-600 leading-relaxed font-medium">
-                      {spot.description}
-                    </p>
+                    <div className="space-y-1.5">
+                      <p className="text-xs font-black text-rose-500 leading-snug">
+                        {spot.subtitle}
+                      </p>
+                      <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed font-medium">
+                        {spot.description}
+                      </p>
+                    </div>
 
                     {/* Photo Technique Tip */}
                     <div className="p-3 rounded-2xl bg-[#FCF8FF] border border-purple-100 text-purple-900 text-xs flex items-start gap-2">

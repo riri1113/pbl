@@ -52,8 +52,14 @@
         <button id="header-stamp-badge" onclick="switchTab('ticket')" class="flex items-center gap-1 px-3 py-1.5 rounded-full font-black text-xs bg-pink-50 text-rose-500 border border-pink-200 hover:bg-pink-100 transition-all">
           <span>♡</span> <span id="header-stamp-count">0 / 5</span>
         </button>
+        <button onclick="openStandaloneTutorial()" title="チュートリアル（使い方）" class="h-8 px-2.5 rounded-full bg-rose-500 hover:bg-rose-600 text-white shadow-xs flex items-center gap-1 text-[11px] font-black transition-colors whitespace-nowrap">
+          <span>?</span><span>使い方</span>
+        </button>
         <button onclick="resetData()" title="データリセット" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-pink-50 text-slate-400 hover:text-rose-500 flex items-center justify-center text-xs transition-colors">
           ↺
+        </button>
+        <button onclick="lockStandaloneApp()" title="ロック・ログアウト" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-pink-50 text-slate-500 hover:text-rose-500 flex items-center justify-center text-xs transition-colors">
+          🔒
         </button>
       </div>
     </div>
@@ -62,70 +68,55 @@
   <!-- Main Container -->
   <main class="flex-1 max-w-2xl w-full mx-auto px-4 pt-4 space-y-6">
 
-    <!-- TAB 1: HOME (STAMPS) -->
+    <!-- Prominent Tutorial Banner -->
+    <button type="button" onclick="openStandaloneTutorial()" class="w-full p-3 sm:px-4 rounded-2xl bg-gradient-to-r from-amber-50 via-pink-50 to-rose-50 hover:from-amber-100/80 hover:to-rose-100/80 border-2 border-rose-200 shadow-xs flex items-center justify-between gap-3 text-left transition-all">
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-400 to-amber-400 text-white flex items-center justify-center text-lg shrink-0 shadow-xs">📖</span>
+        <div class="min-w-0">
+          <p class="text-xs sm:text-sm font-black text-slate-800 truncate">はじめての方へ・チュートリアル</p>
+          <p class="text-[11px] text-slate-500 font-bold truncate">スタンプの集め方＆1,000円商品券の使い方をわかりやすく案内</p>
+        </div>
+      </div>
+      <span class="px-3 py-1.5 rounded-full bg-rose-500 text-white text-[11px] font-black shrink-0 shadow-2xs whitespace-nowrap">使い方を見る →</span>
+    </button>
+
+    <!-- TAB 1: SPOTS & MAP -->
     <section id="tab-home" class="space-y-5">
-      <!-- Stamp Card -->
-      <div class="bg-white/95 rounded-[32px] p-5 shadow-sm border-2 border-pink-100/90 relative overflow-hidden backdrop-blur-xs">
-        <div class="flex items-center justify-between mb-2">
-          <div class="flex items-center gap-2">
-            <span class="w-8 h-8 rounded-2xl bg-gradient-to-tr from-pink-400 to-rose-400 text-white flex items-center justify-center text-sm font-black shadow-xs shadow-pink-200">
-              🏷️
-            </span>
-            <h2 class="font-black text-slate-800 text-base sm:text-lg flex items-center gap-1.5">
-              <span>日南・串間エモ旅スタンプ帳</span>
-              <span class="text-xs font-normal text-rose-400 tracking-wider">♡ STAMP RALLY</span>
-            </h2>
+      <!-- Search Bar Card -->
+      <div class="bg-white rounded-[22px] p-3 sm:p-3.5 border-2 border-pink-200 shadow-sm space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-7 h-7 rounded-xl bg-gradient-to-br from-rose-400 to-pink-400 text-white flex items-center justify-center text-xs shrink-0 shadow-2xs" aria-hidden="true">🔍</span>
+            <span class="text-xs sm:text-sm font-black text-slate-800 truncate">スポットを探す（キーワード検索）</span>
           </div>
-          <span id="stamp-badge-pill" class="text-xs font-black px-3 py-1 rounded-full bg-pink-50 text-rose-500 border border-pink-200/80 shadow-2xs">
-            0 / 5 個完了 💕
-          </span>
+          <span id="standalone-search-hint" class="hidden sm:inline-block text-[11px] font-bold text-slate-400 whitespace-nowrap shrink-0">名前・地名・グルメ等で絞り込み</span>
+          <span id="standalone-search-count" class="hidden px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-600 border border-rose-200 text-[11px] font-black whitespace-nowrap shrink-0"></span>
         </div>
-        <p class="text-xs text-slate-500 mb-4 leading-relaxed font-medium">
-          日南市・串間市の気になるスポットに行ってSNS（インスタ/X）でシェア📸 スクショを貼ってスタンプを集めよう！5つ揃うと
-          <strong class="text-rose-500 font-bold bg-pink-50 px-1 py-0.5 rounded mx-0.5"> 日南・串間のお店で使える商品券1,000円分 </strong>
-          がもらえるよ🛍️✨
-        </p>
-
-        <!-- Progress Bar -->
-        <div class="space-y-1.5 mb-5">
-          <div class="flex justify-between text-xs font-bold">
-            <span id="progress-text" class="text-rose-500 font-bold">あと 5 個で1,000円商品券解放！GO〜🛍️💨</span>
-            <span id="progress-percent" class="text-rose-400 font-black">0%</span>
-          </div>
-          <div class="h-3.5 w-full bg-pink-50 rounded-full overflow-hidden p-0.5 border border-pink-200/60 shadow-inner">
-            <div id="progress-bar-inner" class="h-full rounded-full bg-gradient-to-r from-pink-400 via-rose-400 to-amber-300 transition-all duration-500 ease-out shadow-xs" style="width: 0%"></div>
-          </div>
+        <div class="relative flex items-center gap-2 px-3 py-2.5 rounded-xl bg-pink-50/60 focus-within:bg-white border-2 border-pink-200 focus-within:border-rose-400 transition-all">
+          <span class="text-rose-500 text-sm shrink-0" aria-hidden="true">🔍</span>
+          <input
+            id="standalone-spot-search"
+            type="search"
+            oninput="handleStandaloneSearch(this.value)"
+            placeholder="入力して検索（例：飫肥、串間、神社、マンゴー）"
+            class="w-full min-w-0 bg-transparent text-xs sm:text-sm font-bold text-slate-800 placeholder:text-slate-400 placeholder:font-medium focus:outline-none"
+          />
+          <button
+            id="standalone-search-clear"
+            type="button"
+            onclick="clearStandaloneSearch()"
+            class="hidden px-2.5 py-1 rounded-lg bg-white hover:bg-rose-50 text-slate-600 hover:text-rose-600 border border-pink-200 text-[11px] font-black shrink-0 shadow-2xs"
+            title="クリア"
+          >✕ クリア</button>
         </div>
-
-        <!-- 5 Stamp Slots -->
-        <div id="stamp-slots-container" class="grid grid-cols-5 gap-2 sm:gap-3 my-2">
-          <!-- Populated by JS -->
-        </div>
-
-        <!-- 5-stamp Congrats Banner -->
-        <div id="home-congrats-banner" class="hidden mt-4 p-3.5 rounded-2xl bg-gradient-to-r from-pink-50 via-rose-50 to-amber-50 border-2 border-pink-200 flex items-center justify-between gap-3 shadow-sm">
-          <div class="flex items-center gap-2.5">
-            <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-pink-400 to-rose-400 text-white flex items-center justify-center text-xl shrink-0 shadow-sm shadow-pink-300 animate-bounce">
-              🛍️
-            </div>
-            <div>
-              <p class="text-xs font-black text-rose-600">5スタンプ達成！日南・串間のお店で使える商品券1,000円分GET！</p>
-              <p class="text-[11px] text-slate-500 font-medium">お会計時にレジの店員さんに見せて日南市・串間市の対象店舗で使えます（カフェ・グルメ・お土産店など）</p>
-            </div>
-          </div>
-          <button onclick="switchTab('ticket')" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-rose-400 to-pink-500 hover:from-rose-500 hover:to-pink-600 text-white text-xs font-black flex items-center gap-1.5 shadow-md shadow-pink-200 active:scale-95 transition-all shrink-0">
-            <span>商品券を使う →</span>
-          </button>
-        </div>
-
-        <!-- Quick Demo helper -->
-        <div class="mt-3 pt-3 border-t border-pink-100/80 flex items-center justify-between text-xs text-slate-400">
-          <span class="flex items-center gap-1 font-medium text-slate-500">
-            ✨ 下のスポットから好きな5つを選んでスタンプGETしてね♡
-          </span>
-          <button onclick="quickDemoAddStamp()" class="text-[10px] text-rose-400 hover:text-rose-500 font-bold underline cursor-pointer">
-            + デモ用1スタンプ追加
-          </button>
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5">
+          <span class="text-[11px] font-black text-slate-400 whitespace-nowrap shrink-0">人気ワード：</span>
+          <button type="button" onclick="toggleStandaloneQuickTag('飫肥')" class="standalone-quick-tag px-2.5 py-1 rounded-full text-[11px] font-black whitespace-nowrap shrink-0 bg-pink-50 hover:bg-pink-100 text-rose-500 border border-pink-100">#飫肥</button>
+          <button type="button" onclick="toggleStandaloneQuickTag('串間')" class="standalone-quick-tag px-2.5 py-1 rounded-full text-[11px] font-black whitespace-nowrap shrink-0 bg-pink-50 hover:bg-pink-100 text-rose-500 border border-pink-100">#串間</button>
+          <button type="button" onclick="toggleStandaloneQuickTag('神社')" class="standalone-quick-tag px-2.5 py-1 rounded-full text-[11px] font-black whitespace-nowrap shrink-0 bg-pink-50 hover:bg-pink-100 text-rose-500 border border-pink-100">#神社</button>
+          <button type="button" onclick="toggleStandaloneQuickTag('カフェ')" class="standalone-quick-tag px-2.5 py-1 rounded-full text-[11px] font-black whitespace-nowrap shrink-0 bg-pink-50 hover:bg-pink-100 text-rose-500 border border-pink-100">#カフェ</button>
+          <button type="button" onclick="toggleStandaloneQuickTag('海')" class="standalone-quick-tag px-2.5 py-1 rounded-full text-[11px] font-black whitespace-nowrap shrink-0 bg-pink-50 hover:bg-pink-100 text-rose-500 border border-pink-100">#海</button>
+          <button type="button" onclick="toggleStandaloneQuickTag('マンゴー')" class="standalone-quick-tag px-2.5 py-1 rounded-full text-[11px] font-black whitespace-nowrap shrink-0 bg-pink-50 hover:bg-pink-100 text-rose-500 border border-pink-100">#マンゴー</button>
         </div>
       </div>
 
@@ -173,46 +164,9 @@
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
             <span class="w-2.5 h-6 rounded-full bg-gradient-to-b from-rose-400 to-pink-400"></span>
-            <h3 class="font-black text-slate-800 text-base sm:text-lg">日南・串間のスポット（全30箇所）</h3>
+            <h3 class="font-black text-slate-800 text-base sm:text-lg">日南・串間のスポット（全34箇所）</h3>
           </div>
-          <span id="spots-count-badge" class="text-xs text-rose-400 font-black">獲得：0 / 30</span>
-        </div>
-        <!-- Search Bar Card -->
-        <div class="bg-white rounded-[22px] p-3 sm:p-3.5 border-2 border-pink-200 shadow-sm space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2 min-w-0">
-              <span class="w-7 h-7 rounded-xl bg-gradient-to-br from-rose-400 to-pink-400 text-white flex items-center justify-center text-xs shrink-0 shadow-2xs" aria-hidden="true">🔍</span>
-              <span class="text-xs sm:text-sm font-black text-slate-800 truncate">スポットを探す（キーワード検索）</span>
-            </div>
-            <span id="standalone-search-hint" class="hidden sm:inline-block text-[11px] font-bold text-slate-400 whitespace-nowrap shrink-0">名前・地名・グルメ等で絞り込み</span>
-            <span id="standalone-search-count" class="hidden px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-600 border border-rose-200 text-[11px] font-black whitespace-nowrap shrink-0"></span>
-          </div>
-          <div class="relative flex items-center gap-2 px-3 py-2.5 rounded-xl bg-pink-50/60 focus-within:bg-white border-2 border-pink-200 focus-within:border-rose-400 transition-all">
-            <span class="text-rose-500 text-sm shrink-0" aria-hidden="true">🔍</span>
-            <input
-              id="standalone-spot-search"
-              type="search"
-              oninput="handleStandaloneSearch(this.value)"
-              placeholder="入力して検索（例：飫肥、串間、神社、マンゴー）"
-              class="w-full min-w-0 bg-transparent text-xs sm:text-sm font-bold text-slate-800 placeholder:text-slate-400 placeholder:font-medium focus:outline-none"
-            />
-            <button
-              id="standalone-search-clear"
-              type="button"
-              onclick="clearStandaloneSearch()"
-              class="hidden px-2.5 py-1 rounded-lg bg-white hover:bg-rose-50 text-slate-600 hover:text-rose-600 border border-pink-200 text-[11px] font-black shrink-0 shadow-2xs"
-              title="クリア"
-            >✕ クリア</button>
-          </div>
-          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5">
-            <span class="text-[11px] font-black text-slate-400 whitespace-nowrap shrink-0">人気ワード：</span>
-            <button type="button" onclick="toggleStandaloneQuickTag('飫肥')" class="standalone-quick-tag px-2.5 py-1 rounded-full text-[11px] font-black whitespace-nowrap shrink-0 bg-pink-50 hover:bg-pink-100 text-rose-500 border border-pink-100">#飫肥</button>
-            <button type="button" onclick="toggleStandaloneQuickTag('串間')" class="standalone-quick-tag px-2.5 py-1 rounded-full text-[11px] font-black whitespace-nowrap shrink-0 bg-pink-50 hover:bg-pink-100 text-rose-500 border border-pink-100">#串間</button>
-            <button type="button" onclick="toggleStandaloneQuickTag('神社')" class="standalone-quick-tag px-2.5 py-1 rounded-full text-[11px] font-black whitespace-nowrap shrink-0 bg-pink-50 hover:bg-pink-100 text-rose-500 border border-pink-100">#神社</button>
-            <button type="button" onclick="toggleStandaloneQuickTag('カフェ')" class="standalone-quick-tag px-2.5 py-1 rounded-full text-[11px] font-black whitespace-nowrap shrink-0 bg-pink-50 hover:bg-pink-100 text-rose-500 border border-pink-100">#カフェ</button>
-            <button type="button" onclick="toggleStandaloneQuickTag('海')" class="standalone-quick-tag px-2.5 py-1 rounded-full text-[11px] font-black whitespace-nowrap shrink-0 bg-pink-50 hover:bg-pink-100 text-rose-500 border border-pink-100">#海</button>
-            <button type="button" onclick="toggleStandaloneQuickTag('マンゴー')" class="standalone-quick-tag px-2.5 py-1 rounded-full text-[11px] font-black whitespace-nowrap shrink-0 bg-pink-50 hover:bg-pink-100 text-rose-500 border border-pink-100">#マンゴー</button>
-          </div>
+          <span id="spots-count-badge" class="text-xs text-rose-400 font-black">獲得：0 / 34</span>
         </div>
       </div>
 
@@ -222,7 +176,75 @@
       </div>
     </section>
 
-    <!-- TAB 2: TICKET -->
+    <!-- TAB 2: STAMP BOOK -->
+    <section id="tab-stampbook" class="space-y-5 hidden">
+      <!-- Stamp Card -->
+      <div class="bg-white/95 rounded-[32px] p-5 shadow-sm border-2 border-pink-100/90 relative overflow-hidden backdrop-blur-xs">
+        <div class="flex items-center justify-between mb-2">
+          <div class="flex items-center gap-2">
+            <span class="w-8 h-8 rounded-2xl bg-gradient-to-tr from-pink-400 to-rose-400 text-white flex items-center justify-center text-sm font-black shadow-xs shadow-pink-200">
+              🏷️
+            </span>
+            <h2 class="font-black text-slate-800 text-base sm:text-lg flex items-center gap-1.5">
+              <span>日南・串間エモ旅スタンプ帳</span>
+              <span class="text-xs font-normal text-rose-400 tracking-wider">♡ STAMP RALLY</span>
+            </h2>
+          </div>
+          <span id="stamp-badge-pill" class="text-xs font-black px-3 py-1 rounded-full bg-pink-50 text-rose-500 border border-pink-200/80 shadow-2xs">
+            0 / 5 個完了 💕
+          </span>
+        </div>
+        <p class="text-xs text-slate-500 mb-4 leading-relaxed font-medium">
+          日南市・串間市の気になるスポットに行ってSNS（インスタ/X）でシェア📸 カメラで写真を撮ってスタンプを集めよう！5つ揃うと
+          <strong class="text-rose-500 font-bold bg-pink-50 px-1 py-0.5 rounded mx-0.5"> 日南・串間のお店で使える商品券1,000円分 </strong>
+          がもらえるよ🛍️✨
+        </p>
+
+        <!-- Progress Bar -->
+        <div class="space-y-1.5 mb-5">
+          <div class="flex justify-between text-xs font-bold">
+            <span id="progress-text" class="text-rose-500 font-bold">あと 5 個で1,000円商品券解放！GO〜🛍️💨</span>
+            <span id="progress-percent" class="text-rose-400 font-black">0%</span>
+          </div>
+          <div class="h-3.5 w-full bg-pink-50 rounded-full overflow-hidden p-0.5 border border-pink-200/60 shadow-inner">
+            <div id="progress-bar-inner" class="h-full rounded-full bg-gradient-to-r from-pink-400 via-rose-400 to-amber-300 transition-all duration-500 ease-out shadow-xs" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- 5 Stamp Slots -->
+        <div id="stamp-slots-container" class="grid grid-cols-5 gap-2 sm:gap-3 my-2">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- 5-stamp Congrats Banner -->
+        <div id="home-congrats-banner" class="hidden mt-4 p-3.5 rounded-2xl bg-gradient-to-r from-pink-50 via-rose-50 to-amber-50 border-2 border-pink-200 flex items-center justify-between gap-3 shadow-sm">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-pink-400 to-rose-400 text-white flex items-center justify-center text-xl shrink-0 shadow-sm shadow-pink-300 animate-bounce">
+              🛍️
+            </div>
+            <div>
+              <p class="text-xs font-black text-rose-600">5スタンプ達成！日南・串間のお店で使える商品券1,000円分GET！</p>
+              <p class="text-[11px] text-slate-500 font-medium">お会計時にレジの店員さんに見せて日南市・串間市の対象店舗で使えます（カフェ・グルメ・お土産店など）</p>
+            </div>
+          </div>
+          <button onclick="switchTab('ticket')" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-rose-400 to-pink-500 hover:from-rose-500 hover:to-pink-600 text-white text-xs font-black flex items-center gap-1.5 shadow-md shadow-pink-200 active:scale-95 transition-all shrink-0">
+            <span>商品券を使う →</span>
+          </button>
+        </div>
+
+        <!-- Quick navigation back to Spots -->
+        <div class="mt-3 pt-3 border-t border-pink-100/80 flex items-center justify-between text-xs text-slate-400">
+          <span class="flex items-center gap-1 font-medium text-slate-500">
+            ✨ スポット一覧から好きな5つを選んでスタンプGETしてね♡
+          </span>
+          <button type="button" onclick="switchTab('home')" class="px-3 py-1 rounded-full bg-rose-50 text-rose-600 border border-rose-200 text-[11px] font-black shrink-0">
+            スポットを見る →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: TICKET -->
     <section id="tab-ticket" class="space-y-5 hidden">
       <div class="text-center space-y-1">
         <span class="inline-block px-3 py-1 rounded-full text-xs font-black bg-pink-100 text-rose-500 border border-pink-200">
@@ -288,19 +310,23 @@
 
   <!-- Bottom Navigation -->
   <nav class="fixed bottom-0 left-0 right-0 z-40 bg-white/90 backdrop-blur-lg border-t border-pink-100 shadow-xl pb-safe">
-    <div class="max-w-md mx-auto px-4 h-16 flex items-center justify-around">
-      <button onclick="switchTab('home')" id="nav-btn-home" class="flex flex-col items-center justify-center w-24 h-13 rounded-2xl text-rose-500 font-black bg-pink-50/80 shadow-2xs">
+    <div class="max-w-lg mx-auto px-2 sm:px-4 h-16 flex items-center justify-around gap-1">
+      <button onclick="switchTab('home')" id="nav-btn-home" class="flex flex-col items-center justify-center flex-1 max-w-[96px] h-13 px-1 rounded-2xl text-rose-500 font-black bg-pink-50/80 shadow-2xs">
+        <span class="text-lg">📍</span>
+        <span class="text-[10px] sm:text-[11px] mt-0.5 leading-none tracking-tight font-black whitespace-nowrap">スポット</span>
+      </button>
+      <button onclick="switchTab('stampbook')" id="nav-btn-stampbook" class="flex flex-col items-center justify-center flex-1 max-w-[96px] h-13 px-1 rounded-2xl text-slate-400 font-bold">
         <span class="text-lg">🏷️</span>
-        <span class="text-[11px] mt-0.5 leading-none tracking-tight font-black">スタンプ</span>
+        <span class="text-[10px] sm:text-[11px] mt-0.5 leading-none tracking-tight font-black whitespace-nowrap">スタンプ帳</span>
       </button>
-      <button onclick="switchTab('ticket')" id="nav-btn-ticket" class="flex flex-col items-center justify-center w-24 h-13 rounded-2xl text-slate-400 font-bold relative">
+      <button onclick="switchTab('ticket')" id="nav-btn-ticket" class="flex flex-col items-center justify-center flex-1 max-w-[96px] h-13 px-1 rounded-2xl text-slate-400 font-bold relative">
         <span class="text-lg">🛍️</span>
-        <span class="text-[11px] mt-0.5 leading-none tracking-tight font-black">商品券</span>
-        <span id="nav-ticket-badge" class="hidden absolute top-2 right-6 w-2.5 h-2.5 bg-rose-500 rounded-full animate-ping"></span>
+        <span class="text-[10px] sm:text-[11px] mt-0.5 leading-none tracking-tight font-black whitespace-nowrap">商品券</span>
+        <span id="nav-ticket-badge" class="hidden absolute top-2 right-4 w-2.5 h-2.5 bg-rose-500 rounded-full animate-ping"></span>
       </button>
-      <button onclick="switchTab('guide')" id="nav-btn-guide" class="flex flex-col items-center justify-center w-24 h-13 rounded-2xl text-slate-400 font-bold">
+      <button onclick="switchTab('guide')" id="nav-btn-guide" class="flex flex-col items-center justify-center flex-1 max-w-[96px] h-13 px-1 rounded-2xl text-slate-400 font-bold">
         <span class="text-lg">🧭</span>
-        <span class="text-[11px] mt-0.5 leading-none tracking-tight font-black">ガイド</span>
+        <span class="text-[10px] sm:text-[11px] mt-0.5 leading-none tracking-tight font-black whitespace-nowrap">ガイド</span>
       </button>
     </div>
   </nav>
@@ -383,24 +409,41 @@
             <div class="flex items-center justify-between">
               <span class="text-xs font-black text-slate-700 flex items-center gap-1.5">
                 <span class="w-5 h-5 rounded-full bg-rose-400 text-white flex items-center justify-center text-[11px] font-black">3</span>
-                投稿スクリーンショットを提出
+                カメラで写真を撮影
               </span>
-              <button onclick="useDemoScreenshot()" class="text-[10px] text-rose-500 hover:text-rose-600 font-black underline">
-                テスト用スクショを適用
+            </div>
+
+            <input type="file" id="modal-file-input" accept="image/*" capture="environment" class="hidden" onchange="previewSelectedImage(event)" />
+
+            <div id="modal-camera-container" class="hidden relative rounded-2xl overflow-hidden border-2 border-pink-300 bg-slate-900">
+              <video id="modal-camera-video" autoplay playsinline muted class="w-full h-56 object-cover"></video>
+              <div class="p-3 bg-slate-900/90 flex items-center justify-between gap-2">
+                <button type="button" onclick="stopStandaloneCamera()" class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-bold">キャンセル</button>
+                <button type="button" onclick="takeStandaloneSnapshot()" class="px-5 py-2 rounded-full bg-gradient-to-r from-rose-400 to-pink-500 text-white text-xs font-black shadow-md">📷 撮影する</button>
+                <button type="button" onclick="switchStandaloneCamera()" class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-bold">🔄 切替</button>
+              </div>
+            </div>
+
+            <div id="modal-preview-container" class="hidden relative rounded-2xl overflow-hidden border-2 border-pink-300 bg-slate-900">
+              <img id="modal-preview-img" src="" class="w-full h-44 object-cover" />
+              <div class="absolute bottom-2 left-2 px-2.5 py-0.5 rounded-full bg-white/95 text-rose-500 text-[10px] font-black">✓ 撮影完了♡</div>
+              <button type="button" onclick="startStandaloneCamera()" class="absolute bottom-2 right-2 px-3 py-1 rounded-full bg-white/95 text-slate-800 font-black text-[11px] shadow-md">📷 撮り直す</button>
+            </div>
+
+            <div id="modal-camera-locked" class="hidden rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50 p-5 text-center space-y-2.5">
+              <div class="text-2xl">🔒</div>
+              <p class="text-xs font-black text-slate-700">現地に到着すると撮影できます</p>
+              <p id="modal-camera-locked-msg" class="text-[11px] text-slate-500 font-medium leading-relaxed"></p>
+              <button type="button" onclick="requestStandaloneLocation()" class="px-4 py-2 rounded-full bg-rose-500 hover:bg-rose-600 text-white text-xs font-black shadow-xs">
+                📍 現在地（GPS）を更新して確認
               </button>
             </div>
 
-            <input type="file" id="modal-file-input" accept="image/*" class="hidden" onchange="previewSelectedImage(event)" />
-
-            <div id="modal-preview-container" class="hidden relative rounded-2xl overflow-hidden border-2 border-pink-300">
-              <img id="modal-preview-img" src="" class="w-full h-44 object-cover" />
-              <div class="absolute bottom-2 left-2 px-2.5 py-0.5 rounded-full bg-white/90 text-rose-500 text-[10px] font-black">画像選択完了♡</div>
+            <div id="modal-camera-trigger" onclick="startStandaloneCamera()" class="border-2 border-dashed border-emerald-300 hover:border-emerald-400 rounded-2xl p-5 text-center bg-emerald-50/40 cursor-pointer">
+              <p class="text-xs font-black text-slate-700">📷 ここをタップして写真を撮る♡</p>
+              <p id="modal-camera-unlocked-hint" class="text-[10px] text-emerald-700 font-bold mt-0.5">現地到着OK！カメラを起動して撮影してね</p>
             </div>
-
-            <div onclick="document.getElementById('modal-file-input').click()" class="border-2 border-dashed border-pink-200 hover:border-pink-300 rounded-2xl p-5 text-center bg-[#FFFDFC] cursor-pointer">
-              <p class="text-xs font-black text-slate-700">ここをタップしてスクリーンショットを選択♡</p>
-              <p class="text-[10px] text-slate-400 font-medium">SNS投稿画面のスクショ画像（PNG / JPG）</p>
-            </div>
+            <p id="modal-camera-error" class="hidden text-xs font-bold text-rose-500"></p>
           </div>
         </div>
       </div>
@@ -604,7 +647,7 @@
         recommendPoint: '日南海岸を一望するウッドデッキテラスと濃厚完熟マンゴーソフト！日南の太陽を浴びた特産マンゴーの甘みと果汁感は、旅の疲れを一瞬で癒してくれます。',
         photoTip: '海原を見渡すデッキでマンゴーソフトクリームを掲げて撮影！',
         hashtags: ['#日南エモ旅', '#道の駅なんごう', '#完熟マンゴーソフト', '#日南絶景', '#南国宮崎'],
-        imageUrl: '/spots/real_michi_nango.jpg',
+        imageUrl: '/assets/aistudio/E3472790-4BA3-45E7-8345-2FB30E8CE99D_186c5f76.webp',
         order: 6,
         mapQuery: '道の駅なんごう 日南市',
         stampIcon: '🥭',
@@ -925,7 +968,7 @@
         recommendPoint: '雨の日でも楽しめるガラス張りの南国ジャングル！青い空が透ける大温室の中で、色鮮やかなトロピカルフラワーと珍しい熱帯果実に出会えます。',
         photoTip: 'ガラスドームのアーチ天井と青空をバックに、鮮やかなブーゲンビリアやマンゴーの木を絡めた南国ショット！',
         hashtags: ['#日南エモ旅', '#南郷トロピカルドーム', '#トロピカルドーム', '#ジャカランダの森', '#南国植物園'],
-        imageUrl: '/spots/nango_tropical_dome_1794792271504.jpg',
+        imageUrl: '/assets/aistudio/michi-nango09_3b731b86.jpg',
         order: 22,
         mapQuery: '宮崎県総合農業試験場亜熱帯作物支場 トロピカルドーム',
         stampIcon: '🌺',
@@ -965,7 +1008,7 @@
         recommendPoint: '青い太平洋をバックにのんびり草を食む野生の御崎馬たち！日南から海沿いを南下するエモ旅ドライブのハイライトに欠かせない感動の絶景岬です。',
         photoTip: '草原の丘で海を見下ろしながら過ごす野生の御崎馬と灯台を一緒に収めるのが絶景！',
         hashtags: ['#日南エモ旅', '#都井岬', '#御崎馬', '#串間観光', '#日南海岸最南端'],
-        imageUrl: '/spots/real_misaki_uma.jpg',
+        imageUrl: '/assets/aistudio/0EuBMoZYgnEm4O3hL1f4BItnKTBGYKdKZFtOfuFc__1594_1080_97a84272.jpeg',
         order: 24,
         mapQuery: '都井岬 串間市',
         stampIcon: '🐴',
@@ -985,7 +1028,7 @@
         recommendPoint: '石波海岸の白砂から目の前に浮かぶ緑の幸島！引き潮の景色や波打ち際からのフォトジェニックな海の眺望が楽しめる神秘的なネイチャースポットです。',
         photoTip: '石波海岸のビーチから幸島の全景と記念碑をフレームに入れて撮影！',
         hashtags: ['#日南エモ旅', '#幸島', '#串間市', '#イモ洗いザル', '#石波海岸'],
-        imageUrl: '/spots/real_kojima.jpg',
+        imageUrl: '/assets/aistudio/02301_14000017_01_950d454f.jpg',
         order: 25,
         mapQuery: '幸島 串間市',
         stampIcon: '🐒',
@@ -1025,7 +1068,7 @@
         recommendPoint: '青い志布志湾を背景に跳び上がるイルカたちの大迫力ショー！イルカやペンギンたちと至近距離でふれあえる海辺の定番スポットです。',
         photoTip: '海の青さとプールが一体に見える観覧席から、イルカが空高くジャンプした瞬間を連写で撮影！',
         hashtags: ['#日南エモ旅', '#志布志湾大黒イルカランド', '#イルカランド', '#イルカショー', '#串間志布志ドライブ'],
-        imageUrl: '/spots/shibushi_iruka_land_1795998038018.jpg',
+        imageUrl: '/assets/aistudio/8WUgMaTHoO1c5cVZSB5BpAEDkHaDQdD239mBeWXm__1673_1033_1aa68db0.jpg',
         order: 27,
         mapQuery: '志布志湾大黒イルカランド 宮崎県串間市高松1481-3',
         stampIcon: '🐬',
@@ -1045,7 +1088,7 @@
         recommendPoint: '緑豊かな南郷の山あいに佇む荘厳な楼門と県指定文化財の本殿！静かな境内で良縁や学業成就を祈願できる、日南屈指の癒やしパワースポットです。',
         photoTip: '苔むした石灯籠と石段の奥にそびえる重厚な木造楼門を、見上げるアングルで撮影すると圧巻の迫力！',
         hashtags: ['#日南エモ旅', '#榎原神社', '#縁結び神社', '#南郷観光', '#日南パワースポット'],
-        imageUrl: '/assets/aistudio/__header_0b5046a8.jpg',
+        imageUrl: '/assets/aistudio/images__4__b77e28f5.jpg',
         order: 28,
         mapQuery: '榎原神社 日南市南郷町',
         stampIcon: '⛩️',
@@ -1065,7 +1108,7 @@
         recommendPoint: '大きな楠や杉に囲まれた静寂の古社！拝殿の柱に刻まれた珍しい野菜の彫刻を探したり、串間ならではの可愛い御朱印をいただくのも楽しみの一つです。',
         photoTip: '歴史ある木造拝殿と石鳥居、木漏れ日が差し込む緑豊かな参道を一緒にフレームに収めて！',
         hashtags: ['#日南エモ旅', '#串間神社', '#串間観光', '#御朱印巡り', '#山幸彦'],
-        imageUrl: '/spots/kushima_shrine_miyazaki_1795998867410.jpg',
+        imageUrl: '/assets/aistudio/U0TKLWVcjcxdW5FSJcIourTa3sVimDdt0NdcYyjB__1721_1147_16f0039d.jpg',
         order: 29,
         mapQuery: '串間神社 宮崎県串間市',
         stampIcon: '⛩️',
@@ -1094,6 +1137,86 @@
         stampColor: '#B91C1C',
         lat: 31.6013,
         lng: 131.4119
+      },
+      {
+        id: 'marine-viewer-nango',
+        name: 'マリンビューワーなんごう',
+        subtitle: '半潜水式水中観光船で海中散歩！熱帯魚＆サンゴ礁を大迫力体験',
+        category: '海・マリンクルーズ・体験',
+        description: '日南市南郷町の外浦港から出航する半潜水式水中観光船！船底の展望室にある大きなガラス窓から、透き通った青い日南の海を泳ぐ色とりどりの熱帯魚やサンゴ礁を濡れずに間近で観察できます。海上デッキからの爽快クルーズやトンビへの餌付け体験も人気！',
+        jrTip: '洋服のまま海中散歩が楽しめる南郷の大人気マリンアクティビティ！赤と白のポップで可愛い船体とエメラルドグリーンの海は、乗る前から写真映え抜群です。',
+        recommendPoint: '洋服のまま海中散歩が楽しめる南郷の大人気マリンアクティビティ！赤と白のポップで可愛い船体とエメラルドグリーンの海は、乗る前から写真映え抜群です。',
+        photoTip: '青空と海に映える赤白の船体を港やデッキからパシャリ！船底ガラス越しに泳ぐカラフルな魚たちとのショットもおすすめ！',
+        hashtags: ['#日南エモ旅', '#マリンビューワーなんごう', '#水中観光船', '#南郷観光', '#日南海岸クルーズ'],
+        imageUrl: '/assets/aistudio/marineviewer_nichinan_home02_3fb5c6cb.png',
+        order: 31,
+        mapQuery: 'マリンビューワーなんごう 外浦港 日南市南郷町',
+        stampIcon: '🚢',
+        stampName: 'マリンビューワー南郷 海中散歩',
+        stampShort: 'マリンビューワー',
+        stampColor: '#0284C7',
+        lat: 31.5297,
+        lng: 131.3849
+      },
+      {
+        id: 'nango-prince-hotel',
+        name: '南郷プリンスホテル',
+        subtitle: '全室オーシャンビュー！ライオンズルームも人気の南国リゾートホテル',
+        category: '海・リゾートホテル・宿泊',
+        description: '日南海岸の美しい海を目の前に望む全室オーシャンビューのリゾートホテル！埼玉西武ライオンズの春季キャンプ宿舎としても有名で、球団コラボの「ライオンズルーム」はファン必見。エメラルドグリーンの海を眺めながら、南国気分たっぷりの贅沢なステイが楽しめます。',
+        jrTip: '目の前にはプライベートビーチが広がり、波の音を聞きながらリラックスできる日南随一の海辺リゾート！ライオンズ仕様の客室や海一望の露天風呂も大人気です。',
+        recommendPoint: '目の前にはプライベートビーチが広がり、波の音を聞きながらリラックスできる日南随一の海辺リゾート！ライオンズ仕様の客室や海一望の露天風呂も大人気です。',
+        photoTip: '大きな窓から見える青い南郷の海とライオンズコラボルームを一緒にパシャリ！海辺のヤシの木と白いホテル外観のショットも映えます！',
+        hashtags: ['#日南エモ旅', '#南郷プリンスホテル', '#オーシャンビュー', '#ライオンズルーム', '#日南リゾート'],
+        imageUrl: '/assets/aistudio/lions_double_listSlider1_6ba2b2d0.jpg',
+        order: 32,
+        mapQuery: '日南海岸 南郷プリンスホテル 日南市南郷町',
+        stampIcon: '🏨',
+        stampName: '南郷プリンスホテル 海辺リゾート',
+        stampShort: '南郷プリンス',
+        stampColor: '#0369A1',
+        lat: 31.5253,
+        lng: 131.3810
+      },
+      {
+        id: 'nemu-no-hana',
+        name: '音色香の季 合歓のはな',
+        subtitle: '全室離れ・露天風呂付き！北郷の大自然に包まれる癒しの温泉宿',
+        category: '温泉・旅館・宿泊',
+        description: '日南市北郷町、猪八重渓谷の麓に佇む全10棟・離れのオールスイート温泉旅館「音色香の季 合歓のはな（ねむのはな）」。すべての客室に源泉かけ流しの天然温泉露天風呂とテラスが付いており、鳥のさえずりや風の音に癒されながら特別なひとときを過ごせます。',
+        jrTip: '緑豊かな森に囲まれて森林浴と美肌の湯を同時に楽しめる、日南エリア憧れの隠れ家宿！地元の旬食材を使った創作会席料理も絶品です。',
+        recommendPoint: '緑豊かな森に囲まれて森林浴と美肌の湯を同時に楽しめる、日南エリア憧れの隠れ家宿！地元の旬食材を使った創作会席料理も絶品です。',
+        photoTip: '木漏れ日が差し込む石造りの露天風呂とウッドテラスをパシャリ！夕暮れ時に灯るあたたかな間接照明の雰囲気も最高にエモい！',
+        hashtags: ['#日南エモ旅', '#合歓のはな', '#音色香の季合歓のはな', '#北郷温泉', '#露天風呂付き客室'],
+        imageUrl: '/assets/aistudio/unnamed_d6ca119f.webp',
+        order: 33,
+        mapQuery: '北郷 音色香の季 合歓のはな 日南市北郷町',
+        stampIcon: '♨️',
+        stampName: '合歓のはな 北郷の隠れ家温泉',
+        stampShort: '合歓のはな',
+        stampColor: '#047857',
+        lat: 31.7176,
+        lng: 131.3725
+      },
+      {
+        id: 'nichinan-shintoku',
+        name: '日南振徳高等学校（にちなんしんとく）',
+        subtitle: '緑豊かな板敷エリアに佇む！地域の学びとチャレンジの拠点',
+        category: '学校・地域スポット',
+        description: '宮崎県日南市大字板敷にある宮崎県立日南振徳高等学校！飫肥エリアにも近く、農業・工業・商業・福祉の多彩な学びを通じて地域の魅力発信やまちづくりに取り組んでいる高校です。',
+        jrTip: '飫肥城下町からもアクセスしやすい板敷エリアのランドマーク！GPS位置情報＆カメラ機能の動作確認スポットとしても使えます。',
+        recommendPoint: '飫肥城下町からもアクセスしやすい板敷エリアのランドマーク！GPS位置情報＆カメラ機能の動作確認スポットとしても使えます。',
+        photoTip: '青空と南国らしいフェニックスの木、周囲の緑豊かな山々を背景に明るくパシャリ！',
+        hashtags: ['#日南エモ旅', '#日南振徳', '#日南振徳高校', '#日南市', '#飫肥エリア'],
+        imageUrl: '/assets/aistudio/nichinan_shintoku_campus.jpg',
+        order: 34,
+        mapQuery: '宮崎県立日南振徳高等学校 日南市板敷410',
+        stampIcon: '🏫',
+        stampName: '日南振徳高校 チェックイン',
+        stampShort: '日南振徳',
+        stampColor: '#1D4ED8',
+        lat: 31.636722,
+        lng: 131.355066
       }
     ];
 
@@ -1234,10 +1357,12 @@
           fetchStandaloneAddress(userLocation.lat, userLocation.lng);
           renderSpotsList();
           renderGuideList();
+          updateStandaloneCameraGate();
         },
         err => {
           locationStatus = 'denied';
           updateLocationUI();
+          updateStandaloneCameraGate();
         },
         { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 }
       );
@@ -1252,6 +1377,7 @@
       fetchStandaloneAddress(userLocation.lat, userLocation.lng);
       renderSpotsList();
       renderGuideList();
+      updateStandaloneCameraGate();
     }
 
     function setSortMode(mode) {
@@ -1472,16 +1598,19 @@
             ` : ''}
             <div class="absolute bottom-3.5 left-3.5 right-3.5 text-white">
               <h3 class="font-black text-lg sm:text-xl leading-snug drop-shadow-md">${spot.name}</h3>
-              <p class="text-xs text-pink-200 font-bold line-clamp-1 mt-0.5">${spot.subtitle}</p>
             </div>
           </div>
           <div class="p-4 sm:p-5 space-y-3 bg-white">
-            <p class="text-xs text-slate-600 leading-relaxed font-medium">${spot.description}</p>
-            <div class="p-3 rounded-2xl bg-[#FFF6F3] border border-pink-100 flex items-start gap-2.5 text-slate-700 text-xs">
-              <span class="text-lg shrink-0">✨</span>
-              <div>
-                <strong class="text-rose-500 font-black">日南・串間エモ旅おすすめPoint：</strong>
-                <span class="text-slate-600 font-medium">${spot.jrTip}</span>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap gap-1">
+                ${(spot.hashtags || []).slice(0, 3).map(tag => `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-50 text-slate-600 border border-slate-200/60">${tag}</span>`).join('')}
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" title="Instagramを開く" class="w-7 h-7 rounded-full flex items-center justify-center bg-[linear-gradient(135deg,#f58529,#dd2a7b,#8134af)] text-white text-[11px] font-black shadow-2xs">IG</a>
+                <a href="https://x.com/intent/tweet?text=${encodeURIComponent((spot.name.split('（')[0]) + ' ' + (spot.hashtags || []).join(' '))}" target="_blank" rel="noopener noreferrer" title="Xで投稿" class="w-7 h-7 rounded-full flex items-center justify-center bg-slate-900 text-white text-[11px] font-black shadow-2xs">𝕏</a>
+                <button type="button" onclick="openSpotInGuide('${spot.id}')" title="スポットガイドで紹介を見る" class="h-7 px-2.5 rounded-full flex items-center gap-1 bg-gradient-to-r from-emerald-400 to-teal-500 text-white text-[10px] font-black shadow-2xs">
+                  <span>🧭</span><span>ガイド</span>
+                </button>
               </div>
             </div>
             <div class="pt-2 border-t border-pink-50">
@@ -1614,7 +1743,8 @@
 
       displaySpots.forEach(spot => {
         const card = document.createElement('div');
-        card.className = 'bg-white rounded-[28px] overflow-hidden border-2 border-pink-100 shadow-sm p-4 sm:p-5 space-y-3';
+        card.id = `guide-spot-${spot.id}`;
+        card.className = 'bg-white rounded-[28px] overflow-hidden border-2 border-pink-100 shadow-sm p-4 sm:p-5 space-y-3 transition-all duration-500';
         card.innerHTML = `
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
@@ -1627,6 +1757,7 @@
               </span>
             ` : ''}
           </div>
+          <p class="text-xs font-black text-rose-500 leading-snug">${spot.subtitle}</p>
           <p class="text-xs text-slate-600 font-medium leading-relaxed">${spot.description}</p>
           <div class="p-3 rounded-2xl bg-[#FCF8FF] border border-purple-100 text-purple-900 text-xs">
             <strong class="font-black text-purple-800 block mb-0.5">📸 おすすめ撮影スポット＆アングル：</strong>${spot.photoTip}
@@ -1653,18 +1784,32 @@
       });
     }
 
+    function openSpotInGuide(spotId) {
+      switchTab('guide');
+      setTimeout(() => {
+        const el = document.getElementById(`guide-spot-${spotId}`);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el.classList.add('border-rose-400', 'ring-4', 'ring-rose-200');
+          setTimeout(() => el.classList.remove('border-rose-400', 'ring-4', 'ring-rose-200'), 2500);
+        }
+      }, 100);
+    }
+
     // Tab Switching
     function switchTab(tabId) {
       document.getElementById('tab-home').classList.add('hidden');
+      document.getElementById('tab-stampbook').classList.add('hidden');
       document.getElementById('tab-ticket').classList.add('hidden');
       document.getElementById('tab-guide').classList.add('hidden');
 
-      document.getElementById('nav-btn-home').className = 'flex flex-col items-center justify-center w-24 h-13 rounded-2xl text-slate-400 font-bold';
-      document.getElementById('nav-btn-ticket').className = 'flex flex-col items-center justify-center w-24 h-13 rounded-2xl text-slate-400 font-bold relative';
-      document.getElementById('nav-btn-guide').className = 'flex flex-col items-center justify-center w-24 h-13 rounded-2xl text-slate-400 font-bold';
+      document.getElementById('nav-btn-home').className = 'flex flex-col items-center justify-center flex-1 max-w-[96px] h-13 px-1 rounded-2xl text-slate-400 font-bold';
+      document.getElementById('nav-btn-stampbook').className = 'flex flex-col items-center justify-center flex-1 max-w-[96px] h-13 px-1 rounded-2xl text-slate-400 font-bold';
+      document.getElementById('nav-btn-ticket').className = 'flex flex-col items-center justify-center flex-1 max-w-[96px] h-13 px-1 rounded-2xl text-slate-400 font-bold relative';
+      document.getElementById('nav-btn-guide').className = 'flex flex-col items-center justify-center flex-1 max-w-[96px] h-13 px-1 rounded-2xl text-slate-400 font-bold';
 
       document.getElementById(`tab-${tabId}`).classList.remove('hidden');
-      document.getElementById(`nav-btn-${tabId}`).className = 'flex flex-col items-center justify-center w-24 h-13 rounded-2xl text-rose-500 font-black bg-pink-50/80 shadow-2xs relative';
+      document.getElementById(`nav-btn-${tabId}`).className = 'flex flex-col items-center justify-center flex-1 max-w-[96px] h-13 px-1 rounded-2xl text-rose-500 font-black bg-pink-50/80 shadow-2xs relative';
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1696,12 +1841,151 @@
       }
 
       currentPreviewUrl = '';
+      stopStandaloneCamera();
       document.getElementById('modal-file-input').value = '';
       document.getElementById('modal-preview-container').classList.add('hidden');
+      document.getElementById('modal-camera-error').classList.add('hidden');
+      updateStandaloneCameraGate();
       document.getElementById('stamp-modal').classList.remove('hidden');
     }
 
+    const STANDALONE_UNLOCK_RADIUS_KM = 0.3; // 300m
+    let standaloneCameraStream = null;
+    let standaloneFacingMode = 'environment';
+
+    function isAtActiveSpotStandalone() {
+      if (!activeModalSpot || locationStatus !== 'ready' || !userLocation) return false;
+      const dist = calcDistanceKm(userLocation.lat, userLocation.lng, activeModalSpot.lat, activeModalSpot.lng);
+      return dist <= STANDALONE_UNLOCK_RADIUS_KM;
+    }
+
+    function updateStandaloneCameraGate() {
+      const lockedEl = document.getElementById('modal-camera-locked');
+      const lockedMsg = document.getElementById('modal-camera-locked-msg');
+      const triggerEl = document.getElementById('modal-camera-trigger');
+      const hintEl = document.getElementById('modal-camera-unlocked-hint');
+      const submitBtn = document.getElementById('modal-submit-btn');
+      if (!activeModalSpot || !lockedEl || !triggerEl) return;
+
+      const atSpot = isAtActiveSpotStandalone();
+      if (atSpot) {
+        const dist = calcDistanceKm(userLocation.lat, userLocation.lng, activeModalSpot.lat, activeModalSpot.lng);
+        lockedEl.classList.add('hidden');
+        if (!currentPreviewUrl && !standaloneCameraStream) triggerEl.classList.remove('hidden');
+        if (hintEl) hintEl.innerText = `📍 現地到着OK（${formatDist(dist)}）！カメラを起動して撮影してね`;
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.classList.remove('opacity-45', 'cursor-not-allowed');
+        }
+      } else {
+        if (standaloneCameraStream) stopStandaloneCamera();
+        triggerEl.classList.add('hidden');
+        document.getElementById('modal-preview-container').classList.add('hidden');
+        lockedEl.classList.remove('hidden');
+        if (lockedMsg) {
+          if (locationStatus === 'loading') {
+            lockedMsg.innerText = '現在地を確認しています...';
+          } else if (locationStatus === 'simulated') {
+            lockedMsg.innerText = 'テスト用の仮想位置のため撮影できません。実際のGPS位置情報を取得してください。';
+          } else if (locationStatus === 'ready' && userLocation) {
+            const dist = calcDistanceKm(userLocation.lat, userLocation.lng, activeModalSpot.lat, activeModalSpot.lng);
+            lockedMsg.innerText = `スポットから 300m 以内でカメラが解放されます（現在：あと ${formatDist(dist)}）`;
+          } else {
+            lockedMsg.innerText = '現在地（GPS）が未取得のため撮影できません。位置情報を許可して現地で確認してください。';
+          }
+        }
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.classList.add('opacity-45', 'cursor-not-allowed');
+        }
+      }
+    }
+
+    function stopStandaloneCamera() {
+      if (standaloneCameraStream) {
+        standaloneCameraStream.getTracks().forEach(track => track.stop());
+        standaloneCameraStream = null;
+      }
+      const camContainer = document.getElementById('modal-camera-container');
+      if (camContainer) camContainer.classList.add('hidden');
+      if (!currentPreviewUrl && isAtActiveSpotStandalone()) {
+        const trigger = document.getElementById('modal-camera-trigger');
+        if (trigger) trigger.classList.remove('hidden');
+      }
+    }
+
+    async function startStandaloneCamera(targetFacing = standaloneFacingMode) {
+      const errEl = document.getElementById('modal-camera-error');
+      errEl.classList.add('hidden');
+
+      if (!isAtActiveSpotStandalone()) {
+        errEl.innerText = 'このスポットから300m以内に到着してから撮影してください。';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        try {
+          if (standaloneCameraStream) {
+            standaloneCameraStream.getTracks().forEach(track => track.stop());
+            standaloneCameraStream = null;
+          }
+          standaloneCameraStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: { ideal: targetFacing } },
+            audio: false
+          });
+          standaloneFacingMode = targetFacing;
+          const video = document.getElementById('modal-camera-video');
+          video.srcObject = standaloneCameraStream;
+          video.play().catch(() => {});
+          document.getElementById('modal-camera-trigger').classList.add('hidden');
+          document.getElementById('modal-preview-container').classList.add('hidden');
+          document.getElementById('modal-camera-container').classList.remove('hidden');
+          return;
+        } catch (e) {
+          const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+          if (isMobile) {
+            document.getElementById('modal-file-input').click();
+            return;
+          }
+          errEl.innerText = 'カメラを起動できませんでした。カメラへのアクセスを許可してください。';
+          errEl.classList.remove('hidden');
+          return;
+        }
+      }
+
+      const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+      if (isMobile) {
+        document.getElementById('modal-file-input').click();
+      } else {
+        errEl.innerText = 'カメラを起動できませんでした。カメラへのアクセスを許可してください。';
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    function takeStandaloneSnapshot() {
+      const video = document.getElementById('modal-camera-video');
+      if (!video || !video.videoWidth || !video.videoHeight) return;
+      const scale = Math.min(1, 1280 / Math.max(video.videoWidth, video.videoHeight));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(video.videoWidth * scale));
+      canvas.height = Math.max(1, Math.round(video.videoHeight * scale));
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      currentPreviewUrl = canvas.toDataURL('image/jpeg', 0.85);
+      document.getElementById('modal-preview-img').src = currentPreviewUrl;
+      stopStandaloneCamera();
+      document.getElementById('modal-camera-trigger').classList.add('hidden');
+      document.getElementById('modal-preview-container').classList.remove('hidden');
+    }
+
+    function switchStandaloneCamera() {
+      const nextFacing = standaloneFacingMode === 'environment' ? 'user' : 'environment';
+      startStandaloneCamera(nextFacing);
+    }
+
     function closeStampModal() {
+      stopStandaloneCamera();
       document.getElementById('stamp-modal').classList.add('hidden');
     }
 
@@ -1717,14 +2001,6 @@
       }, 2000);
     }
 
-    function useDemoScreenshot() {
-      if (!activeModalSpot) return;
-      currentPreviewUrl = activeModalSpot.imageUrl;
-      const previewImg = document.getElementById('modal-preview-img');
-      previewImg.src = currentPreviewUrl;
-      document.getElementById('modal-preview-container').classList.remove('hidden');
-    }
-
     function previewSelectedImage(event) {
       const file = event.target.files[0];
       if (file) {
@@ -1732,6 +2008,7 @@
         reader.onload = e => {
           currentPreviewUrl = e.target.result;
           document.getElementById('modal-preview-img').src = currentPreviewUrl;
+          document.getElementById('modal-camera-trigger').classList.add('hidden');
           document.getElementById('modal-preview-container').classList.remove('hidden');
         };
         reader.readAsDataURL(file);
@@ -1741,7 +2018,9 @@
     function submitStamp() {
       if (!activeModalSpot) return;
       if (!currentPreviewUrl) {
-        alert('投稿スクリーンショットを選択または「テスト用スクショを適用」を押してください');
+        const errEl = document.getElementById('modal-camera-error');
+        errEl.innerText = 'スタンプを捺すにはカメラで写真を撮影してください';
+        errEl.classList.remove('hidden');
         return;
       }
 
@@ -1823,8 +2102,481 @@
       }
     }
 
+    // Interactive Tutorial Mode
+    const STANDALONE_TUTORIAL_KEY = 'nichinan_kushima_tutorial_done_v1';
+    const STANDALONE_TUTORIAL_STEPS = [
+      {
+        tab: 'home',
+        emoji: '🌴',
+        badge: 'ようこそ ♡',
+        title: '日南・串間エモ旅へようこそ！',
+        desc: '日南市・串間市の全33スポットを巡るデジタルスタンプラリーです。気になる場所を訪れて写真を撮るだけでスタンプが集まります！',
+        tip: 'スタンプを5つ集めると、対象店舗で使える「1,000円分の商品券」が解放されます🛍️'
+      },
+      {
+        tab: 'home',
+        emoji: '🔍',
+        badge: 'スポット探し',
+        title: 'キーワード検索でサッと絞り込み',
+        desc: 'スポット名や地名、グルメなどを入力するとスポット一覧がリアルタイムに絞り込まれます。',
+        tip: '「#飫肥」「#串間」「#神社」「#マンゴー」などの人気ワードボタンも便利です！'
+      },
+      {
+        tab: 'home',
+        emoji: '📍',
+        badge: '現在地ナビ',
+        title: '現在地から近い順に並び替え',
+        desc: '「現在地を更新」または「日南駅で試す」で距離を計算し、近いスポットから順にチェックできます。',
+        tip: '各スポットの「そこに行く！」ボタンからGoogleマップのルート案内を開けます🗺️'
+      },
+      {
+        tab: 'home',
+        emoji: '📸',
+        badge: 'スタンプ獲得',
+        title: 'カメラで撮ってスタンプGET！',
+        desc: '①ハッシュタグをコピー → ②Instagram/Xに投稿 → ③カメラでその場の写真を撮影、の3ステップでスタンプ獲得！',
+        tip: 'お気に入りの映えスポットをどんどん巡ろう✨'
+      },
+      {
+        tab: 'stampbook',
+        emoji: '📖',
+        badge: 'スタンプ帳',
+        title: '集めたスタンプと思い出アルバム',
+        desc: '下の「スタンプ帳」タブから、獲得したスタンプの進捗と撮影した思い出写真をいつでも見返せます！',
+        tip: 'スタンプは5つ集めるとコンプリートです🎉'
+      },
+      {
+        tab: 'ticket',
+        emoji: '🛍️',
+        badge: 'ごほうび商品券',
+        title: '5個達成で1,000円商品券を解放！',
+        desc: 'スタンプが5つ揃うと「1,000円商品券」タブから商品券が使えるようになります。お会計時に店員さんへ提示してね！',
+        tip: '右上の「?」ボタンからいつでもこのチュートリアルを見返せます♡'
+      }
+    ];
+    let standaloneTutorialIndex = 0;
+
+    function renderStandaloneTutorialStep() {
+      const step = STANDALONE_TUTORIAL_STEPS[standaloneTutorialIndex];
+      const total = STANDALONE_TUTORIAL_STEPS.length;
+      if (step.tab && typeof switchTab === 'function') switchTab(step.tab);
+      document.getElementById('st-tut-step').innerText = `STEP ${standaloneTutorialIndex + 1} / ${total}`;
+      document.getElementById('st-tut-emoji').innerText = step.emoji;
+      document.getElementById('st-tut-badge').innerText = step.badge;
+      document.getElementById('st-tut-title').innerText = step.title;
+      document.getElementById('st-tut-desc').innerText = step.desc;
+      document.getElementById('st-tut-tip').innerText = step.tip;
+      const prevBtn = document.getElementById('st-tut-prev');
+      prevBtn.disabled = standaloneTutorialIndex === 0;
+      prevBtn.classList.toggle('opacity-40', standaloneTutorialIndex === 0);
+      document.getElementById('st-tut-next').innerText = standaloneTutorialIndex === total - 1 ? 'さっそく旅をはじめる！ ✨' : 'つぎへ →';
+      const dots = document.getElementById('st-tut-dots');
+      dots.innerHTML = STANDALONE_TUTORIAL_STEPS.map((_, i) =>
+        `<button type="button" onclick="goStandaloneTutorialStep(${i})" class="h-2 rounded-full transition-all ${i === standaloneTutorialIndex ? 'w-6 bg-rose-500' : 'w-2 bg-pink-200'}"></button>`
+      ).join('');
+    }
+
+    function openStandaloneTutorial() {
+      standaloneTutorialIndex = 0;
+      document.getElementById('standalone-tutorial-modal').classList.remove('hidden');
+      renderStandaloneTutorialStep();
+    }
+
+    function closeStandaloneTutorial() {
+      const dontShow = document.getElementById('st-tut-dontshow').checked;
+      try {
+        if (dontShow) localStorage.setItem(STANDALONE_TUTORIAL_KEY, '1');
+        else localStorage.removeItem(STANDALONE_TUTORIAL_KEY);
+      } catch (e) {}
+      document.getElementById('standalone-tutorial-modal').classList.add('hidden');
+    }
+
+    function prevStandaloneTutorialStep() {
+      if (standaloneTutorialIndex > 0) {
+        standaloneTutorialIndex--;
+        renderStandaloneTutorialStep();
+      }
+    }
+
+    function nextStandaloneTutorialStep() {
+      if (standaloneTutorialIndex < STANDALONE_TUTORIAL_STEPS.length - 1) {
+        standaloneTutorialIndex++;
+        renderStandaloneTutorialStep();
+      } else {
+        closeStandaloneTutorial();
+      }
+    }
+
+    function goStandaloneTutorialStep(idx) {
+      standaloneTutorialIndex = idx;
+      renderStandaloneTutorialStep();
+    }
+
     // Start on DOM ready
-    window.addEventListener('DOMContentLoaded', init);
+    window.addEventListener('DOMContentLoaded', () => {
+      init();
+      initStandaloneAuth();
+    });
+
+    // Password (PBKDF2-SHA256) + WebAuthn Device Biometric Login
+    const ST_AUTH_KEY = 'nichinan_kushima_auth_v1';
+    let stAuthUnlocked = false;
+    let stFailedAttempts = 0;
+
+    function stBytesToB64Url(bytes) {
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+    function stB64UrlToBytes(str) {
+      const p = str.replace(/-/g, '+').replace(/_/g, '/');
+      const pad = (4 - (p.length % 4)) % 4;
+      const bin = atob(p + '='.repeat(pad));
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+    function stDetectAuthLabel() {
+      const ua = navigator.userAgent || '';
+      if (/iPhone|iPad|iPod/i.test(ua)) return 'Face ID / Touch ID';
+      if (/Android/i.test(ua)) return '指紋認証・顔認証';
+      if (/Macintosh/i.test(ua)) return 'Touch ID';
+      if (/Windows/i.test(ua)) return 'Windows Hello';
+      return '端末の生体認証';
+    }
+    async function stHashPw(pw, saltB64) {
+      const salt = saltB64 ? stB64UrlToBytes(saltB64) : crypto.getRandomValues(new Uint8Array(16));
+      const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), { name: 'PBKDF2' }, false, ['deriveBits']);
+      const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt, iterations: 210000, hash: 'SHA-256' }, key, 256);
+      return { hash: stBytesToB64Url(new Uint8Array(bits)), salt: stBytesToB64Url(salt), iterations: 210000 };
+    }
+    function stLoadProfile() {
+      try {
+        const raw = localStorage.getItem(ST_AUTH_KEY);
+        if (!raw) return null;
+        const p = JSON.parse(raw);
+        return (p && p.passwordHash && p.salt) ? p : null;
+      } catch { return null; }
+    }
+    function stShowAuthErr(msg) {
+      const el = document.getElementById('st-auth-error');
+      if (!el) return;
+      if (msg) { el.textContent = msg; el.classList.remove('hidden'); }
+      else { el.textContent = ''; el.classList.add('hidden'); }
+    }
+    function initStandaloneAuth() {
+      const overlay = document.getElementById('standalone-auth-overlay');
+      const profile = stLoadProfile();
+      const label = stDetectAuthLabel();
+      document.getElementById('st-auth-enroll-label').textContent = `${label} を登録する`;
+      document.getElementById('st-auth-bio-btn-label').textContent = `${label} でログイン`;
+      stShowAuthErr('');
+      overlay.classList.remove('hidden');
+      document.getElementById('st-auth-setup').classList.toggle('hidden', !!profile);
+      document.getElementById('st-auth-enroll').classList.add('hidden');
+      document.getElementById('st-auth-login').classList.toggle('hidden', !profile);
+      if (profile) {
+        document.getElementById('st-auth-welcome').textContent = `おかえりなさい、${profile.displayName || 'ゲスト'} さん ♡`;
+        document.getElementById('st-auth-bio-wrap').classList.toggle('hidden', !(profile.biometricEnabled && profile.credentialId));
+      }
+    }
+    function unlockStandaloneApp() {
+      stAuthUnlocked = true;
+      document.getElementById('standalone-auth-overlay').classList.add('hidden');
+      try {
+        if (localStorage.getItem(STANDALONE_TUTORIAL_KEY) !== '1') {
+          openStandaloneTutorial();
+        }
+      } catch (e) {}
+    }
+    function lockStandaloneApp() {
+      stAuthUnlocked = false;
+      document.getElementById('st-login-pw').value = '';
+      initStandaloneAuth();
+    }
+    async function submitStandaloneSetup(e) {
+      e.preventDefault();
+      stShowAuthErr('');
+      const name = document.getElementById('st-setup-name').value.trim();
+      const pw = document.getElementById('st-setup-pw').value;
+      const pw2 = document.getElementById('st-setup-pw2').value;
+      if (!name) return stShowAuthErr('ニックネームを入力してください。');
+      if (pw.length < 6) return stShowAuthErr('パスワードは6文字以上で設定してください。');
+      if (pw !== pw2) return stShowAuthErr('確認用パスワードが一致しません。');
+      try {
+        const res = await stHashPw(pw);
+        const profile = {
+          displayName: name.slice(0, 24),
+          passwordHash: res.hash,
+          salt: res.salt,
+          iterations: res.iterations,
+          biometricEnabled: false,
+          credentialId: null,
+          deviceAuthLabel: stDetectAuthLabel(),
+          createdAt: new Date().toISOString()
+        };
+        localStorage.setItem(ST_AUTH_KEY, JSON.stringify(profile));
+        document.getElementById('st-setup-pw').value = '';
+        document.getElementById('st-setup-pw2').value = '';
+        document.getElementById('st-auth-setup').classList.add('hidden');
+        document.getElementById('st-auth-enroll').classList.remove('hidden');
+      } catch {
+        stShowAuthErr('暗号化を利用できません（HTTPS環境でお試しください）。');
+      }
+    }
+    function stGetSafeRpId() {
+      const h = location.hostname || '';
+      if (!h || /^\d{1,3}(\.\d{1,3}){3}$/.test(h) || h.includes(':')) return undefined;
+      return h;
+    }
+    function stIsInIframe() {
+      try { return window.self !== window.top; } catch { return true; }
+    }
+    function stShowIframeLink(show) {
+      const el = document.getElementById('st-auth-iframe-link');
+      if (!el) return;
+      if (show) {
+        const a = document.getElementById('st-auth-open-browser');
+        if (a) a.setAttribute('href', location.href);
+        el.classList.remove('hidden');
+      } else {
+        el.classList.add('hidden');
+      }
+    }
+    function stConstEq(a, b) {
+      if (a.length !== b.length) return false;
+      let d = 0;
+      for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+      return d === 0;
+    }
+    let stLockoutUntil = 0;
+    async function enrollStandaloneBiometric() {
+      stShowAuthErr('');
+      stShowIframeLink(false);
+      const profile = stLoadProfile();
+      if (!profile) return;
+      if (!window.isSecureContext) {
+        return stShowAuthErr('安全な接続（HTTPS）ではないため顔認証を起動できません。');
+      }
+      if (!window.PublicKeyCredential || !navigator.credentials) {
+        return stShowAuthErr('このブラウザでは顔認証・指紋認証に対応していません。Safari / Chrome でお試しください。');
+      }
+      const rpId = stGetSafeRpId();
+      const rp = rpId ? { name: '日南・串間エモ旅', id: rpId } : { name: '日南・串間エモ旅' };
+      const strategies = [
+        { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'discouraged', requireResidentKey: false },
+        { authenticatorAttachment: 'platform', userVerification: 'preferred', residentKey: 'preferred' },
+        { userVerification: 'preferred' }
+      ];
+      for (let i = 0; i < strategies.length; i++) {
+        const started = Date.now();
+        try {
+          const cred = await navigator.credentials.create({
+            publicKey: {
+              challenge: crypto.getRandomValues(new Uint8Array(32)),
+              rp,
+              user: { id: crypto.getRandomValues(new Uint8Array(16)), name: profile.displayName, displayName: profile.displayName },
+              pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }, { type: 'public-key', alg: -8 }],
+              authenticatorSelection: strategies[i],
+              timeout: 60000,
+              attestation: 'none'
+            }
+          });
+          if (!cred) return stShowAuthErr('認証がキャンセルされました。');
+          profile.biometricEnabled = true;
+          profile.credentialId = stBytesToB64Url(new Uint8Array(cred.rawId));
+          localStorage.setItem(ST_AUTH_KEY, JSON.stringify(profile));
+          unlockStandaloneApp();
+          return;
+        } catch (err) {
+          const name = err && err.name ? err.name : '';
+          const msg = err && err.message ? String(err.message).toLowerCase() : '';
+          if ((name === 'NotSupportedError' || name === 'ConstraintError') && i < strategies.length - 1) continue;
+          if (stIsInIframe() && (name === 'SecurityError' || msg.includes('publickey-credentials') || msg.includes('policy') || Date.now() - started < 800)) {
+            stShowAuthErr('プレビュー枠内ではブラウザの制限により顔認証を起動できません。下のボタンから Safari / Chrome で直接開いてください。');
+            stShowIframeLink(true);
+            return;
+          }
+          if (name === 'NotSupportedError' || name === 'ConstraintError') {
+            return stShowAuthErr('端末側で顔認証・指紋認証（画面ロック）が設定されていないため起動できませんでした。');
+          }
+          if (name === 'NotAllowedError' || name === 'AbortError') {
+            return stShowAuthErr('認証がキャンセルまたはタイムアウトされました。もう一度お試しください。');
+          }
+          return stShowAuthErr('生体認証を起動できませんでした。Safari / Chrome で直接開いてお試しください。');
+        }
+      }
+    }
+    async function loginStandaloneBiometric() {
+      stShowAuthErr('');
+      stShowIframeLink(false);
+      const profile = stLoadProfile();
+      if (!profile || !profile.credentialId) return;
+      const rpId = stGetSafeRpId();
+      const verifications = ['required', 'preferred'];
+      for (let i = 0; i < verifications.length; i++) {
+        const started = Date.now();
+        try {
+          const pk = {
+            challenge: crypto.getRandomValues(new Uint8Array(32)),
+            allowCredentials: [{ id: stB64UrlToBytes(profile.credentialId), type: 'public-key' }],
+            userVerification: verifications[i],
+            timeout: 60000
+          };
+          if (rpId) pk.rpId = rpId;
+          const res = await navigator.credentials.get({ publicKey: pk });
+          if (res) { unlockStandaloneApp(); return; }
+        } catch (err) {
+          const name = err && err.name ? err.name : '';
+          if ((name === 'NotSupportedError' || name === 'ConstraintError') && i < verifications.length - 1) continue;
+          if (stIsInIframe() && (name === 'SecurityError' || Date.now() - started < 800)) {
+            stShowAuthErr('プレビュー枠内では顔認証を起動できません。Safari / Chrome で直接開いてください。');
+            stShowIframeLink(true);
+            return;
+          }
+          stShowAuthErr('生体認証を完了できませんでした。パスワードでログインしてください。');
+          return;
+        }
+      }
+    }
+    async function loginStandalonePassword(e) {
+      e.preventDefault();
+      stShowAuthErr('');
+      stShowIframeLink(false);
+      if (stLockoutUntil && Date.now() < stLockoutUntil) {
+        const rem = Math.ceil((stLockoutUntil - Date.now()) / 1000);
+        return stShowAuthErr('入力ミスが続いたため、あと ' + rem + ' 秒お待ちください。');
+      }
+      const profile = stLoadProfile();
+      if (!profile) return;
+      const pw = document.getElementById('st-login-pw').value;
+      const res = await stHashPw(pw, profile.salt);
+      document.getElementById('st-login-pw').value = '';
+      if (stConstEq(res.hash, profile.passwordHash)) {
+        stFailedAttempts = 0;
+        stLockoutUntil = 0;
+        unlockStandaloneApp();
+      } else {
+        stFailedAttempts++;
+        if (stFailedAttempts >= 5) {
+          stLockoutUntil = Date.now() + 15000;
+          stFailedAttempts = 0;
+          stShowAuthErr('入力ミスが続いたため、15秒お待ちください。');
+        } else {
+          stShowAuthErr('パスワードが違います（あと ' + (5 - stFailedAttempts) + ' 回で一時ロック）');
+        }
+      }
+    }
+    function resetStandaloneAuth() {
+      localStorage.removeItem(ST_AUTH_KEY);
+      userStamps = [];
+      userTicket = { isUnlocked: false, isUsed: false, usedAt: null, code: 'NIC-1000-2026-' + Math.random().toString(36).substring(2, 6).toUpperCase() };
+      saveState();
+      renderApp();
+      document.getElementById('st-forgot-box').classList.add('hidden');
+      initStandaloneAuth();
+    }
   </script>
+
+  <!-- Login & Device Biometric Overlay -->
+  <div id="standalone-auth-overlay" class="fixed inset-0 z-[80] flex items-center justify-center p-4 bg-gradient-to-br from-rose-50 via-pink-50 to-amber-50 overflow-y-auto">
+    <div class="w-full max-w-md bg-white rounded-[32px] border-2 border-pink-100 shadow-2xl overflow-hidden">
+      <div class="bg-gradient-to-r from-rose-400 via-pink-400 to-amber-300 px-6 py-6 text-white text-center">
+        <div class="w-14 h-14 rounded-2xl bg-white/95 text-3xl flex items-center justify-center mx-auto mb-2 shadow-md -rotate-3">🌴</div>
+        <h1 class="text-xl font-black">日南・串間エモ旅</h1>
+        <p class="text-[11px] text-pink-50 font-bold">Nichinan & Kushima Emo Trip</p>
+      </div>
+      <div class="p-6 space-y-4">
+        <p id="st-auth-error" class="hidden p-3 rounded-2xl bg-rose-50 border border-rose-200 text-rose-600 text-xs font-bold"></p>
+        <div id="st-auth-iframe-link" class="hidden text-center">
+          <a id="st-auth-open-browser" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 w-full py-2.5 px-4 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-black text-xs shadow-xs">
+            ↗ ブラウザで直接開いて顔認証を使う
+          </a>
+        </div>
+
+        <form id="st-auth-setup" onsubmit="submitStandaloneSetup(event)" class="space-y-3">
+          <div class="text-center space-y-1">
+            <h2 class="text-base font-black text-slate-800">はじめにログイン設定をしよう</h2>
+            <p class="text-xs text-slate-500">パスワード設定後、このスマホの顔・指紋認証を登録できます。</p>
+          </div>
+          <input id="st-setup-name" type="text" maxlength="24" placeholder="ニックネーム（例：みなみ）" class="w-full px-3.5 py-2.5 rounded-2xl bg-pink-50/50 border-2 border-pink-100 text-sm font-bold focus:outline-none focus:border-rose-400" />
+          <input id="st-setup-pw" type="password" placeholder="パスワード（6文字以上）" class="w-full px-3.5 py-2.5 rounded-2xl bg-pink-50/50 border-2 border-pink-100 text-sm font-bold focus:outline-none focus:border-rose-400" />
+          <input id="st-setup-pw2" type="password" placeholder="パスワード（確認用）" class="w-full px-3.5 py-2.5 rounded-2xl bg-pink-50/50 border-2 border-pink-100 text-sm font-bold focus:outline-none focus:border-rose-400" />
+          <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-rose-400 to-pink-500 text-white font-black text-sm shadow-md">パスワードを設定して次へ →</button>
+        </form>
+
+        <div id="st-auth-enroll" class="hidden space-y-3 text-center">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-500 text-white text-2xl flex items-center justify-center mx-auto shadow-md">🔐</div>
+          <h2 class="text-base font-black text-slate-800">かんたん認証を設定しますか？</h2>
+          <p class="text-xs text-slate-500">登録すると次回から顔認証・指紋認証で1タップログインできます。</p>
+          <button type="button" onclick="enrollStandaloneBiometric()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-500 text-white font-black text-sm shadow-md">
+            <span id="st-auth-enroll-label">生体認証を登録する</span>
+          </button>
+          <button type="button" onclick="unlockStandaloneApp()" class="w-full py-2.5 rounded-2xl bg-pink-50 text-rose-600 border border-pink-200 font-black text-xs">あとで設定してアプリをはじめる</button>
+        </div>
+
+        <div id="st-auth-login" class="hidden space-y-3">
+          <h2 id="st-auth-welcome" class="text-base font-black text-slate-800 text-center">おかえりなさい ♡</h2>
+          <div id="st-auth-bio-wrap" class="hidden space-y-2">
+            <button type="button" onclick="loginStandaloneBiometric()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-500 text-white font-black text-sm shadow-md">
+              🔐 <span id="st-auth-bio-btn-label">生体認証でログイン</span>
+            </button>
+            <p class="text-[10px] text-center text-slate-400 font-bold">またはパスワードでログイン</p>
+          </div>
+          <form onsubmit="loginStandalonePassword(event)" class="space-y-3">
+            <input id="st-login-pw" type="password" placeholder="パスワードを入力" class="w-full px-3.5 py-2.5 rounded-2xl bg-pink-50/50 border-2 border-pink-100 text-sm font-bold focus:outline-none focus:border-rose-400" />
+            <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-rose-400 to-pink-500 text-white font-black text-sm shadow-md">パスワードでログイン</button>
+          </form>
+          <div class="text-right">
+            <button type="button" onclick="document.getElementById('st-forgot-box').classList.toggle('hidden')" class="text-[11px] font-bold text-rose-400 underline">パスワードを忘れた場合</button>
+          </div>
+          <div id="st-forgot-box" class="hidden p-3 rounded-2xl bg-rose-50 border border-rose-200 text-xs space-y-2">
+            <p class="font-bold text-rose-700">再設定するとログイン情報・スタンプ・商品券が初期化されます。</p>
+            <button type="button" onclick="resetStandaloneAuth()" class="px-3 py-1.5 rounded-full bg-rose-500 text-white font-black text-[11px]">初期化して再設定</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tutorial Mode Modal -->
+  <div id="standalone-tutorial-modal" class="hidden fixed inset-0 z-[75] flex items-center justify-center p-3 sm:p-5 bg-slate-950/75 backdrop-blur-xs">
+    <div class="w-full max-w-lg max-h-[88dvh] flex flex-col bg-white rounded-[28px] border border-slate-200 shadow-2xl overflow-hidden">
+      <div class="bg-gradient-to-r from-rose-600 to-pink-600 px-5 py-4 text-white flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2.5">
+          <span id="st-tut-step" class="px-2.5 py-1 rounded-lg bg-white/20 text-xs font-black">STEP 1 / 6</span>
+          <span class="text-xs font-bold text-white/95">使い方ガイド</span>
+        </div>
+        <button type="button" onclick="closeStandaloneTutorial()" class="px-3 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-xs font-black">とじる ✕</button>
+      </div>
+      <div class="p-5 sm:p-6 space-y-5 overflow-y-auto flex-1 bg-white">
+        <div class="flex items-center gap-4">
+          <div class="w-16 h-16 rounded-2xl bg-rose-50 border-2 border-rose-200 flex items-center justify-center text-4xl shrink-0">
+            <span id="st-tut-emoji">🌴</span>
+          </div>
+          <div class="space-y-1 min-w-0">
+            <p id="st-tut-badge" class="text-xs font-black text-rose-700">はじめに</p>
+            <h2 id="st-tut-title" class="text-lg sm:text-xl font-black text-slate-900 leading-snug"></h2>
+          </div>
+        </div>
+        <p id="st-tut-desc" class="text-sm sm:text-[15px] text-slate-700 font-medium leading-[1.8]"></p>
+        <div class="rounded-2xl bg-amber-50 border border-amber-200 border-l-4 border-l-amber-500 px-4 py-3 space-y-0.5">
+          <p class="text-[11px] font-black text-amber-800">💡 ポイント</p>
+          <p id="st-tut-tip" class="text-[13px] sm:text-sm font-bold text-amber-950 leading-relaxed"></p>
+        </div>
+      </div>
+      <div class="px-5 py-4 bg-slate-50 border-t border-slate-200 space-y-3 shrink-0">
+        <div id="st-tut-dots" class="flex items-center justify-center gap-1.5"></div>
+        <div class="flex items-center gap-2.5">
+          <button id="st-tut-prev" type="button" onclick="prevStandaloneTutorialStep()" class="min-h-[48px] px-4 rounded-2xl text-sm font-black bg-white border-2 border-slate-300 text-slate-700 hover:bg-slate-100">← もどる</button>
+          <button id="st-tut-next" type="button" onclick="nextStandaloneTutorialStep()" class="min-h-[48px] flex-1 px-5 rounded-2xl text-sm sm:text-base font-black text-white bg-rose-600 hover:bg-rose-700 shadow-md">つぎへ →</button>
+        </div>
+        <label class="flex items-center gap-2 pt-0.5 text-xs text-slate-500 font-bold cursor-pointer">
+          <input id="st-tut-dontshow" type="checkbox" checked class="rounded border-slate-300 text-rose-600 w-4 h-4">
+          <span>次回から自動で開かない</span>
+        </label>
+      </div>
+    </div>
+  </div>
 </body>
 </html>

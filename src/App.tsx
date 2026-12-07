@@ -4,7 +4,7 @@
  */
 
 import React, { useState, useEffect, useMemo } from 'react';
-import { MapPin, RotateCw, Sparkles, Map as MapIcon, ExternalLink, ChevronUp, ChevronDown, Palette, Moon, Sun, Search } from 'lucide-react';
+import { MapPin, RotateCw, Sparkles, Map as MapIcon, ExternalLink, ChevronUp, ChevronDown, Palette, Moon, Sun, Search, ArrowRight, Camera, BookOpen } from 'lucide-react';
 import { Header } from './components/Header';
 import { StampCard } from './components/StampCard';
 import { SpotCard } from './components/SpotCard';
@@ -19,6 +19,8 @@ import { ResetConfirmModal } from './components/ResetConfirmModal';
 import { LocationMapPanel } from './components/LocationMapPanel';
 import { ThemeModal, DEFAULT_THEME_SETTINGS, THEME_PALETTES } from './components/ThemeModal';
 import { SpotSearchBar, matchesSpotSearch } from './components/SpotSearchBar';
+import { TutorialOverlay } from './components/TutorialOverlay';
+import { LoginScreen } from './components/LoginScreen';
 import { Spot, StampRecord, TicketData, TabType, Coordinates, ThemeSettings } from './types';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { getLocalizedSpots } from './i18n/spotsI18n';
@@ -34,6 +36,7 @@ import {
 const STORAGE_STAMPS_KEY = 'nichinan_jr_stamps_v2';
 const STORAGE_TICKET_KEY = 'nichinan_jr_ticket_v2';
 const STORAGE_THEME_KEY = 'nichinan_kushima_theme_v1';
+const STORAGE_TUTORIAL_KEY = 'nichinan_kushima_tutorial_done_v1';
 const TOTAL_REQUIRED_STAMPS = 5;
 
 function generateTicketCode(): string {
@@ -74,6 +77,28 @@ function MainApp() {
   const [isMapOpen, setIsMapOpen] = useState<boolean>(true);
   const [themeSettings, setThemeSettings] = useState<ThemeSettings>(DEFAULT_THEME_SETTINGS);
   const [showThemeModal, setShowThemeModal] = useState(false);
+  const [guideFocusSpotId, setGuideFocusSpotId] = useState<string | null>(null);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [showTutorial, setShowTutorial] = useState(() => {
+    try {
+      return localStorage.getItem(STORAGE_TUTORIAL_KEY) !== '1';
+    } catch {
+      return false;
+    }
+  });
+
+  const handleCloseTutorial = (dontShowAgain: boolean) => {
+    setShowTutorial(false);
+    try {
+      if (dontShowAgain) {
+        localStorage.setItem(STORAGE_TUTORIAL_KEY, '1');
+      } else {
+        localStorage.removeItem(STORAGE_TUTORIAL_KEY);
+      }
+    } catch {
+      // ignore storage errors
+    }
+  };
 
   const localizedSpots = useMemo(() => getLocalizedSpots(lang), [lang]);
 
@@ -367,8 +392,73 @@ function MainApp() {
     />
   );
 
+  const filteredHomeSpots = useMemo(() => {
+    return sortedSpots.filter((spot) => {
+      if (!matchesSpotSearch(spot, searchQuery)) return false;
+      if (selectedCategory === 'all') return true;
+      if (selectedCategory === 'gourmet') {
+        return (
+          spot.id === 'aburatsu-coffee' ||
+          spot.id === 'bibinya' ||
+          spot.id === 'obiten-kura' ||
+          spot.id === 'kanetomo-cafe' ||
+          spot.id === 'shiba-berry' ||
+          spot.id === 'minami-strawberry' ||
+          spot.id === 'nikoniko-shop' ||
+          spot.id === 'ueno-pan' ||
+          spot.id === 'orange-tei'
+        );
+      }
+      if (selectedCategory === 'sightseeing') {
+        return (
+          spot.id === 'udo-jingu' ||
+          spot.id === 'sunmesse' ||
+          spot.id === 'obi-castle' ||
+          spot.id === 'aburatsu-shotengai' ||
+          spot.id === 'aburatsu-redbrick' ||
+          spot.id === 'michi-kitago' ||
+          spot.id === 'michi-sakatani' ||
+          spot.id === 'komura-memorial' ||
+          spot.id === 'nango-tropical-dome' ||
+          spot.id === 'inohae-valley' ||
+          spot.id === 'obuse-falls' ||
+          spot.id === 'yowara-jingu' ||
+          spot.id === 'kushima-jingu' ||
+          spot.id === 'komamiya-jingu' ||
+          spot.id === 'nemu-no-hana' ||
+          spot.id === 'nichinan-shintoku'
+        );
+      }
+      if (selectedCategory === 'sea') {
+        return (
+          spot.id === 'michi-no-eki-nango' ||
+          spot.id === 'sakaematsu-beach' ||
+          spot.id === 'futo-beach' ||
+          spot.id === 'futo-totoro' ||
+          spot.id === 'toi-misaki' ||
+          spot.id === 'kojima-island' ||
+          spot.id === 'iruka-land' ||
+          spot.id === 'marine-viewer-nango' ||
+          spot.id === 'nango-prince-hotel'
+        );
+      }
+      return true;
+    });
+  }, [sortedSpots, searchQuery, selectedCategory]);
+
+  const searchSection = (
+    <div id="tour-search-section" key="search-section" className="rounded-[24px]">
+      <SpotSearchBar
+        id="home-spot-search"
+        value={searchQuery}
+        onChange={setSearchQuery}
+        resultCount={filteredHomeSpots.length}
+      />
+    </div>
+  );
+
   const mapSection = (
-    <div key="map-section" className="p-3 sm:p-4 rounded-2xl bg-white border border-pink-100 shadow-2xs space-y-3">
+    <div id="tour-map-section" key="map-section" className="p-3 sm:p-4 rounded-2xl bg-white border border-pink-100 shadow-2xs space-y-3">
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
         <div className="flex items-center gap-1.5 text-xs font-black text-slate-700">
           <MapPin className="w-4 h-4 text-rose-500 fill-rose-100 shrink-0" />
@@ -546,7 +636,7 @@ function MainApp() {
         <LocationMapPanel
           userLocation={userLocation}
           accuracyMeters={locationAccuracy}
-          spots={sortedSpots}
+          spots={filteredHomeSpots}
           stamps={stamps}
           onSelectSpotModal={(targetSpot) => setModalSpotId(targetSpot.id)}
           onSetCustomLocation={handleSetCustomLocation}
@@ -556,7 +646,7 @@ function MainApp() {
   );
 
   const spotsSection = (
-    <div key="spots-section" className="space-y-4">
+    <div id="tour-spots-section" key="spots-section" className="space-y-4 rounded-2xl">
       {/* Spots list section header with inline layout switcher + category filters */}
       <div className="space-y-3 pt-1">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -570,62 +660,6 @@ function MainApp() {
             {t('stampsAcquired', { count: stamps.length, total: sortedSpots.length })}
           </span>
         </div>
-
-        {/* Search Bar */}
-        <SpotSearchBar
-          id="home-spot-search"
-          value={searchQuery}
-          onChange={setSearchQuery}
-          resultCount={
-            sortedSpots.filter((spot) => {
-              if (!matchesSpotSearch(spot, searchQuery)) return false;
-              if (selectedCategory === 'all') return true;
-              if (selectedCategory === 'gourmet') {
-                return (
-                  spot.id === 'aburatsu-coffee' ||
-                  spot.id === 'bibinya' ||
-                  spot.id === 'obiten-kura' ||
-                  spot.id === 'kanetomo-cafe' ||
-                  spot.id === 'shiba-berry' ||
-                  spot.id === 'minami-strawberry' ||
-                  spot.id === 'nikoniko-shop' ||
-                  spot.id === 'ueno-pan' ||
-                  spot.id === 'orange-tei'
-                );
-              }
-              if (selectedCategory === 'sightseeing') {
-                return (
-                  spot.id === 'udo-jingu' ||
-                  spot.id === 'sunmesse' ||
-                  spot.id === 'obi-castle' ||
-                  spot.id === 'aburatsu-shotengai' ||
-                  spot.id === 'aburatsu-redbrick' ||
-                  spot.id === 'michi-kitago' ||
-                  spot.id === 'michi-sakatani' ||
-                  spot.id === 'komura-memorial' ||
-                  spot.id === 'nango-tropical-dome' ||
-                  spot.id === 'inohae-valley' ||
-                  spot.id === 'obuse-falls' ||
-                  spot.id === 'yowara-jingu' ||
-                  spot.id === 'kushima-jingu' ||
-                  spot.id === 'komamiya-jingu'
-                );
-              }
-              if (selectedCategory === 'sea') {
-                return (
-                  spot.id === 'michi-no-eki-nango' ||
-                  spot.id === 'sakaematsu-beach' ||
-                  spot.id === 'futo-beach' ||
-                  spot.id === 'futo-totoro' ||
-                  spot.id === 'toi-misaki' ||
-                  spot.id === 'kojima-island' ||
-                  spot.id === 'iruka-land'
-                );
-              }
-              return true;
-            }).length
-          }
-        />
 
         {/* Category Filter Pills */}
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs no-scrollbar">
@@ -686,81 +720,29 @@ function MainApp() {
 
       {/* List of Spot Cards filtered */}
       <div className="space-y-4">
-        {(() => {
-          const filteredHomeSpots = sortedSpots.filter((spot) => {
-            if (!matchesSpotSearch(spot, searchQuery)) return false;
-            if (selectedCategory === 'all') return true;
-            if (selectedCategory === 'gourmet') {
-              return (
-                spot.id === 'aburatsu-coffee' ||
-                spot.id === 'bibinya' ||
-                spot.id === 'obiten-kura' ||
-                spot.id === 'kanetomo-cafe' ||
-                spot.id === 'shiba-berry' ||
-                spot.id === 'minami-strawberry' ||
-                spot.id === 'nikoniko-shop' ||
-                spot.id === 'ueno-pan' ||
-                spot.id === 'orange-tei'
-              );
-            }
-            if (selectedCategory === 'sightseeing') {
-              return (
-                spot.id === 'udo-jingu' ||
-                spot.id === 'sunmesse' ||
-                spot.id === 'obi-castle' ||
-                spot.id === 'aburatsu-shotengai' ||
-                spot.id === 'aburatsu-redbrick' ||
-                spot.id === 'michi-kitago' ||
-                spot.id === 'michi-sakatani' ||
-                spot.id === 'komura-memorial' ||
-                spot.id === 'nango-tropical-dome' ||
-                spot.id === 'inohae-valley' ||
-                spot.id === 'obuse-falls' ||
-                spot.id === 'yowara-jingu' ||
-                spot.id === 'kushima-jingu' ||
-                spot.id === 'komamiya-jingu'
-              );
-            }
-            if (selectedCategory === 'sea') {
-              return (
-                spot.id === 'michi-no-eki-nango' ||
-                spot.id === 'sakaematsu-beach' ||
-                spot.id === 'futo-beach' ||
-                spot.id === 'futo-totoro' ||
-                spot.id === 'toi-misaki' ||
-                spot.id === 'kojima-island' ||
-                spot.id === 'iruka-land'
-              );
-            }
-            return true;
-          });
-
-          if (filteredHomeSpots.length === 0) {
-            return (
-              <div className="bg-white rounded-[28px] p-8 border-2 border-dashed border-pink-200 text-center space-y-3">
-                <div className="w-12 h-12 rounded-2xl bg-pink-50 text-rose-400 flex items-center justify-center mx-auto">
-                  <Search className="w-6 h-6" />
-                </div>
-                <div className="space-y-1">
-                  <p className="font-black text-slate-700 text-sm sm:text-base">{t('searchNoResults')}</p>
-                  <p className="text-xs text-slate-400 font-medium">{t('searchNoResultsHint')}</p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    sounds.playClick();
-                    setSearchQuery('');
-                    setSelectedCategory('all');
-                  }}
-                  className="px-4 py-2 rounded-full bg-rose-400 hover:bg-rose-500 text-white text-xs font-black shadow-xs transition-all active:scale-95"
-                >
-                  {t('searchResetFilterBtn')}
-                </button>
-              </div>
-            );
-          }
-
-          return filteredHomeSpots.map((spot) => {
+        {filteredHomeSpots.length === 0 ? (
+          <div className="bg-white rounded-[28px] p-8 border-2 border-dashed border-pink-200 text-center space-y-3">
+            <div className="w-12 h-12 rounded-2xl bg-pink-50 text-rose-400 flex items-center justify-center mx-auto">
+              <Search className="w-6 h-6" />
+            </div>
+            <div className="space-y-1">
+              <p className="font-black text-slate-700 text-sm sm:text-base">{t('searchNoResults')}</p>
+              <p className="text-xs text-slate-400 font-medium">{t('searchNoResultsHint')}</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                sounds.playClick();
+                setSearchQuery('');
+                setSelectedCategory('all');
+              }}
+              className="px-4 py-2 rounded-full bg-rose-400 hover:bg-rose-500 text-white text-xs font-black shadow-xs transition-all active:scale-95"
+            >
+              {t('searchResetFilterBtn')}
+            </button>
+          </div>
+        ) : (
+          filteredHomeSpots.map((spot) => {
             const stamp = stamps.find((s) => s.spotId === spot.id);
             return (
               <SpotCard
@@ -768,13 +750,33 @@ function MainApp() {
                 spot={spot}
                 stamp={stamp}
                 onOpenModal={(targetSpot) => setModalSpotId(targetSpot.id)}
+                onOpenGuide={(targetSpot) => {
+                  sounds.playClick();
+                  setGuideFocusSpotId(targetSpot.id);
+                  setCurrentTab('guide');
+                }}
               />
             );
-          });
-        })()}
+          })
+        )}
       </div>
     </div>
   );
+
+  if (!isAuthenticated) {
+    return (
+      <div
+        data-theme-color={themeSettings.colorId}
+        data-bg-tone={themeSettings.bgTone}
+        data-fill-style={themeSettings.fillStyle}
+      >
+        <LoginScreen
+          onAuthenticated={() => setIsAuthenticated(true)}
+          onResetAllData={handleExecuteReset}
+        />
+      </div>
+    );
+  }
 
   return (
     <div
@@ -792,12 +794,17 @@ function MainApp() {
         onToggleSound={handleToggleSound}
         onOpenTicket={() => setCurrentTab('ticket')}
         onOpenCodeExport={() => setShowCodeExportModal(true)}
+        onOpenTutorial={() => setShowTutorial(true)}
+        onLogout={() => {
+          setModalSpotId(null);
+          setIsAuthenticated(false);
+        }}
       />
 
       {/* Main Container */}
       <main className="flex-1 max-w-2xl w-full mx-auto px-4 pt-4 pb-28 space-y-5">
         {/* Top Color & Mood Bar */}
-        <div className="p-2 sm:px-3 rounded-2xl bg-white border border-pink-100 shadow-2xs flex flex-wrap items-center justify-between gap-2">
+        <div id="tour-theme-bar" className="p-2 sm:px-3 rounded-2xl bg-white border border-pink-100 shadow-2xs flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 px-0.5">
             {THEME_PALETTES.map((palette) => {
               const active = themeSettings.colorId === palette.id;
@@ -871,12 +878,124 @@ function MainApp() {
           </div>
         </div>
 
-        {/* TAB 1: HOME & STAMPS */}
+        {/* Prominent Tutorial Entry Banner (always easy to find) */}
+        <button
+          id="main-tutorial-banner-btn"
+          type="button"
+          onClick={() => {
+            sounds.playClick();
+            setShowTutorial(true);
+          }}
+          className="w-full p-3 sm:px-4 rounded-2xl bg-gradient-to-r from-amber-50 via-pink-50 to-rose-50 hover:from-amber-100/80 hover:to-rose-100/80 border-2 border-rose-200 shadow-xs flex items-center justify-between gap-3 text-left transition-all active:scale-[0.99] group"
+        >
+          <div className="flex items-center gap-3 min-w-0">
+            <span className="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-400 to-amber-400 text-white flex items-center justify-center shrink-0 shadow-xs group-hover:scale-105 transition-transform">
+              <BookOpen className="w-5 h-5" />
+            </span>
+            <div className="min-w-0">
+              <p className="text-xs sm:text-sm font-black text-slate-800 truncate">
+                {t('tutorialBannerTitle')}
+              </p>
+              <p className="text-[11px] text-slate-500 font-bold truncate">
+                {t('tutorialBannerSub')}
+              </p>
+            </div>
+          </div>
+          <span className="px-3 py-1.5 rounded-full bg-rose-500 group-hover:bg-rose-600 text-white text-[11px] font-black flex items-center gap-1 shrink-0 shadow-2xs whitespace-nowrap transition-colors">
+            <span>{t('tutorialBannerCta')}</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </span>
+        </button>
+
+        {/* TAB 1: SPOTS & MAP */}
         {currentTab === 'home' && (
           <div className="space-y-5 animate-in fade-in duration-300">
-            {stampSection}
+            {searchSection}
             {mapSection}
             {spotsSection}
+          </div>
+        )}
+
+        {/* TAB 2: STAMP BOOK */}
+        {currentTab === 'stampbook' && (
+          <div className="space-y-5 animate-in fade-in duration-300">
+            {stampSection}
+
+            {/* Collected Stamp Memories / Quick Go to Spots */}
+            <div className="bg-white/95 rounded-[28px] p-4 sm:p-5 border-2 border-pink-100 shadow-xs space-y-4">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="font-black text-slate-800 text-sm sm:text-base flex items-center gap-2">
+                  <Camera className="w-4 h-4 text-rose-500 shrink-0" />
+                  <span>{t('stampBookAlbumTitle')}</span>
+                </h3>
+                <button
+                  type="button"
+                  onClick={() => {
+                    sounds.playClick();
+                    setCurrentTab('home');
+                  }}
+                  className="px-3 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-black flex items-center gap-1 shrink-0 active:scale-95 transition-all"
+                >
+                  <span>{t('stampBookGoSpotsBtn')}</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+
+              {stamps.length === 0 ? (
+                <div className="rounded-2xl border-2 border-dashed border-pink-200 bg-[#FFFDFC] p-6 text-center space-y-3">
+                  <p className="text-xs text-slate-500 font-medium leading-relaxed">
+                    {t('stampBookEmptyHint')}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      sounds.playClick();
+                      setCurrentTab('home');
+                    }}
+                    className="px-4 py-2 rounded-full bg-gradient-to-r from-rose-400 to-pink-500 text-white text-xs font-black shadow-sm inline-flex items-center gap-1.5 active:scale-95 transition-all"
+                  >
+                    <span>{t('stampBookGoSpotsBtn')}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {stamps.map((stamp) => {
+                    const spot = sortedSpots.find((s) => s.id === stamp.spotId);
+                    if (!spot) return null;
+                    return (
+                      <button
+                        key={stamp.spotId}
+                        type="button"
+                        onClick={() => {
+                          sounds.playClick();
+                          setModalSpotId(spot.id);
+                        }}
+                        className="text-left rounded-2xl overflow-hidden border border-pink-100 bg-white hover:border-rose-300 shadow-2xs transition-all active:scale-98 flex flex-col"
+                      >
+                        <div className="relative h-32 w-full bg-slate-100">
+                          <img
+                            src={stamp.photoDataUrl || spot.imageUrl}
+                            alt={spot.name}
+                            className="w-full h-full object-cover"
+                          />
+                          <div className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-white/95 text-rose-500 text-[10px] font-black shadow-2xs flex items-center gap-1">
+                            <span>{spot.stampIcon}</span>
+                            <span>{spot.stampShort}</span>
+                          </div>
+                        </div>
+                        <div className="p-3 space-y-0.5">
+                          <p className="font-black text-xs text-slate-800 line-clamp-1">{spot.name}</p>
+                          <p className="text-[10px] text-slate-400 font-mono">
+                            {new Date(stamp.stampedAt).toLocaleString()}
+                          </p>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
           </div>
         )}
 
@@ -901,6 +1020,8 @@ function MainApp() {
               setCurrentTab('home');
               setModalSpotId(spot.id);
             }}
+            focusSpotId={guideFocusSpotId}
+            onClearFocusSpot={() => setGuideFocusSpotId(null)}
           />
         )}
       </main>
@@ -910,6 +1031,9 @@ function MainApp() {
         <StampModal
           spot={modalSpot}
           stamp={stamps.find((s) => s.spotId === modalSpot.id)}
+          userLocation={userLocation}
+          locationStatus={locationStatus}
+          onRefreshLocation={requestLocation}
           onClose={() => setModalSpotId(null)}
           onSubmitStamp={handleStampSubmit}
         />
@@ -930,6 +1054,10 @@ function MainApp() {
           onGoToTicket={() => {
             setJustStampedSpot(null);
             setCurrentTab('ticket');
+          }}
+          onGoToStampBook={() => {
+            setJustStampedSpot(null);
+            setCurrentTab('stampbook');
           }}
         />
       )}
@@ -967,12 +1095,22 @@ function MainApp() {
         />
       )}
 
+      {/* Interactive Tutorial Mode Overlay */}
+      <TutorialOverlay
+        isOpen={showTutorial}
+        onClose={handleCloseTutorial}
+        onChangeTab={(tab) => setCurrentTab(tab)}
+        onEnsureMapOpen={() => setIsMapOpen(true)}
+      />
+
       {/* Bottom Navigation */}
       <BottomNav
         currentTab={currentTab}
         onTabChange={setCurrentTab}
         ticketUnlocked={ticket.isUnlocked || stamps.length >= TOTAL_REQUIRED_STAMPS}
         ticketUsed={ticket.isUsed}
+        stampCount={stamps.length}
+        totalRequired={TOTAL_REQUIRED_STAMPS}
       />
     </div>
   );

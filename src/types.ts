@@ -53,7 +53,7 @@ export interface TicketData {
   amount?: number;
 }
 
-export type TabType = 'home' | 'ticket' | 'guide';
+export type TabType = 'home' | 'stampbook' | 'ticket' | 'guide';
 
 export type ThemeColorId =
   | 'sakura'
