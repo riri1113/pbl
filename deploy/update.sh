@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-APP_DIR="/opt/nichinan-tourism"
-SERVICE_USER="nichinan-tourism"
+APP_DIR="/opt/nichinan-travel"
+SERVICE_USER="nichinan-travel"
 SOURCE_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 
 if [[ "${EUID}" -ne 0 ]]; then
@@ -39,11 +39,11 @@ else
   npm install --no-package-lock --include=dev --prefix "${APP_DIR}"
 fi
 npm run build --prefix "${APP_DIR}"
-systemctl restart nichinan-tourism
+systemctl restart nichinan-travel
 
-if ! systemctl is-active --quiet nichinan-tourism; then
-  systemctl status nichinan-tourism --no-pager >&2 || true
-  echo "nichinan-tourism did not start successfully." >&2
+if ! systemctl is-active --quiet nichinan-travel; then
+  systemctl status nichinan-travel --no-pager >&2 || true
+  echo "nichinan-travel did not start successfully." >&2
   exit 1
 fi
 

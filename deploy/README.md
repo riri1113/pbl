@@ -7,23 +7,23 @@ HTTPS リバースプロキシとして使い、Node.js アプリはポート 30
 
 ## 作業前の準備
 
-- AWS Academy Learner Lab を開始し、Elastic IP `54.175.117.121` が割り当てられた
+- AWS Academy Learner Lab を開始し、Elastic IP `44.216.79.140` が割り当てられた
   リージョンを使用します。EC2 インスタンスにこの Elastic IP を関連付けます。
 - Ubuntu Server 26.04 LTS（64-bit）を使います。インスタンスサイズは授業アカウント
   の制限に従ってください。インスタンス上でビルドするため、メモリは 2 GiB 以上を
   推奨します。セットアップ時に Node.js 22 系と npm 依存関係を導入します。
 - セキュリティグループのインバウンドルールは、SSH（22）を自分の IP だけに制限し、
   HTTP（80）と HTTPS（443）を全体に許可します。ポート 3000 は開放しません。
-- DuckDNS で `nichinan-tourism.duckdns.org` の IP を `54.175.117.121` に設定します。
+- DuckDNS で `nichinan-travel.duckdns.org` の IP を `44.216.79.140` に設定します。
   セットアップスクリプトは証明書取得前に DNS を確認します。
 - Let's Encrypt の更新通知に使うメールアドレスを用意します。
 
 > **データ・環境変数に関する注意:**
-> - サーバーデータは `/opt/nichinan-tourism/.data` に保存され、更新スクリプト実行時も
+> - サーバーデータは `/opt/nichinan-travel/.data` に保存され、更新スクリプト実行時も
 >   保持されますが、EC2 外のバックアップではありません。ブラウザー内に保存される個人
 >   状態はサーバーデータには含まれません。
 > - `GEMINI_API_KEY` や固定の `STAFF_ADMIN_PASSCODE` を本番環境で使う場合は、
->   `/opt/nichinan-tourism/.env` を作成してください（更新時も `.env` は保持されます）。
+>   `/opt/nichinan-travel/.env` を作成してください（更新時も `.env` は保持されます）。
 > - このリポジトリでは `.data/` と `.env*`（`.env.example` を除く）は `.gitignore` に
 >   含まれています。
 
@@ -32,7 +32,7 @@ HTTPS リバースプロキシとして使い、Node.js アプリはポート 30
 Windows PowerShell から EC2 へ接続します（鍵ファイル名を置き換えてください）。
 
 ```powershell
-ssh -i "$HOME\Downloads\<key-file>.pem" ubuntu@54.175.117.121
+ssh -i "$HOME\Downloads\<key-file>.pem" ubuntu@44.216.79.140
 ```
 
 EC2 の SSH セッションで Git が使えることを確認します。
@@ -75,26 +75,26 @@ sudo bash deploy/setup.sh
 入力を求められたら Let's Encrypt 用メールアドレスを入力します（`sudo EMAIL="your@example.com" bash deploy/setup.sh` のように環境変数で事前指定することもできます）。
 DNS が指定の Elastic IP に向いていることを確認してから、アプリのインストール／ビルド、
 サービス起動、Nginx 設定、HTTPS 証明書の取得を行います。完了後、
-<https://nichinan-tourism.duckdns.org> を開いて確認します。
+<https://nichinan-travel.duckdns.org> を開いて確認します。
 
 ## アプリの更新
 
 変更を GitHub へ push したあと、EC2 の SSH セッションで次の 1 行を実行します。
 
 ```bash
-cd ~/nichinan-tourism && git pull --ff-only && sudo bash deploy/update.sh
+cd ~/nichinan-travel && git pull --ff-only && sudo bash deploy/update.sh
 ```
 
-更新スクリプトはソースを `/opt/nichinan-tourism` に同期し、npm 依存関係の導入、
+更新スクリプトはソースを `/opt/nichinan-travel` に同期し、npm 依存関係の導入、
 フロントエンドの再ビルド、サービス再起動を行います。`.data/` と `.env` は同期の
 削除対象から除外されるため、サーバー上の既存データや設定は保持されます。
 
 ## 運用・動作確認
 
 ```bash
-sudo systemctl status nichinan-tourism --no-pager
-sudo journalctl -u nichinan-tourism -n 100 --no-pager
-curl -fsS https://nichinan-tourism.duckdns.org/api/admin/status && echo
+sudo systemctl status nichinan-travel --no-pager
+sudo journalctl -u nichinan-travel -n 100 --no-pager
+curl -fsS https://nichinan-travel.duckdns.org/api/admin/status && echo
 ```
 
 ステータス API から JSON（`{"configured":...,"usingEnvPasscode":...}`）が返れば
@@ -104,13 +104,13 @@ HTTP ポート 80 に到達できる間は、Certbot の systemd タイマーが
 アプリの再起動:
 
 ```bash
-sudo systemctl restart nichinan-tourism
+sudo systemctl restart nichinan-travel
 ```
 
 インスタンスを変更・終了する前に、サーバーデータのアーカイブを作成します。
 
 ```bash
-sudo tar -C /opt/nichinan-tourism -czf "$HOME/nichinan-tourism-data-$(date +%F).tar.gz" .data
+sudo tar -C /opt/nichinan-travel -czf "$HOME/nichinan-travel-data-$(date +%F).tar.gz" .data
 ```
 
 実際のバックアップにするには、作成したアーカイブを EC2 外へコピーしてください。

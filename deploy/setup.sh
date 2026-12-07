@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-APP_DIR="/opt/nichinan-tourism"
-SERVICE_USER="nichinan-tourism"
-DOMAIN="${DOMAIN:-nichinan-tourism.duckdns.org}"
-EXPECTED_IP="${EXPECTED_IP:-54.175.117.121}"
+APP_DIR="/opt/nichinan-travel"
+SERVICE_USER="nichinan-travel"
+DOMAIN="${DOMAIN:-nichinan-travel.duckdns.org}"
+EXPECTED_IP="${EXPECTED_IP:-44.216.79.140}"
 SOURCE_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 
 if [[ "${EUID}" -ne 0 ]]; then
@@ -13,7 +13,7 @@ if [[ "${EUID}" -ne 0 ]]; then
 fi
 
 if [[ ! -f "${SOURCE_DIR}/package.json" ]]; then
-  echo "Run this script from a cloned nichinan-tourism repository." >&2
+  echo "Run this script from a cloned nichinan-travel repository." >&2
   exit 1
 fi
 
@@ -69,9 +69,9 @@ fi
 
 install -d -o "${SERVICE_USER}" -g "${SERVICE_USER}" -m 0750 "${APP_DIR}/.data"
 
-cat > /etc/systemd/system/nichinan-tourism.service <<UNIT
+cat > /etc/systemd/system/nichinan-travel.service <<UNIT
 [Unit]
-Description=Nichinan Tourism web application
+Description=Nichinan Travel web application
 After=network.target
 
 [Service]
@@ -96,7 +96,7 @@ ReadWritePaths=${APP_DIR}/.data
 WantedBy=multi-user.target
 UNIT
 
-cat > /etc/nginx/sites-available/nichinan-tourism <<NGINX
+cat > /etc/nginx/sites-available/nichinan-travel <<NGINX
 server {
     listen 80;
     server_name ${DOMAIN};
@@ -119,7 +119,7 @@ server {
 }
 NGINX
 
-ln -sfn /etc/nginx/sites-available/nichinan-tourism /etc/nginx/sites-enabled/nichinan-tourism
+ln -sfn /etc/nginx/sites-available/nichinan-travel /etc/nginx/sites-enabled/nichinan-travel
 rm -f /etc/nginx/sites-enabled/default
 nginx -t
 
@@ -132,7 +132,7 @@ if [[ -f "${APP_DIR}/.env" ]]; then
 fi
 
 systemctl daemon-reload
-systemctl enable nichinan-tourism
+systemctl enable nichinan-travel
 systemctl enable --now nginx
 systemctl reload nginx
 
@@ -146,4 +146,4 @@ curl --fail --silent --show-error --retry 10 --retry-connrefused \
 echo
 echo "Deployment complete: https://${DOMAIN}"
 echo "Service status:"
-systemctl status nichinan-tourism --no-pager
+systemctl status nichinan-travel --no-pager
