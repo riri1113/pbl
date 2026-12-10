@@ -63,12 +63,12 @@ export const DriverModal: React.FC<DriverModalProps> = ({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Animated Security Strip */}
-        <div className="bg-gradient-to-r from-rose-300 via-pink-300 to-amber-200 py-1.5 px-4 text-[10px] font-black tracking-widest text-slate-800 flex items-center justify-between uppercase overflow-hidden">
-          <span className="flex items-center gap-1 animate-pulse">
-            <ShieldCheck className="w-3.5 h-3.5 text-rose-600" />
+        <div className="bg-gradient-to-r from-rose-300 via-pink-300 to-amber-200 py-1.5 px-4 text-xs font-bold tracking-wider text-slate-800 flex items-center justify-between uppercase overflow-hidden">
+          <span className="flex items-center gap-1 animate-pulse whitespace-nowrap">
+            <ShieldCheck className="w-3.5 h-3.5 text-rose-600 shrink-0" />
             {t('cashierSecurityHeader')}
           </span>
-          <span className="font-mono text-rose-700">{ticket.ticketCode}</span>
+          <span className="font-mono font-bold tabular-nums text-rose-700 whitespace-nowrap">{ticket.ticketCode}</span>
         </div>
 
         {/* Modal Top Close */}
@@ -82,15 +82,15 @@ export const DriverModal: React.FC<DriverModalProps> = ({
             <X className="w-4 h-4" />
           </button>
 
-          <div className="flex items-center gap-2.5">
-            <div className="w-11 h-11 rounded-2xl bg-white text-rose-500 flex items-center justify-center text-2xl shadow-md border-2 border-pink-100 animate-bounce">
+          <div className="flex items-center gap-2.5 pr-9">
+            <div className="w-11 h-11 rounded-2xl bg-white text-rose-500 flex items-center justify-center text-2xl shadow-md border-2 border-pink-100 animate-bounce shrink-0">
               🛍️
             </div>
-            <div>
-              <span className="px-2 py-0.5 rounded-full bg-white/25 text-[10px] font-black uppercase tracking-wider">
+            <div className="min-w-0">
+              <span className="inline-block px-2.5 py-0.5 rounded-full bg-white/25 text-xs font-bold uppercase tracking-wider whitespace-nowrap">
                 {t('cashierBadge')}
               </span>
-              <h3 className="text-base sm:text-lg font-black leading-tight drop-shadow-xs">
+              <h3 className="text-lg font-black leading-snug drop-shadow-xs text-balance mt-0.5">
                 {t('cashierModalTitle')}
               </h3>
             </div>
@@ -104,19 +104,19 @@ export const DriverModal: React.FC<DriverModalProps> = ({
             {/* Moving background glow */}
             <div className="absolute inset-0 bg-gradient-to-r from-transparent via-pink-500/10 to-transparent animate-pulse pointer-events-none" />
 
-            <div className="flex items-center justify-center gap-1.5 text-xs text-pink-300 font-black mb-1">
-              <Clock className="w-3.5 h-3.5 text-pink-300" />
+            <div className="flex items-center justify-center gap-1.5 text-xs sm:text-[13px] text-pink-300 font-bold mb-1">
+              <Clock className="w-3.5 h-3.5 text-pink-300 shrink-0" />
               <span>{t('cashierAntiCounterfeit')}</span>
             </div>
 
-            <p className="text-xs text-slate-400 mb-0.5 font-medium">{dateString}</p>
+            <p className="text-xs sm:text-[13px] text-slate-400 mb-0.5 font-medium">{dateString}</p>
 
-            <div className="font-mono text-3xl sm:text-4xl font-black tracking-wider text-pink-300 drop-shadow-sm flex items-center justify-center gap-1">
+            <div className="font-mono text-3xl sm:text-4xl font-black tracking-wider tabular-nums text-pink-300 drop-shadow-sm flex items-center justify-center gap-1">
               <span>{timeString}</span>
               <span className="text-xl text-yellow-300">.{msString}</span>
             </div>
 
-            <div className="mt-2 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-950/80 border border-pink-400/50 text-[11px] text-pink-200 font-black">
+            <div className="mt-2 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-950/80 border border-pink-400/50 text-xs text-pink-200 font-bold whitespace-nowrap">
               <span className="w-2 h-2 rounded-full bg-pink-400 animate-ping" />
               <span>{t('cashierValidNotice')}</span>
             </div>
@@ -124,48 +124,48 @@ export const DriverModal: React.FC<DriverModalProps> = ({
 
           {/* Ticket Information Card */}
           <div className="p-4 rounded-2xl bg-white border-2 border-pink-100 shadow-sm space-y-2.5">
-            <div className="flex justify-between items-center border-b border-pink-100 pb-2">
-              <span className="text-xs font-bold text-slate-400">{t('cashierBenefitLabel')}</span>
-              <span className="text-xs font-black text-rose-500 bg-pink-50 px-2.5 py-0.5 rounded-full border border-pink-100">
+            <div className="flex justify-between items-center gap-2 border-b border-pink-100 pb-2">
+              <span className="text-xs sm:text-[13px] font-semibold text-slate-500">{t('cashierBenefitLabel')}</span>
+              <span className="text-xs sm:text-[13px] font-bold text-rose-500 bg-pink-50 px-2.5 py-0.5 rounded-full border border-pink-100 whitespace-nowrap">
                 {t('cashierDiscountAmount')}
               </span>
             </div>
 
             <div className="text-center py-1">
-              <div className="flex items-center justify-center gap-1 text-2xl font-black text-rose-500 font-mono">
+              <div className="flex items-baseline justify-center gap-1 text-2xl font-black text-rose-500 font-mono tabular-nums">
                 <span>¥1,000</span>
-                <span className="text-xs text-slate-600 font-bold">OFF</span>
+                <span className="text-sm text-slate-700 font-bold">OFF</span>
               </div>
-              <h4 className="text-base font-black text-slate-800">
+              <h4 className="text-base sm:text-lg font-black text-slate-800 text-balance">
                 {t('voucherMainTitle')}
               </h4>
-              <p className="text-xs text-slate-400 font-medium mt-0.5">
+              <p className="text-xs sm:text-[13px] text-slate-600 font-medium mt-0.5 text-pretty">
                 {t('cashierSubtext')}
               </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-2 text-[11px] pt-1 border-t border-pink-100">
+            <div className="grid grid-cols-2 gap-2 text-xs sm:text-[13px] pt-1 border-t border-pink-100">
               <div className="bg-[#FFF9F6] p-2.5 rounded-xl border border-pink-100/60">
-                <span className="text-slate-400 block font-bold">{t('couponNumberLabel')}</span>
-                <span className="font-mono font-black text-slate-700">{ticket.ticketCode}</span>
+                <span className="text-slate-500 block font-semibold text-xs">{t('couponNumberLabel')}</span>
+                <span className="font-mono font-bold tabular-nums text-slate-800">{ticket.ticketCode}</span>
               </div>
               <div className="bg-[#FFF9F6] p-2.5 rounded-xl border border-pink-100/60">
-                <span className="text-slate-400 block font-bold">{t('termsLabel')}</span>
-                <span className="font-black text-slate-700">{t('cashierStoreNoticeTarget')}</span>
+                <span className="text-slate-500 block font-semibold text-xs">{t('termsLabel')}</span>
+                <span className="font-bold text-slate-800">{t('cashierStoreNoticeTarget')}</span>
               </div>
             </div>
           </div>
 
           {/* Store Clerk Guidance Box (Japanese prompt prominent so local staff can read it immediately + translated helper) */}
-          <div className="p-3.5 rounded-2xl bg-amber-50 border border-amber-200/80 text-amber-900 text-xs flex items-start gap-2.5">
-            <AlertTriangle className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+          <div className="p-3.5 rounded-2xl bg-amber-50 border border-amber-200/80 text-amber-950 text-xs sm:text-[13px] flex items-start gap-2.5">
+            <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
             <div className="leading-relaxed font-medium space-y-1">
               <p>
-                <strong className="font-black">{t('cashierClerkNoticeTitle')}</strong>
+                <strong className="font-bold">{t('cashierClerkNoticeTitle')}</strong>
                 {t('cashierClerkNoticeBody')}
               </p>
               {lang !== 'ja' && (
-                <p className="text-[11px] text-amber-700 font-bold border-t border-amber-200/60 pt-1">
+                <p className="text-xs text-amber-800 font-semibold border-t border-amber-200/60 pt-1">
                   {t('cashierClerkSubtitle')}
                 </p>
               )}
@@ -178,12 +178,12 @@ export const DriverModal: React.FC<DriverModalProps> = ({
               id="confirm-use-ticket-btn"
               type="button"
               onClick={handleTriggerConfirm}
-              className="w-full py-4 px-4 rounded-2xl bg-gradient-to-r from-rose-400 via-pink-400 to-amber-300 hover:from-rose-500 hover:to-pink-500 text-white font-black text-sm sm:text-base shadow-md shadow-pink-200 active:scale-95 transition-all flex items-center justify-center gap-2"
+              className="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-rose-400 via-pink-400 to-amber-300 hover:from-rose-500 hover:to-pink-500 text-white font-bold text-sm sm:text-base shadow-md shadow-pink-200 active:scale-95 transition-all flex items-center justify-center gap-2"
             >
-              <CheckCircle className="w-5 h-5 text-white" />
+              <CheckCircle className="w-5 h-5 text-white shrink-0" />
               <span>{t('cashierCompleteBtn')}</span>
             </button>
-            <p className="text-[10px] text-center text-slate-400 font-medium mt-1.5">
+            <p className="text-xs text-center text-slate-600 font-medium mt-1.5">
               {t('cashierWarningTap')}
             </p>
           </div>
@@ -196,10 +196,10 @@ export const DriverModal: React.FC<DriverModalProps> = ({
               <div className="w-12 h-12 rounded-2xl bg-pink-100 text-rose-500 mx-auto flex items-center justify-center text-2xl">
                 🛍️
               </div>
-              <h4 className="font-black text-base text-slate-800">
+              <h4 className="font-black text-base sm:text-lg text-slate-800 text-balance">
                 {t('confirmDialogTitle')}
               </h4>
-              <p className="text-xs text-slate-500 leading-relaxed font-medium">
+              <p className="text-sm text-slate-500 leading-relaxed font-medium text-pretty">
                 {t('confirmDialogDesc')}
               </p>
               <div className="flex flex-col gap-2 pt-2">
@@ -207,14 +207,14 @@ export const DriverModal: React.FC<DriverModalProps> = ({
                   id="dialog-confirm-final-use"
                   type="button"
                   onClick={handleFinalUse}
-                  className="w-full py-3 rounded-2xl bg-gradient-to-r from-rose-400 via-pink-400 to-amber-300 hover:from-rose-500 hover:to-pink-500 text-white font-black text-xs shadow-md shadow-pink-200"
+                  className="w-full py-3 rounded-2xl bg-gradient-to-r from-rose-400 via-pink-400 to-amber-300 hover:from-rose-500 hover:to-pink-500 text-white font-bold text-sm shadow-md shadow-pink-200"
                 >
                   {t('confirmDialogYes')}
                 </button>
                 <button
                   type="button"
                   onClick={() => setShowConfirmDialog(false)}
-                  className="w-full py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs"
+                  className="w-full py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold text-sm"
                 >
                   {t('confirmDialogNo')}
                 </button>

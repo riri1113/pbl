@@ -71,17 +71,17 @@ export const SpotSearchBar: React.FC<SpotSearchBarProps> = ({
           <span className="w-7 h-7 rounded-xl bg-gradient-to-br from-rose-400 to-pink-400 text-white flex items-center justify-center shrink-0 shadow-2xs">
             <Search className="w-3.5 h-3.5 stroke-[2.5]" aria-hidden="true" />
           </span>
-          <span className="text-xs sm:text-sm font-black text-slate-800 truncate">
+          <span className="text-sm sm:text-[15px] font-bold text-slate-800 truncate">
             {t('searchBoxTitle')}
           </span>
         </div>
 
         {hasQuery ? (
-          <span className="px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-600 border border-rose-200 text-[11px] font-black whitespace-nowrap shrink-0">
+          <span className="px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-600 border border-rose-200 text-xs font-bold tabular-nums whitespace-nowrap shrink-0">
             {t('searchResultCount', { count: resultCount })}
           </span>
         ) : (
-          <span className="hidden sm:inline-block text-[11px] font-bold text-slate-400 whitespace-nowrap shrink-0">
+          <span className="hidden sm:inline-block text-xs font-medium text-slate-500 whitespace-nowrap shrink-0">
             {t('searchBoxHint')}
           </span>
         )}
@@ -97,7 +97,7 @@ export const SpotSearchBar: React.FC<SpotSearchBarProps> = ({
           onChange={(e) => onChange(e.target.value)}
           placeholder={t('searchPlaceholder')}
           aria-label={t('searchBoxTitle')}
-          className="w-full min-w-0 bg-transparent text-xs sm:text-sm font-bold text-slate-800 placeholder:text-slate-400 placeholder:font-medium focus:outline-none appearance-none [&::-webkit-search-cancel-button]:hidden"
+          className="w-full min-w-0 bg-transparent text-sm sm:text-[15px] font-semibold text-slate-800 placeholder:text-slate-500 placeholder:font-normal focus:outline-none appearance-none [&::-webkit-search-cancel-button]:hidden"
         />
         {hasQuery && (
           <button
@@ -108,7 +108,7 @@ export const SpotSearchBar: React.FC<SpotSearchBarProps> = ({
             }}
             title={t('searchClear')}
             aria-label={t('searchClear')}
-            className="px-2.5 py-1 rounded-lg bg-white hover:bg-rose-50 text-slate-600 hover:text-rose-600 border border-pink-200 text-[11px] font-black flex items-center gap-1 shrink-0 transition-colors active:scale-95 shadow-2xs"
+            className="px-2.5 py-1 rounded-lg bg-white hover:bg-rose-50 text-slate-700 hover:text-rose-600 border border-pink-200 text-xs font-bold flex items-center gap-1 shrink-0 transition-colors active:scale-95 shadow-2xs whitespace-nowrap"
           >
             <X className="w-3.5 h-3.5" />
             <span>{t('searchClear')}</span>
@@ -118,7 +118,7 @@ export const SpotSearchBar: React.FC<SpotSearchBarProps> = ({
 
       {/* Quick Keyword Chips */}
       <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5">
-        <span className="text-[11px] font-black text-slate-400 whitespace-nowrap shrink-0">
+        <span className="text-xs font-semibold text-slate-600 whitespace-nowrap shrink-0">
           {t('searchQuickLabel')}
         </span>
         {quickTags.map((tag) => {
@@ -128,10 +128,10 @@ export const SpotSearchBar: React.FC<SpotSearchBarProps> = ({
               key={tag}
               type="button"
               onClick={() => handleQuickTagClick(tag)}
-              className={`px-2.5 py-1 rounded-full text-[11px] font-black whitespace-nowrap shrink-0 transition-all active:scale-95 ${
+              className={`px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap shrink-0 transition-all active:scale-95 ${
                 isActive
                   ? 'bg-rose-400 text-white shadow-2xs'
-                  : 'bg-pink-50 hover:bg-pink-100 text-rose-500 border border-pink-100'
+                  : 'bg-pink-50 hover:bg-pink-100 text-rose-600 border border-pink-100'
               }`}
             >
               #{tag}

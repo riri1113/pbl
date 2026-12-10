@@ -653,10 +653,10 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
         />
         <div className="relative z-[70] w-full max-w-md bg-white rounded-3xl border-2 border-amber-400 shadow-2xl px-4 py-3.5 pointer-events-auto flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-[11px] font-black text-amber-700">
+            <p className="text-xs font-bold text-amber-700 tabular-nums">
               {copy.stepOf(stepIndex + 1, TUTORIAL_STEPS.length)}・{copy.peekingLabel}
             </p>
-            <p className="text-sm font-black text-slate-900 truncate">
+            <p className="text-sm font-bold text-slate-900 truncate">
               {currentStep.emoji} {stepContent.title}
             </p>
           </div>
@@ -666,7 +666,7 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
               sounds.playClick();
               setIsPeeking(false);
             }}
-            className={`shrink-0 px-4 py-2.5 rounded-2xl text-xs font-black text-white shadow-md flex items-center gap-1.5 transition-all active:scale-95 ${currentStep.buttonBg}`}
+            className={`shrink-0 px-4 py-2.5 rounded-2xl text-xs font-bold text-white shadow-md flex items-center gap-1.5 transition-all active:scale-95 whitespace-nowrap ${currentStep.buttonBg}`}
           >
             <BookOpen className="w-4 h-4" />
             <span>{copy.backToGuide}</span>
@@ -696,10 +696,10 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
         <div className={`${currentStep.headerBg} px-5 py-4 text-white shrink-0`}>
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-0">
-              <span className="px-2.5 py-1 rounded-lg bg-white/20 text-xs font-black tracking-wide shrink-0">
+              <span className="px-2.5 py-1 rounded-lg bg-white/20 text-xs font-bold tracking-wide tabular-nums shrink-0 whitespace-nowrap">
                 {copy.stepOf(stepIndex + 1, TUTORIAL_STEPS.length)}
               </span>
-              <span className="text-xs font-bold text-white/95 truncate">
+              <span className="text-xs font-semibold text-white/95 truncate">
                 {copy.modeLabel}
               </span>
             </div>
@@ -709,7 +709,7 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
               type="button"
               onClick={handleSkip}
               aria-label={copy.skip}
-              className="px-3 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-xs font-black text-white flex items-center gap-1 transition-colors shrink-0"
+              className="px-3 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-xs font-bold text-white flex items-center gap-1 transition-colors shrink-0 whitespace-nowrap"
             >
               <span>{copy.skip}</span>
               <X className="w-4 h-4" />
@@ -751,18 +751,18 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
               </span>
             </div>
             <div className="min-w-0 space-y-1">
-              <p className={`text-xs font-black flex items-center gap-1.5 ${currentStep.accentText}`}>
+              <p className={`text-xs font-bold flex items-center gap-1.5 ${currentStep.accentText}`}>
                 <Icon className="w-3.5 h-3.5 shrink-0" />
                 <span>{stepContent.badge}</span>
               </p>
-              <h2 className="text-lg sm:text-xl font-black text-slate-900 leading-snug">
+              <h2 className="text-lg sm:text-xl font-black text-slate-900 leading-snug text-balance">
                 {stepContent.title}
               </h2>
             </div>
           </div>
 
           {/* Clear, Larger Description */}
-          <p className="text-sm sm:text-[15px] text-slate-700 font-medium leading-[1.8]">
+          <p className="text-sm sm:text-[15px] text-slate-700 font-medium leading-[1.8] text-pretty">
             {stepContent.description}
           </p>
 
@@ -770,7 +770,7 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
           {stepContent.checklist && (
             <div className={`space-y-2.5 ${currentStep.accentBg} border ${currentStep.accentBorder} rounded-2xl p-4`}>
               {stepContent.checklist.map((item, idx) => (
-                <div key={idx} className="flex items-start gap-2.5 text-sm font-bold text-slate-800 leading-snug">
+                <div key={idx} className="flex items-start gap-2.5 text-sm font-semibold text-slate-800 leading-snug">
                   <CheckCircle2 className={`w-5 h-5 shrink-0 mt-0.5 ${currentStep.accentText}`} />
                   <span>{item}</span>
                 </div>
@@ -780,11 +780,11 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
 
           {/* High-Contrast Tip Callout */}
           <div className="rounded-2xl bg-amber-50 border border-amber-200 border-l-4 border-l-amber-500 px-4 py-3 text-slate-800 space-y-0.5">
-            <p className="text-[11px] font-black text-amber-800 flex items-center gap-1">
+            <p className="text-xs font-bold text-amber-800 flex items-center gap-1">
               <Lightbulb className="w-3.5 h-3.5 text-amber-600" />
               <span>{copy.tipLabel}</span>
             </p>
-            <p className="text-[13px] sm:text-sm font-bold text-amber-950 leading-relaxed">
+            <p className="text-[13px] sm:text-sm font-semibold text-amber-950 leading-relaxed">
               {stepContent.tip}
             </p>
           </div>
@@ -797,7 +797,7 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
                 sounds.playClick();
                 setIsPeeking(true);
               }}
-              className="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 text-xs sm:text-sm font-black flex items-center justify-center gap-2 transition-colors active:scale-[0.99]"
+              className="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-colors active:scale-[0.99]"
             >
               <Eye className="w-4 h-4 text-slate-600" />
               <span>{copy.peekArea}</span>
@@ -820,7 +820,7 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
                     sounds.playClick();
                     setStepIndex(idx);
                   }}
-                  className={`w-7 h-7 rounded-full text-xs font-black transition-all flex items-center justify-center ${
+                  className={`w-7 h-7 rounded-full text-xs font-bold tabular-nums transition-all flex items-center justify-center ${
                     active
                       ? `${currentStep.barBg} text-white scale-110 shadow-xs`
                       : idx < stepIndex
@@ -841,7 +841,7 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
               type="button"
               onClick={handlePrev}
               disabled={isFirst}
-              className={`min-h-[48px] px-4 rounded-2xl text-sm font-black flex items-center justify-center gap-1 border-2 transition-all ${
+              className={`min-h-[48px] px-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-1 border-2 transition-all whitespace-nowrap ${
                 isFirst
                   ? 'bg-slate-100 text-slate-300 border-slate-200 cursor-not-allowed'
                   : 'bg-white hover:bg-slate-100 text-slate-700 border-slate-300 active:scale-95'
@@ -855,7 +855,7 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
               id="tutorial-next-btn"
               type="button"
               onClick={handleNext}
-              className={`min-h-[48px] flex-1 px-5 rounded-2xl text-sm sm:text-base font-black text-white shadow-md active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 ${currentStep.buttonBg}`}
+              className={`min-h-[48px] flex-1 px-5 rounded-2xl text-sm sm:text-base font-bold text-white shadow-md active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${currentStep.buttonBg}`}
             >
               <span>{isLast ? copy.finish : copy.next}</span>
               {isLast ? <Sparkles className="w-4 h-4" /> : <ChevronRight className="w-5 h-5" />}
@@ -863,7 +863,7 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
           </div>
 
           {/* Preference & Reopen Hint */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-xs text-slate-500 font-bold pt-0.5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-xs text-slate-500 font-medium pt-0.5">
             <label className="inline-flex items-center gap-2 cursor-pointer select-none">
               <input
                 type="checkbox"
@@ -873,7 +873,7 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
               />
               <span>{copy.dontShowAgain}</span>
             </label>
-            <span className="text-[11px] text-slate-500">{copy.reopenHint}</span>
+            <span className="text-xs text-slate-500">{copy.reopenHint}</span>
           </div>
         </div>
       </div>

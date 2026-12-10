@@ -179,10 +179,10 @@ export const ThemeModal: React.FC<ThemeModalProps> = ({
               <Palette className="w-5 h-5" />
             </span>
             <div className="min-w-0">
-              <h3 className="font-black text-base sm:text-lg leading-tight truncate">
+              <h3 className="font-black text-lg leading-tight truncate text-balance">
                 {t('themeModalTitle')}
               </h3>
-              <p className="text-[11px] text-white/85 font-bold truncate">
+              <p className="text-xs text-white/85 font-medium truncate">
                 {t('themeModalSubtitle')}
               </p>
             </div>
@@ -201,8 +201,8 @@ export const ThemeModal: React.FC<ThemeModalProps> = ({
         <div className="p-4 sm:p-5 overflow-y-auto space-y-5 bg-[#FFFDFC]">
           {/* 1. Theme Colors (12 ordinary colors) */}
           <div className="space-y-2.5">
-            <div className="text-xs font-black text-slate-700 flex items-center gap-1.5">
-              <Palette className="w-3.5 h-3.5 text-rose-500" />
+            <div className="text-sm font-bold text-slate-700 flex items-center gap-1.5">
+              <Palette className="w-4 h-4 text-rose-500" />
               <span>{t('themeColorSectionTitle')}</span>
             </div>
             <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
@@ -230,7 +230,7 @@ export const ThemeModal: React.FC<ThemeModalProps> = ({
                         </span>
                       )}
                     </div>
-                    <span className={`text-[11px] font-black truncate text-center w-full ${active ? 'text-rose-600' : 'text-slate-700'}`}>
+                    <span className={`text-xs truncate text-center w-full ${active ? 'font-bold text-rose-600' : 'font-semibold text-slate-700'}`}>
                       {t(palette.labelKey)}
                     </span>
                   </button>
@@ -241,7 +241,7 @@ export const ThemeModal: React.FC<ThemeModalProps> = ({
 
           {/* 2. Background Tone */}
           <div className="space-y-2.5">
-            <div className="text-xs font-black text-slate-700">
+            <div className="text-sm font-bold text-slate-700">
               {t('themeBgToneTitle')}
             </div>
             <div className="grid grid-cols-2 gap-2">
@@ -266,7 +266,7 @@ export const ThemeModal: React.FC<ThemeModalProps> = ({
                       <span className={`w-6 h-6 rounded-full border shrink-0 flex items-center justify-center ${tone.previewClass}`}>
                         {tone.icon}
                       </span>
-                      <span className="text-xs font-black truncate">{tone.label}</span>
+                      <span className="text-xs sm:text-[13px] font-bold truncate">{tone.label}</span>
                     </span>
                     {active && <Check className="w-3.5 h-3.5 text-rose-500 stroke-[3] shrink-0" />}
                   </button>
@@ -277,7 +277,7 @@ export const ThemeModal: React.FC<ThemeModalProps> = ({
 
           {/* 3. Button / Header Fill Style */}
           <div className="space-y-2.5">
-            <div className="text-xs font-black text-slate-700">
+            <div className="text-sm font-bold text-slate-700">
               {t('themeFillStyleTitle')}
             </div>
             <div className="grid grid-cols-2 gap-2">
@@ -299,7 +299,7 @@ export const ThemeModal: React.FC<ThemeModalProps> = ({
                     }`}
                   >
                     <span className={`w-7 h-5 rounded-lg shrink-0 ${fill.previewClass}`} />
-                    <span className="text-xs font-black truncate">{fill.label}</span>
+                    <span className="text-xs sm:text-[13px] font-bold truncate">{fill.label}</span>
                   </button>
                 );
               })}
@@ -316,7 +316,7 @@ export const ThemeModal: React.FC<ThemeModalProps> = ({
               sounds.playClick();
               onReset();
             }}
-            className="min-h-[44px] px-3.5 py-2 rounded-2xl text-xs font-bold text-slate-500 hover:text-rose-500 hover:bg-pink-50 flex items-center gap-1.5 transition-colors"
+            className="min-h-[44px] px-3.5 py-2 rounded-2xl text-xs sm:text-[13px] font-semibold text-slate-500 hover:text-rose-500 hover:bg-pink-50 flex items-center gap-1.5 transition-colors whitespace-nowrap"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>{t('themeResetDefault')}</span>
@@ -329,7 +329,7 @@ export const ThemeModal: React.FC<ThemeModalProps> = ({
               sounds.playClick();
               onClose();
             }}
-            className="min-h-[44px] px-5 py-2.5 rounded-2xl bg-gradient-to-r from-rose-400 via-pink-400 to-amber-300 hover:from-rose-500 hover:to-pink-500 text-white text-xs sm:text-sm font-black shadow-md shadow-pink-200 active:scale-95 transition-all"
+            className="min-h-[44px] px-5 py-2.5 rounded-2xl bg-gradient-to-r from-rose-400 via-pink-400 to-amber-300 hover:from-rose-500 hover:to-pink-500 text-white text-sm font-bold shadow-md shadow-pink-200 active:scale-95 transition-all whitespace-nowrap"
           >
             {t('themeApplyClose')}
           </button>

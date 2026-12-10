@@ -680,7 +680,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
               sounds.playClick();
               setLang(item.code);
             }}
-            className={`px-2.5 py-1 rounded-full text-[11px] font-black transition-all border ${
+            className={`px-2.5 py-1 rounded-full text-xs font-bold whitespace-nowrap transition-all border ${
               item.code === lang
                 ? 'bg-rose-500 text-white border-rose-500 shadow-xs'
                 : 'bg-white/90 text-slate-600 border-pink-100 hover:bg-pink-50'
@@ -700,14 +700,14 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
             <div className="w-16 h-16 rounded-3xl bg-white/95 text-rose-500 shadow-md flex items-center justify-center text-4xl border-2 border-white -rotate-3 mb-3">
               🌴
             </div>
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/25 backdrop-blur-xs text-[10px] font-black border border-white/30 mb-1.5">
-              <Sparkles className="w-3 h-3" />
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/25 backdrop-blur-xs text-xs font-bold border border-white/30 mb-1.5 whitespace-nowrap">
+              <Sparkles className="w-3.5 h-3.5" />
               <span>{copy.appBadge}</span>
             </span>
-            <h1 className="text-xl sm:text-2xl font-black tracking-tight drop-shadow-xs">
+            <h1 className="text-xl sm:text-2xl font-black tracking-tight drop-shadow-xs text-balance">
               {copy.appTitle}
             </h1>
-            <p className="text-[11px] text-pink-50 font-bold tracking-wider mt-0.5">
+            <p className="text-xs text-pink-50 font-semibold tracking-wider mt-0.5">
               {copy.appSubtitle}
             </p>
           </div>
@@ -718,12 +718,12 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
           {/* MODE 1: INITIAL PASSWORD SETUP */}
           {mode === 'setup' && (
             <form onSubmit={handleSetupSubmit} className="space-y-4">
-              <div className="space-y-1 text-center">
-                <h2 className="text-base sm:text-lg font-black text-slate-800 flex items-center justify-center gap-1.5">
-                  <KeyRound className="w-4 h-4 text-rose-500" />
+              <div className="space-y-1.5 text-center">
+                <h2 className="text-lg sm:text-xl font-black text-slate-800 flex items-center justify-center gap-1.5 text-balance">
+                  <KeyRound className="w-5 h-5 text-rose-500 shrink-0" />
                   <span>{copy.setupTitle}</span>
                 </h2>
-                <p className="text-xs text-slate-500 font-medium leading-relaxed">
+                <p className="text-sm text-slate-500 font-medium leading-relaxed text-pretty">
                   {copy.setupDesc}
                 </p>
               </div>
@@ -732,7 +732,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
               <div className="space-y-1">
                 <label
                   htmlFor="auth-setup-name"
-                  className="text-xs font-black text-slate-700 flex items-center gap-1"
+                  className="text-xs sm:text-[13px] font-bold text-slate-700 flex items-center gap-1"
                 >
                   <User className="w-3.5 h-3.5 text-rose-400" />
                   <span>{copy.nameLabel}</span>
@@ -745,7 +745,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                   value={displayName}
                   onChange={(e) => setDisplayName(e.target.value)}
                   placeholder={copy.namePlaceholder}
-                  className="w-full px-3.5 py-2.5 rounded-2xl bg-pink-50/50 focus:bg-white border-2 border-pink-100 focus:border-rose-400 text-sm font-bold text-slate-800 placeholder:text-slate-400 placeholder:font-medium focus:outline-none transition-all"
+                  className="w-full px-3.5 py-2.5 rounded-2xl bg-pink-50/50 focus:bg-white border-2 border-pink-100 focus:border-rose-400 text-sm font-semibold text-slate-800 placeholder:text-slate-400 placeholder:font-normal focus:outline-none transition-all"
                 />
               </div>
 
@@ -753,7 +753,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
               <div className="space-y-1">
                 <label
                   htmlFor="auth-setup-password"
-                  className="text-xs font-black text-slate-700 flex items-center gap-1"
+                  className="text-xs sm:text-[13px] font-bold text-slate-700 flex items-center gap-1"
                 >
                   <Lock className="w-3.5 h-3.5 text-rose-400" />
                   <span>{copy.passwordLabel}</span>
@@ -766,7 +766,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder={copy.passwordPlaceholder}
-                    className="w-full pl-3.5 pr-11 py-2.5 rounded-2xl bg-pink-50/50 focus:bg-white border-2 border-pink-100 focus:border-rose-400 text-sm font-bold text-slate-800 placeholder:text-slate-400 placeholder:font-medium focus:outline-none transition-all"
+                    className="w-full pl-3.5 pr-11 py-2.5 rounded-2xl bg-pink-50/50 focus:bg-white border-2 border-pink-100 focus:border-rose-400 text-sm font-semibold text-slate-800 placeholder:text-slate-400 placeholder:font-normal focus:outline-none transition-all"
                   />
                   <button
                     type="button"
@@ -809,7 +809,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                       />
                     </div>
                     <span
-                      className={`text-[10px] font-black ${
+                      className={`text-xs font-bold whitespace-nowrap ${
                         strength === 1
                           ? 'text-rose-500'
                           : strength === 2
@@ -831,7 +831,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
               <div className="space-y-1">
                 <label
                   htmlFor="auth-setup-confirm"
-                  className="text-xs font-black text-slate-700 flex items-center gap-1"
+                  className="text-xs sm:text-[13px] font-bold text-slate-700 flex items-center gap-1"
                 >
                   <ShieldCheck className="w-3.5 h-3.5 text-rose-400" />
                   <span>{copy.confirmLabel}</span>
@@ -843,12 +843,12 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder={copy.confirmPlaceholder}
-                  className="w-full px-3.5 py-2.5 rounded-2xl bg-pink-50/50 focus:bg-white border-2 border-pink-100 focus:border-rose-400 text-sm font-bold text-slate-800 placeholder:text-slate-400 placeholder:font-medium focus:outline-none transition-all"
+                  className="w-full px-3.5 py-2.5 rounded-2xl bg-pink-50/50 focus:bg-white border-2 border-pink-100 focus:border-rose-400 text-sm font-semibold text-slate-800 placeholder:text-slate-400 placeholder:font-normal focus:outline-none transition-all"
                 />
               </div>
 
               {errorMsg && (
-                <div className="p-3 rounded-2xl bg-rose-50 border border-rose-200 text-rose-600 text-xs font-bold flex items-start gap-2">
+                <div className="p-3 rounded-2xl bg-rose-50 border border-rose-200 text-rose-600 text-xs sm:text-[13px] font-semibold flex items-start gap-2">
                   <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                   <span>{errorMsg}</span>
                 </div>
@@ -858,10 +858,10 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                 id="auth-setup-submit-btn"
                 type="submit"
                 disabled={isBusy}
-                className="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-rose-400 via-pink-500 to-amber-400 hover:opacity-95 text-white font-black text-sm shadow-md shadow-pink-200 active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-60"
+                className="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-rose-400 via-pink-500 to-amber-400 hover:opacity-95 text-white font-bold text-sm shadow-md shadow-pink-200 active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-60"
               >
                 <span>{isBusy ? copy.saving : copy.setupSubmit}</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4 shrink-0" />
               </button>
             </form>
           )}
@@ -874,10 +874,10 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
               </div>
 
               <div className="space-y-1.5">
-                <h2 className="text-base sm:text-lg font-black text-slate-800">
+                <h2 className="text-lg sm:text-xl font-black text-slate-800 text-balance">
                   {mode === 'offer-biometric' ? copy.offerTitle : copy.enrollTitle}
                 </h2>
-                <p className="text-xs text-slate-600 font-medium leading-relaxed">
+                <p className="text-sm text-slate-600 font-medium leading-relaxed text-pretty">
                   {!canAttemptWebAuthn
                     ? bioEnv?.secureContext === false
                       ? copy.enrollInsecure
@@ -889,19 +889,19 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
               </div>
 
               {infoMsg && (
-                <div className="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-black flex items-center justify-center gap-2">
+                <div className="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs sm:text-[13px] font-bold flex items-center justify-center gap-2">
                   <CheckCircle2 className="w-4 h-4 shrink-0" />
                   <span>{infoMsg}</span>
                 </div>
               )}
 
               {showIframeHelper && (
-                <div className="p-3.5 rounded-2xl bg-amber-50 border-2 border-amber-200 text-amber-950 text-xs space-y-2.5 text-left">
+                <div className="p-3.5 rounded-2xl bg-amber-50 border-2 border-amber-200 text-amber-950 text-sm space-y-2.5 text-left">
                   <div className="flex items-start gap-2">
                     <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                     <div className="space-y-1">
-                      <p className="font-black text-amber-900">{copy.enrollIframeTitle}</p>
-                      <p className="text-[11px] font-medium leading-relaxed text-amber-900/90">
+                      <p className="font-bold text-amber-900">{copy.enrollIframeTitle}</p>
+                      <p className="text-xs sm:text-[13px] font-medium leading-relaxed text-amber-900/90">
                         {copy.enrollIframeNote}
                       </p>
                     </div>
@@ -912,7 +912,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                         href={currentUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-1 min-w-[180px] py-2 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-black text-[11px] flex items-center justify-center gap-1.5 shadow-xs transition-all"
+                        className="flex-1 min-w-[180px] py-2 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-xs transition-all"
                       >
                         <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                         <span>{copy.openInBrowserBtn}</span>
@@ -920,7 +920,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                       <button
                         type="button"
                         onClick={handleCopyUrl}
-                        className="py-2 px-3 rounded-xl bg-white hover:bg-amber-100 text-amber-800 border border-amber-300 font-black text-[11px] flex items-center justify-center gap-1 transition-all"
+                        className="py-2 px-3 rounded-xl bg-white hover:bg-amber-100 text-amber-800 border border-amber-300 font-bold text-xs flex items-center justify-center gap-1 transition-all whitespace-nowrap"
                       >
                         {copiedUrl ? (
                           <Check className="w-3.5 h-3.5 text-emerald-600" />
@@ -935,15 +935,15 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
               )}
 
               {errorMsg && !showIframeHelper && (
-                <div className="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold space-y-2 text-left leading-relaxed">
+                <div className="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-[13px] font-semibold space-y-2 text-left leading-relaxed">
                   <div className="flex items-start gap-2">
                     <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                     <span>{errorMsg}</span>
                   </div>
-                  <div className="pt-1.5 border-t border-amber-200/70 text-[11px] font-medium text-amber-900/90 flex items-start gap-1.5">
+                  <div className="pt-1.5 border-t border-amber-200/70 text-xs font-medium text-amber-900/90 flex items-start gap-1.5">
                     <HelpCircle className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" />
                     <div>
-                      <p className="font-black text-amber-900">{copy.enrollTipsTitle}</p>
+                      <p className="font-bold text-amber-900">{copy.enrollTipsTitle}</p>
                       <p>{getOsTip()}</p>
                     </div>
                   </div>
@@ -956,9 +956,9 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                   type="button"
                   onClick={handleEnrollBiometric}
                   disabled={isBusy}
-                  className="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-500 hover:opacity-95 text-white font-black text-sm shadow-md shadow-emerald-200 active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-60"
+                  className="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-500 hover:opacity-95 text-white font-bold text-sm shadow-md shadow-emerald-200 active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-60"
                 >
-                  <BiometricIcon className="w-5 h-5" />
+                  <BiometricIcon className="w-5 h-5 shrink-0" />
                   <span>{isBusy ? copy.enrolling : copy.enrollBtn(deviceAuth.label)}</span>
                 </button>
               )}
@@ -971,12 +971,12 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                   onAuthenticated(profile.displayName);
                 }}
                 disabled={isBusy}
-                className="w-full py-2.5 px-4 rounded-2xl bg-pink-50 hover:bg-pink-100 text-rose-600 border border-pink-200 font-black text-xs transition-all active:scale-[0.98]"
+                className="w-full py-2.5 px-4 rounded-2xl bg-pink-50 hover:bg-pink-100 text-rose-600 border border-pink-200 font-bold text-sm transition-all active:scale-[0.98]"
               >
                 {mode === 'offer-biometric' ? copy.offerLater : copy.enrollSkip}
               </button>
 
-              <p className="text-[10px] text-slate-400 font-medium leading-relaxed">
+              <p className="text-xs text-slate-500 font-medium leading-relaxed">
                 {copy.enrollPrivacy}
               </p>
             </div>
@@ -986,10 +986,10 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
           {mode === 'login' && profile && (
             <div className="space-y-4">
               <div className="text-center space-y-1">
-                <h2 className="text-base sm:text-lg font-black text-slate-800">
+                <h2 className="text-lg sm:text-xl font-black text-slate-800 text-balance">
                   {copy.loginWelcome(profile.displayName)}
                 </h2>
-                <p className="text-xs text-slate-500 font-medium">
+                <p className="text-sm text-slate-500 font-medium">
                   {copy.loginSubtitle}
                 </p>
               </div>
@@ -1002,7 +1002,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                     type="button"
                     onClick={handleBiometricLogin}
                     disabled={isBusy}
-                    className="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-500 hover:opacity-95 text-white font-black text-sm shadow-md shadow-emerald-200 active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-60"
+                    className="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-500 hover:opacity-95 text-white font-bold text-sm shadow-md shadow-emerald-200 active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-60"
                   >
                     <BiometricIcon className="w-5 h-5 shrink-0" />
                     <span>
@@ -1014,7 +1014,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
 
                   <div className="flex items-center gap-2 py-1">
                     <span className="h-px flex-1 bg-pink-100" />
-                    <span className="text-[10px] font-bold text-slate-400">
+                    <span className="text-xs font-medium text-slate-400">
                       {copy.orPassword}
                     </span>
                     <span className="h-px flex-1 bg-pink-100" />
@@ -1034,7 +1034,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                     onChange={(e) => setPassword(e.target.value)}
                     disabled={lockoutRemaining > 0}
                     placeholder={copy.passwordPlaceholder}
-                    className="w-full pl-10 pr-11 py-3 rounded-2xl bg-pink-50/50 focus:bg-white border-2 border-pink-100 focus:border-rose-400 text-sm font-bold text-slate-800 placeholder:text-slate-400 placeholder:font-medium focus:outline-none transition-all disabled:opacity-50"
+                    className="w-full pl-10 pr-11 py-3 rounded-2xl bg-pink-50/50 focus:bg-white border-2 border-pink-100 focus:border-rose-400 text-sm font-semibold text-slate-800 placeholder:text-slate-400 placeholder:font-normal focus:outline-none transition-all disabled:opacity-50"
                   />
                   <button
                     type="button"
@@ -1047,15 +1047,15 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                 </div>
 
                 {infoMsg && (
-                  <div className="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold flex items-center gap-2">
+                  <div className="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs sm:text-[13px] font-semibold flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 shrink-0" />
                     <span>{infoMsg}</span>
                   </div>
                 )}
 
                 {errorMsg && lastBioReason === 'iframe' && currentUrl ? (
-                  <div className="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs space-y-2 leading-relaxed">
-                    <div className="flex items-start gap-2 font-bold">
+                  <div className="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-[13px] space-y-2 leading-relaxed">
+                    <div className="flex items-start gap-2 font-semibold">
                       <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                       <span>{errorMsg}</span>
                     </div>
@@ -1064,7 +1064,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                         href={currentUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-1 min-w-[170px] py-2 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-black text-[11px] flex items-center justify-center gap-1.5"
+                        className="flex-1 min-w-[170px] py-2 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs flex items-center justify-center gap-1.5"
                       >
                         <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                         <span>{copy.openInBrowserBtn}</span>
@@ -1072,7 +1072,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                       <button
                         type="button"
                         onClick={handleCopyUrl}
-                        className="py-2 px-3 rounded-xl bg-white hover:bg-amber-100 text-amber-800 border border-amber-300 font-black text-[11px] flex items-center gap-1"
+                        className="py-2 px-3 rounded-xl bg-white hover:bg-amber-100 text-amber-800 border border-amber-300 font-bold text-xs flex items-center gap-1 whitespace-nowrap"
                       >
                         {copiedUrl ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
                         <span>{copiedUrl ? copy.copiedUrlBtn : copy.copyUrlBtn}</span>
@@ -1081,13 +1081,13 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                   </div>
                 ) : (
                   errorMsg && (
-                    <div className="p-3 rounded-2xl bg-rose-50 border border-rose-200 text-rose-600 text-xs font-bold space-y-1 leading-relaxed">
+                    <div className="p-3 rounded-2xl bg-rose-50 border border-rose-200 text-rose-600 text-xs sm:text-[13px] font-semibold space-y-1 leading-relaxed">
                       <div className="flex items-start gap-2">
                         <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                         <span>{errorMsg}</span>
                       </div>
                       {lastBioReason && profile.biometricEnabled && (
-                        <p className="text-[11px] font-medium text-rose-500 pl-6">
+                        <p className="text-xs font-medium text-rose-500 pl-6">
                           {copy.reEnrollBioHint}
                         </p>
                       )}
@@ -1099,14 +1099,14 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                   id="auth-login-submit-btn"
                   type="submit"
                   disabled={isBusy || !password || lockoutRemaining > 0}
-                  className="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-rose-400 via-pink-500 to-amber-400 hover:opacity-95 text-white font-black text-sm shadow-md shadow-pink-200 active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-rose-400 via-pink-500 to-amber-400 hover:opacity-95 text-white font-bold text-sm shadow-md shadow-pink-200 active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {isBusy ? copy.verifying : copy.loginPasswordBtn}
                 </button>
               </form>
 
               {/* Secondary Links */}
-              <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] font-bold">
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs font-semibold">
                 {profile.biometricEnabled ? (
                   <button
                     type="button"
@@ -1144,19 +1144,19 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
 
               {/* Inline Reset Confirmation */}
               {showForgotConfirm && (
-                <div className="p-3.5 rounded-2xl bg-rose-50/90 border-2 border-rose-200 space-y-2.5 text-xs">
-                  <p className="font-black text-rose-700 flex items-center gap-1.5">
-                    <RotateCcw className="w-3.5 h-3.5" />
+                <div className="p-3.5 rounded-2xl bg-rose-50/90 border-2 border-rose-200 space-y-2.5 text-sm">
+                  <p className="font-bold text-rose-700 flex items-center gap-1.5">
+                    <RotateCcw className="w-4 h-4" />
                     <span>{copy.forgotTitle}</span>
                   </p>
-                  <p className="text-slate-600 font-medium leading-relaxed text-[11px]">
+                  <p className="text-slate-600 font-medium leading-relaxed text-xs sm:text-[13px]">
                     {copy.forgotDesc}
                   </p>
                   <div className="flex items-center gap-2 justify-end">
                     <button
                       type="button"
                       onClick={() => setShowForgotConfirm(false)}
-                      className="px-3 py-1.5 rounded-full bg-white text-slate-600 border border-slate-200 font-bold text-[11px]"
+                      className="px-3.5 py-1.5 rounded-full bg-white text-slate-600 border border-slate-200 font-semibold text-xs whitespace-nowrap"
                     >
                       {copy.forgotCancel}
                     </button>
@@ -1164,7 +1164,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                       id="auth-reset-confirm-btn"
                       type="button"
                       onClick={handleConfirmReset}
-                      className="px-3 py-1.5 rounded-full bg-rose-500 hover:bg-rose-600 text-white font-black text-[11px]"
+                      className="px-3.5 py-1.5 rounded-full bg-rose-500 hover:bg-rose-600 text-white font-bold text-xs whitespace-nowrap"
                     >
                       {copy.forgotConfirm}
                     </button>
@@ -1175,7 +1175,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
           )}
 
           {/* Footer Security Badge */}
-          <div className="pt-2 border-t border-pink-50 flex items-center justify-center gap-1.5 text-[10px] text-slate-400 font-bold">
+          <div className="pt-2 border-t border-pink-50 flex items-center justify-center gap-1.5 text-xs text-slate-400 font-medium">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
             <span>{copy.securityNote}</span>
           </div>

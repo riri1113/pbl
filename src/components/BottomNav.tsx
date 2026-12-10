@@ -60,7 +60,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
 
   return (
     <nav className="fixed bottom-0 left-0 right-0 z-40 bg-white/90 backdrop-blur-lg border-t border-pink-100 shadow-xl shadow-pink-500/5 pb-safe">
-      <div className="max-w-lg mx-auto px-2 sm:px-4 h-16 flex items-center justify-around gap-1">
+      <div className="max-w-lg mx-auto px-2 sm:px-4 h-[68px] sm:h-16 flex items-center justify-around gap-1">
         {tabs.map((tab) => {
           const isActive = currentTab === tab.id;
           const Icon = tab.icon;
@@ -71,14 +71,14 @@ export const BottomNav: React.FC<BottomNavProps> = ({
               id={`nav-tab-${tab.id}`}
               type="button"
               onClick={() => handleSelect(tab.id)}
-              className={`relative flex flex-col items-center justify-center flex-1 max-w-[96px] h-13 px-1 rounded-2xl transition-all ${
+              className={`relative flex flex-col items-center justify-center flex-1 max-w-[100px] h-14 sm:h-13 px-1 rounded-2xl transition-all ${
                 isActive
-                  ? 'text-rose-500 font-black bg-pink-50/80 shadow-2xs'
-                  : 'text-slate-400 hover:text-rose-400 font-bold'
+                  ? 'text-rose-500 font-bold bg-pink-50/80 shadow-2xs'
+                  : 'text-slate-500 hover:text-rose-400 font-semibold'
               }`}
             >
               <div className="relative">
-                <Icon className={`w-5 h-5 transition-transform ${isActive ? 'scale-115 text-rose-500' : ''}`} />
+                <Icon className={`w-5 h-5 transition-transform ${isActive ? 'scale-110 text-rose-500' : ''}`} />
 
                 {/* Unlocked ticket badge */}
                 {tab.badge && (
@@ -90,13 +90,13 @@ export const BottomNav: React.FC<BottomNavProps> = ({
 
                 {/* Stamp progress pill */}
                 {tab.stampBadge && (
-                  <span className="absolute -top-1.5 -right-4 px-1 py-0.2 rounded-full bg-rose-500 text-white text-[8px] font-black leading-tight shadow-2xs">
+                  <span className="mobile-nav-badge absolute -top-1.5 -right-4 px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[11px] font-bold tabular-nums leading-none shadow-2xs">
                     {tab.stampBadge}
                   </span>
                 )}
               </div>
 
-              <span className="text-[10px] sm:text-[11px] mt-1 leading-none tracking-tight font-black whitespace-nowrap">
+              <span className="mobile-nav-label text-xs mt-1 leading-none tracking-tight font-bold whitespace-nowrap truncate max-w-full">
                 {tab.shortLabel}
               </span>
 

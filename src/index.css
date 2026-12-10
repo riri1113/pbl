@@ -335,33 +335,225 @@
   background-color: #fffdf7;
 }
 
-/* Night mode tone */
+/* =========================================================
+   Night Mode (ナイトモード — 高コントラスト＆夜空トーン)
+   ========================================================= */
+
+:root[data-bg-tone="night"] {
+  color-scheme: dark;
+}
+
 [data-bg-tone="night"] .theme-app-bg {
-  background-color: #0f172a;
+  background-color: #090e1b;
+  background-image:
+    radial-gradient(circle at 16% 6%, color-mix(in srgb, var(--theme-grad-from, #fb7185) 14%, transparent) 0%, transparent 44%),
+    radial-gradient(circle at 86% 14%, rgba(99, 102, 241, 0.14) 0%, transparent 42%),
+    radial-gradient(circle at 50% 88%, rgba(14, 165, 233, 0.08) 0%, transparent 50%);
   color: #e2e8f0;
 }
 
+/* Primary elevated surfaces */
 [data-bg-tone="night"] .bg-white,
-[data-bg-tone="night"] .bg-white\/95,
-[data-bg-tone="night"] .bg-white\/90,
-[data-bg-tone="night"] .bg-\[\#FFFDFC\] {
-  background-color: #1e293b;
+[data-bg-tone="night"] .bg-\[\#FFFDFC\],
+[data-bg-tone="night"] .bg-\[\#FFFFFF\] {
+  background-color: #131c2e;
 }
 
-[data-bg-tone="night"] .bg-white\/70 {
-  background-color: rgba(30, 41, 59, 0.78);
+[data-bg-tone="night"] .bg-white\/95 {
+  background-color: rgba(19, 28, 46, 0.96);
 }
 
+[data-bg-tone="night"] .bg-white\/90 {
+  background-color: rgba(15, 23, 42, 0.92);
+}
+
+[data-bg-tone="night"] .bg-white\/80,
+[data-bg-tone="night"] .bg-white\/70,
+[data-bg-tone="night"] .bg-white\/65 {
+  background-color: rgba(27, 38, 59, 0.88);
+}
+
+/* Ticket side cutouts match page canvas */
+[data-bg-tone="night"] .bg-\[\#FFF8F5\] {
+  background-color: #090e1b;
+}
+
+/* Inset / secondary cards */
 [data-bg-tone="night"] .bg-slate-50,
+[data-bg-tone="night"] .bg-slate-50\/90,
 [data-bg-tone="night"] .bg-slate-100,
+[data-bg-tone="night"] .bg-slate-200,
+[data-bg-tone="night"] .bg-slate-200\/80,
 [data-bg-tone="night"] .bg-\[\#FFF6F3\],
 [data-bg-tone="night"] .bg-\[\#FFF8F6\],
+[data-bg-tone="night"] .bg-\[\#FFF9F6\],
+[data-bg-tone="night"] .bg-\[\#FFF6F8\],
+[data-bg-tone="night"] .bg-\[\#FFF3EE\],
 [data-bg-tone="night"] .bg-\[\#FCF8FF\],
 [data-bg-tone="night"] .bg-\[\#F4F9F4\],
-[data-bg-tone="night"] .bg-\[\#F0F7FF\] {
-  background-color: #263449;
+[data-bg-tone="night"] .bg-\[\#F0F7FF\],
+[data-bg-tone="night"] .bg-\[\#FBF5E9\] {
+  background-color: #1b263b;
 }
 
+/* Soft tinted pills & callout boxes */
+[data-bg-tone="night"] .bg-pink-50,
+[data-bg-tone="night"] .bg-pink-50\/50,
+[data-bg-tone="night"] .bg-pink-50\/60,
+[data-bg-tone="night"] .bg-pink-50\/70,
+[data-bg-tone="night"] .bg-pink-50\/80,
+[data-bg-tone="night"] .bg-rose-50,
+[data-bg-tone="night"] .bg-rose-50\/80,
+[data-bg-tone="night"] .bg-rose-50\/90 {
+  background-color: color-mix(in srgb, var(--color-rose-400, #fb7185) 14%, #162033);
+}
+
+[data-bg-tone="night"] .bg-pink-100,
+[data-bg-tone="night"] .bg-pink-100\/60,
+[data-bg-tone="night"] .bg-rose-100 {
+  background-color: color-mix(in srgb, var(--color-rose-400, #fb7185) 22%, #162033);
+}
+
+[data-bg-tone="night"] .bg-amber-50,
+[data-bg-tone="night"] .bg-amber-50\/70,
+[data-bg-tone="night"] .bg-amber-50\/80 {
+  background-color: rgba(245, 158, 11, 0.14);
+}
+
+[data-bg-tone="night"] .bg-amber-200\/60,
+[data-bg-tone="night"] .bg-amber-200\/70 {
+  background-color: rgba(245, 158, 11, 0.26);
+}
+
+[data-bg-tone="night"] .bg-orange-50 {
+  background-color: rgba(249, 115, 22, 0.16);
+}
+
+[data-bg-tone="night"] .bg-blue-50 {
+  background-color: rgba(59, 130, 246, 0.17);
+}
+
+[data-bg-tone="night"] .bg-sky-50 {
+  background-color: rgba(14, 165, 233, 0.16);
+}
+
+[data-bg-tone="night"] .bg-emerald-50,
+[data-bg-tone="night"] .bg-emerald-50\/40,
+[data-bg-tone="night"] .bg-emerald-100 {
+  background-color: rgba(16, 185, 129, 0.16);
+}
+
+[data-bg-tone="night"] .bg-violet-50 {
+  background-color: rgba(139, 92, 246, 0.17);
+}
+
+/* Light gradient stops converted to deep dark surfaces */
+[data-bg-tone="night"] .from-white,
+[data-bg-tone="night"] .from-\[\#FFF8F5\] {
+  --tw-gradient-from: #131c2e;
+}
+
+[data-bg-tone="night"] .from-amber-50 {
+  --tw-gradient-from: #272017;
+}
+
+[data-bg-tone="night"] .from-blue-50\/80 {
+  --tw-gradient-from: #17253d;
+}
+
+[data-bg-tone="night"] .from-pink-50,
+[data-bg-tone="night"] .from-rose-50 {
+  --tw-gradient-from: color-mix(in srgb, var(--color-rose-500, #f43f5e) 18%, #131c2e);
+}
+
+[data-bg-tone="night"] .from-pink-100\/60 {
+  --tw-gradient-from: color-mix(in srgb, var(--color-rose-500, #f43f5e) 22%, #131c2e);
+}
+
+[data-bg-tone="night"] .from-rose-300 {
+  --tw-gradient-from: color-mix(in srgb, var(--color-rose-600, #e11d48) 55%, #0f172a);
+}
+
+[data-bg-tone="night"] .via-pink-50,
+[data-bg-tone="night"] .via-pink-50\/40,
+[data-bg-tone="night"] .via-rose-50 {
+  --tw-gradient-via: color-mix(in srgb, var(--color-rose-500, #f43f5e) 15%, #162033);
+}
+
+[data-bg-tone="night"] .via-purple-100\/40 {
+  --tw-gradient-via: rgba(139, 92, 246, 0.16);
+}
+
+[data-bg-tone="night"] .via-pink-300 {
+  --tw-gradient-via: color-mix(in srgb, var(--color-pink-600, #db2777) 52%, #1e1b4b);
+}
+
+[data-bg-tone="night"] .to-white,
+[data-bg-tone="night"] .to-pink-50\/20 {
+  --tw-gradient-to: #162033;
+}
+
+[data-bg-tone="night"] .to-rose-50 {
+  --tw-gradient-to: color-mix(in srgb, var(--color-rose-500, #f43f5e) 20%, #162033);
+}
+
+[data-bg-tone="night"] .to-amber-50,
+[data-bg-tone="night"] .to-amber-50\/50,
+[data-bg-tone="night"] .to-orange-50,
+[data-bg-tone="night"] .to-amber-100\/30 {
+  --tw-gradient-to: #241d17;
+}
+
+[data-bg-tone="night"] .to-amber-200 {
+  --tw-gradient-to: #3b2a1a;
+}
+
+[data-bg-tone="night"] .hover\:from-amber-100:hover,
+[data-bg-tone="night"] .hover\:from-amber-100\/80:hover {
+  --tw-gradient-from: #32271b;
+}
+
+[data-bg-tone="night"] .hover\:to-orange-100:hover,
+[data-bg-tone="night"] .hover\:to-rose-100\/80:hover {
+  --tw-gradient-to: color-mix(in srgb, var(--color-rose-500, #f43f5e) 28%, #1e293b);
+}
+
+/* Deepen primary pastel gradients into nocturnal twilight gradients */
+[data-bg-tone="night"] .from-rose-400,
+[data-bg-tone="night"] .from-pink-400 {
+  --tw-gradient-from: color-mix(in srgb, var(--theme-grad-from, #fb7185) 66%, #0f172a);
+}
+
+[data-bg-tone="night"] .via-pink-400,
+[data-bg-tone="night"] .via-rose-400 {
+  --tw-gradient-via: color-mix(in srgb, var(--theme-grad-via, #f472b6) 60%, #0f172a);
+}
+
+[data-bg-tone="night"] .to-amber-300,
+[data-bg-tone="night"] .to-amber-400,
+[data-bg-tone="night"] .to-pink-400,
+[data-bg-tone="night"] .to-pink-500,
+[data-bg-tone="night"] .to-rose-400,
+[data-bg-tone="night"] .to-orange-400 {
+  --tw-gradient-to: color-mix(in srgb, var(--theme-grad-to, #fcd34d) 52%, #1e1b4b);
+}
+
+[data-bg-tone="night"][data-fill-style="solid"] .from-rose-400,
+[data-bg-tone="night"][data-fill-style="solid"] .from-pink-400,
+[data-bg-tone="night"][data-fill-style="solid"] .via-pink-400,
+[data-bg-tone="night"][data-fill-style="solid"] .via-rose-400,
+[data-bg-tone="night"][data-fill-style="solid"] .to-amber-300,
+[data-bg-tone="night"][data-fill-style="solid"] .to-amber-400,
+[data-bg-tone="night"][data-fill-style="solid"] .to-pink-500,
+[data-bg-tone="night"][data-fill-style="solid"] .to-pink-400,
+[data-bg-tone="night"][data-fill-style="solid"] .to-rose-400 {
+  --tw-gradient-from: color-mix(in srgb, var(--color-rose-500) 76%, #0f172a);
+  --tw-gradient-via: color-mix(in srgb, var(--color-rose-500) 76%, #0f172a);
+  --tw-gradient-to: color-mix(in srgb, var(--color-rose-500) 76%, #0f172a);
+}
+
+/* High-contrast text colors */
+[data-bg-tone="night"] .text-slate-900,
 [data-bg-tone="night"] .text-slate-800,
 [data-bg-tone="night"] .text-slate-700 {
   color: #f1f5f9;
@@ -376,33 +568,63 @@
   color: #94a3b8;
 }
 
-[data-bg-tone="night"] .border-pink-100,
-[data-bg-tone="night"] .border-pink-100\/80,
-[data-bg-tone="night"] .border-pink-100\/90,
-[data-bg-tone="night"] .border-pink-200,
-[data-bg-tone="night"] .border-slate-200,
-[data-bg-tone="night"] .border-slate-200\/60 {
-  border-color: rgba(148, 163, 184, 0.25);
+[data-bg-tone="night"] .text-slate-300 {
+  color: #475569;
 }
 
-[data-bg-tone="night"] .bg-pink-50,
-[data-bg-tone="night"] .bg-pink-50\/80,
-[data-bg-tone="night"] .bg-pink-50\/70,
-[data-bg-tone="night"] .bg-pink-50\/60,
-[data-bg-tone="night"] .bg-rose-50 {
-  background-color: rgba(255, 255, 255, 0.08);
+[data-bg-tone="night"] .placeholder\:text-slate-400::placeholder {
+  color: #94a3b8;
 }
 
-[data-bg-tone="night"] .text-rose-500,
 [data-bg-tone="night"] .text-rose-400,
-[data-bg-tone="night"] .text-rose-600 {
-  color: var(--color-rose-300);
+[data-bg-tone="night"] .text-rose-500,
+[data-bg-tone="night"] .text-rose-600,
+[data-bg-tone="night"] .text-rose-700,
+[data-bg-tone="night"] .text-pink-400,
+[data-bg-tone="night"] .text-pink-500,
+[data-bg-tone="night"] .text-pink-700 {
+  color: var(--color-rose-300, #fda4af);
+}
+
+[data-bg-tone="night"] .text-amber-600,
+[data-bg-tone="night"] .text-amber-700,
+[data-bg-tone="night"] .text-amber-800,
+[data-bg-tone="night"] .text-amber-900,
+[data-bg-tone="night"] .text-amber-900\/90,
+[data-bg-tone="night"] .text-amber-950 {
+  color: #fcd34d;
+}
+
+[data-bg-tone="night"] .text-orange-700 {
+  color: #fdba74;
+}
+
+[data-bg-tone="night"] .text-blue-600,
+[data-bg-tone="night"] .text-blue-700,
+[data-bg-tone="night"] .text-sky-600,
+[data-bg-tone="night"] .text-sky-700 {
+  color: #7dd3fc;
+}
+
+[data-bg-tone="night"] .text-emerald-500,
+[data-bg-tone="night"] .text-emerald-600,
+[data-bg-tone="night"] .text-emerald-700,
+[data-bg-tone="night"] .text-emerald-800 {
+  color: #6ee7b7;
+}
+
+[data-bg-tone="night"] .text-purple-400,
+[data-bg-tone="night"] .text-purple-800,
+[data-bg-tone="night"] .text-purple-900,
+[data-bg-tone="night"] .text-violet-800 {
+  color: #d8b4fe;
 }
 
 [data-bg-tone="night"] .bg-white.text-rose-500,
 [data-bg-tone="night"] .bg-white\/95.text-rose-500,
-[data-bg-tone="night"] .bg-white\/95.text-rose-600 {
-  color: var(--color-rose-300);
+[data-bg-tone="night"] .bg-white\/95.text-rose-600,
+[data-bg-tone="night"] .bg-white\/90.text-rose-500 {
+  color: var(--color-rose-300, #fda4af);
 }
 
 [data-bg-tone="night"] .bg-white\/95.text-slate-700,
@@ -410,3 +632,156 @@
 [data-bg-tone="night"] .bg-white\/90.text-slate-700 {
   color: #f1f5f9;
 }
+
+/* Focus & hover states (prevent white flash in dark inputs/buttons) */
+[data-bg-tone="night"] .focus-within\:bg-white:focus-within,
+[data-bg-tone="night"] .focus\:bg-white:focus {
+  background-color: #192438;
+}
+
+[data-bg-tone="night"] .hover\:bg-white:hover {
+  background-color: #1e2b42;
+}
+
+[data-bg-tone="night"] .hover\:bg-pink-50:hover,
+[data-bg-tone="night"] .hover\:bg-pink-50\/40:hover,
+[data-bg-tone="night"] .hover\:bg-rose-50:hover,
+[data-bg-tone="night"] .hover\:bg-pink-100:hover,
+[data-bg-tone="night"] .hover\:bg-rose-100:hover {
+  background-color: color-mix(in srgb, var(--color-rose-400, #fb7185) 24%, #1b263b);
+}
+
+[data-bg-tone="night"] .hover\:bg-slate-50:hover,
+[data-bg-tone="night"] .hover\:bg-slate-100:hover,
+[data-bg-tone="night"] .hover\:bg-slate-200:hover,
+[data-bg-tone="night"] .hover\:bg-slate-300:hover {
+  background-color: #25344d;
+}
+
+[data-bg-tone="night"] .hover\:bg-amber-100:hover {
+  background-color: rgba(245, 158, 11, 0.26);
+}
+
+[data-bg-tone="night"] .hover\:bg-blue-50:hover,
+[data-bg-tone="night"] .hover\:bg-blue-100:hover {
+  background-color: rgba(59, 130, 246, 0.26);
+}
+
+[data-bg-tone="night"] .hover\:text-slate-600:hover,
+[data-bg-tone="night"] .hover\:text-slate-900:hover {
+  color: #f8fafc;
+}
+
+[data-bg-tone="night"] .hover\:text-rose-500:hover,
+[data-bg-tone="night"] .hover\:text-rose-600:hover,
+[data-bg-tone="night"] .hover\:text-rose-400:hover {
+  color: var(--color-rose-300, #fda4af);
+}
+
+/* Crisp dark borders, rings & soft night shadows */
+[data-bg-tone="night"] .border-pink-50,
+[data-bg-tone="night"] .border-pink-100,
+[data-bg-tone="night"] .border-pink-100\/60,
+[data-bg-tone="night"] .border-pink-100\/80,
+[data-bg-tone="night"] .border-pink-100\/90,
+[data-bg-tone="night"] .border-pink-150,
+[data-bg-tone="night"] .border-pink-200,
+[data-bg-tone="night"] .border-pink-200\/60,
+[data-bg-tone="night"] .border-pink-200\/80,
+[data-bg-tone="night"] .border-slate-200,
+[data-bg-tone="night"] .border-slate-200\/60,
+[data-bg-tone="night"] .border-slate-300 {
+  border-color: rgba(148, 163, 184, 0.24);
+}
+
+[data-bg-tone="night"] .border-white {
+  border-color: rgba(241, 245, 249, 0.28);
+}
+
+[data-bg-tone="night"] .leaflet-marker-icon .border-white {
+  border-color: #ffffff;
+}
+
+[data-bg-tone="night"] .border-rose-200,
+[data-bg-tone="night"] .border-pink-300 {
+  border-color: color-mix(in srgb, var(--color-rose-400, #fb7185) 38%, rgba(148, 163, 184, 0.25));
+}
+
+[data-bg-tone="night"] .border-amber-200,
+[data-bg-tone="night"] .border-amber-200\/60,
+[data-bg-tone="night"] .border-amber-200\/70,
+[data-bg-tone="night"] .border-amber-200\/80,
+[data-bg-tone="night"] .border-amber-200\/90 {
+  border-color: rgba(251, 191, 36, 0.36);
+}
+
+[data-bg-tone="night"] .border-blue-100,
+[data-bg-tone="night"] .border-blue-200,
+[data-bg-tone="night"] .border-sky-100,
+[data-bg-tone="night"] .border-sky-200 {
+  border-color: rgba(56, 189, 248, 0.32);
+}
+
+[data-bg-tone="night"] .border-emerald-100,
+[data-bg-tone="night"] .border-emerald-200 {
+  border-color: rgba(52, 211, 153, 0.32);
+}
+
+[data-bg-tone="night"] .border-purple-100,
+[data-bg-tone="night"] .border-violet-200 {
+  border-color: rgba(167, 139, 250, 0.32);
+}
+
+[data-bg-tone="night"] .border-orange-200 {
+  border-color: rgba(251, 146, 60, 0.34);
+}
+
+[data-bg-tone="night"] .ring-pink-100,
+[data-bg-tone="night"] .ring-pink-200,
+[data-bg-tone="night"] .ring-pink-200\/70,
+[data-bg-tone="night"] .ring-rose-200 {
+  --tw-ring-color: color-mix(in srgb, var(--color-rose-400, #fb7185) 42%, transparent);
+}
+
+[data-bg-tone="night"] .ring-black\/15 {
+  --tw-ring-color: rgba(255, 255, 255, 0.28);
+}
+
+[data-bg-tone="night"] .ring-offset-2 {
+  --tw-ring-offset-color: #131c2e;
+}
+
+[data-bg-tone="night"] [class*="shadow-pink-"],
+[data-bg-tone="night"] [class*="shadow-rose-"],
+[data-bg-tone="night"] [class*="shadow-emerald-"] {
+  --tw-shadow-color: rgba(2, 6, 23, 0.72);
+}
+
+/* Dark Mode Leaflet Map */
+[data-bg-tone="night"] .leaflet-container {
+  background: #0f172a;
+}
+
+[data-bg-tone="night"] .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(90%) saturate(85%);
+}
+
+[data-bg-tone="night"] .leaflet-control-zoom a {
+  background-color: #131c2e;
+  color: #f1f5f9;
+  border-color: rgba(148, 163, 184, 0.28);
+}
+
+[data-bg-tone="night"] .leaflet-control-zoom a:hover {
+  background-color: #1e293b;
+}
+
+[data-bg-tone="night"] .leaflet-control-attribution {
+  background: rgba(15, 23, 42, 0.8);
+  color: #94a3b8;
+}
+
+[data-bg-tone="night"] .leaflet-control-attribution a {
+  color: #7dd3fc;
+}
+

@@ -210,44 +210,44 @@ export const LocationMapPanel: React.FC<LocationMapPanelProps> = ({
 
   return (
     <div className="space-y-2 pt-1">
-      {/* Static Map Controls Bar (no floating overlay) */}
-      <div className="flex flex-wrap items-center gap-1.5">
+      {/* Static Map Controls Bar (centered on mobile) */}
+      <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
         {userLocation && (
           <button
             type="button"
             onClick={handleRecenter}
-            className="px-2.5 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-[11px] font-black flex items-center gap-1 active:scale-95 transition-all"
+            className="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-bold flex items-center gap-1.5 active:scale-95 transition-all whitespace-nowrap"
           >
-            <Crosshair className="w-3.5 h-3.5" />
+            <Crosshair className="w-3.5 h-3.5 shrink-0" />
             <span>{t('recenterLocation')}</span>
           </button>
         )}
         <button
           type="button"
           onClick={handleFitAll}
-          className="px-2.5 py-1.5 rounded-xl bg-white hover:bg-pink-50 text-slate-700 border border-pink-200 text-[11px] font-black flex items-center gap-1 active:scale-95 transition-all"
+          className="px-3 py-1.5 rounded-xl bg-white hover:bg-pink-50 text-slate-700 border border-pink-200 text-xs font-bold flex items-center gap-1.5 active:scale-95 transition-all whitespace-nowrap"
         >
-          <Maximize2 className="w-3.5 h-3.5 text-rose-500" />
+          <Maximize2 className="w-3.5 h-3.5 text-rose-500 shrink-0" />
           <span>{t('fitAllSpots')}</span>
         </button>
         <button
           type="button"
           onClick={() => setIsPickingMode((prev) => !prev)}
-          className={`px-2.5 py-1.5 rounded-xl border text-[11px] font-black flex items-center gap-1 active:scale-95 transition-all ${
+          className={`px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 active:scale-95 transition-all whitespace-nowrap ${
             isPickingMode
               ? 'bg-rose-500 text-white border-rose-500'
               : 'bg-white hover:bg-rose-50 text-slate-700 border-pink-200'
           }`}
         >
-          <MapPin className="w-3.5 h-3.5" />
+          <MapPin className="w-3.5 h-3.5 shrink-0" />
           <span>{t('pickOnMapStart')}</span>
         </button>
       </div>
 
       {/* Picking Mode Hint */}
       {isPickingMode && (
-        <div className="px-3 py-1.5 rounded-xl bg-rose-500 text-white text-[11px] font-black flex items-center gap-1.5">
-          <MapPin className="w-3.5 h-3.5 shrink-0" />
+        <div className="px-3 py-2 rounded-xl bg-rose-500 text-white text-xs font-bold flex items-center justify-center sm:justify-start gap-1.5">
+          <MapPin className="w-4 h-4 shrink-0" />
           <span>{t('pickOnMapActive')}</span>
         </div>
       )}
@@ -261,21 +261,21 @@ export const LocationMapPanel: React.FC<LocationMapPanelProps> = ({
 
         {/* Selected Spot Quick Card Overlay */}
         {selectedSpot && (
-          <div className="absolute bottom-2.5 left-2.5 right-2.5 z-[500] bg-white/95 backdrop-blur-md rounded-2xl p-3 border-2 border-pink-200 shadow-lg flex items-center justify-between gap-2.5">
+          <div className="absolute bottom-2.5 left-2.5 right-2.5 z-[500] bg-white/95 backdrop-blur-md rounded-2xl p-3 border-2 border-pink-200 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <div className="flex items-center gap-2.5 min-w-0">
               <img
                 src={selectedSpot.imageUrl}
                 alt={selectedSpot.name}
-                className="w-12 h-12 rounded-xl object-cover shrink-0 border border-pink-100"
+                className="w-11 h-11 rounded-xl object-cover shrink-0 border border-pink-100"
               />
               <div className="min-w-0">
-                <div className="flex items-center gap-1 text-xs font-black text-slate-800 truncate">
-                  <span>{selectedSpot.stampIcon}</span>
+                <div className="flex items-center gap-1 text-sm font-bold text-slate-800">
+                  <span className="shrink-0">{selectedSpot.stampIcon}</span>
                   <span className="truncate">{selectedSpot.name}</span>
                 </div>
                 <div className="flex items-center gap-2 mt-0.5">
                   {selectedSpot.distanceKm !== undefined && (
-                    <span className="text-[11px] font-black text-rose-500">
+                    <span className="text-xs font-bold tabular-nums text-rose-500">
                       {t('distanceFromCurrent', {
                         distance: formatDistance(selectedSpot.distanceKm),
                       })}
@@ -285,28 +285,28 @@ export const LocationMapPanel: React.FC<LocationMapPanelProps> = ({
               </div>
             </div>
 
-            <div className="flex items-center gap-1.5 shrink-0">
+            <div className="flex items-center justify-end gap-1.5 shrink-0">
               <a
                 href={selectedGoogleMapUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-[11px] font-black flex items-center gap-1"
+                className="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold flex items-center gap-1 whitespace-nowrap"
               >
-                <Navigation className="w-3 h-3 text-amber-600" />
+                <Navigation className="w-3.5 h-3.5 text-amber-600 shrink-0" />
                 <span>{t('goThereBtn')}</span>
               </a>
               <button
                 type="button"
                 onClick={() => onSelectSpotModal(selectedSpot)}
-                className="px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-rose-400 to-pink-500 text-white text-[11px] font-black flex items-center gap-1"
+                className="px-3 py-1.5 rounded-xl bg-gradient-to-r from-rose-400 to-pink-500 text-white text-xs font-bold flex items-center gap-1 whitespace-nowrap"
               >
-                <Sparkles className="w-3 h-3" />
+                <Sparkles className="w-3.5 h-3.5 shrink-0" />
                 <span>{t('submitSnsBtnShort')}</span>
               </button>
               <button
                 type="button"
                 onClick={() => setSelectedSpotId(null)}
-                className="p-1 rounded-lg text-slate-400 hover:text-slate-600"
+                className="p-1.5 rounded-lg text-slate-500 hover:text-slate-700"
                 aria-label="Close"
               >
                 <X className="w-4 h-4" />

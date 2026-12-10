@@ -16,6 +16,7 @@ interface StampModalProps {
   onRefreshLocation: () => void;
   onClose: () => void;
   onSubmitStamp: (spotId: string, photoDataUrl: string) => void;
+  onOpenInstagram?: (spot: Spot) => void;
 }
 
 const MAX_PHOTO_DIMENSION = 1280;
@@ -45,6 +46,7 @@ export const StampModal: React.FC<StampModalProps> = ({
   onRefreshLocation,
   onClose,
   onSubmitStamp,
+  onOpenInstagram,
 }) => {
   const { lang, t } = useLanguage();
   const [capturedImage, setCapturedImage] = useState<string | null>(stamp?.photoDataUrl || null);
@@ -245,14 +247,14 @@ export const StampModal: React.FC<StampModalProps> = ({
             <span className="w-10 h-10 rounded-2xl bg-white/25 backdrop-blur-md flex items-center justify-center text-2xl shadow-2xs border border-white/30 select-none">
               {spot.stampIcon}
             </span>
-            <div>
-              <h3 className="font-black text-base sm:text-lg leading-tight tracking-tight flex items-center gap-1.5">
+            <div className="min-w-0">
+              <h3 className="font-black text-lg leading-snug tracking-tight flex flex-wrap items-center gap-1.5 text-balance">
                 <span>{isAlreadyStamped ? t('modalStatusTitle') : t('modalMissionTitle')}</span>
-                <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-white/30 text-white">
+                <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-white/30 text-white whitespace-nowrap shrink-0">
                   {spot.stampShort}
                 </span>
               </h3>
-              <p className="text-xs text-pink-100 font-bold">
+              <p className="text-xs sm:text-[13px] text-pink-100 font-medium truncate">
                 {spot.name}
               </p>
             </div>
@@ -263,7 +265,7 @@ export const StampModal: React.FC<StampModalProps> = ({
             type="button"
             onClick={handleClose}
             aria-label={t('close')}
-            className="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white transition-colors border border-white/20"
+            className="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white transition-colors border border-white/20 shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
@@ -278,23 +280,23 @@ export const StampModal: React.FC<StampModalProps> = ({
             target="_blank"
             rel="noopener noreferrer"
             title={t('goThereTooltip')}
-            className="flex items-center justify-between p-3.5 rounded-2xl bg-gradient-to-r from-amber-50 to-orange-50 hover:from-amber-100 hover:to-orange-100 text-amber-900 border-2 border-amber-200/90 shadow-2xs transition-all active:scale-98 group"
+            className="flex items-center justify-between gap-2 p-3.5 rounded-2xl bg-gradient-to-r from-amber-50 to-orange-50 hover:from-amber-100 hover:to-orange-100 text-amber-900 border-2 border-amber-200/90 shadow-2xs transition-all active:scale-98 group"
           >
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2.5 min-w-0">
               <span className="w-8 h-8 rounded-xl bg-amber-500 text-white flex items-center justify-center shadow-xs shrink-0 group-hover:scale-105 transition-transform">
                 <Navigation className="w-4 h-4 fill-white" />
               </span>
-              <div>
-                <span className="font-black text-xs sm:text-sm text-slate-800 flex items-center gap-1">
+              <div className="min-w-0">
+                <span className="font-bold text-sm text-slate-800 flex flex-wrap items-center gap-1">
                   <span>{t('goThereBtn')}</span>
-                  <span className="text-[11px] font-bold text-amber-700">（Googleマップ案内）</span>
+                  <span className="text-xs font-medium text-amber-800">（Googleマップ案内）</span>
                 </span>
-                <span className="text-[10px] text-slate-500 font-medium block">
+                <span className="text-xs text-slate-600 font-medium block truncate">
                   現在地から {spot.name.split('（')[0]} へのルートを開く
                 </span>
               </div>
             </div>
-            <span className="text-xs font-black text-amber-700 bg-white/80 px-2.5 py-1 rounded-full border border-amber-200/60 shadow-2xs shrink-0">
+            <span className="text-xs font-bold text-amber-800 bg-white/90 px-2.5 py-1 rounded-full border border-amber-200/70 shadow-2xs shrink-0 whitespace-nowrap">
               案内開始 🗺️
             </span>
           </a>
@@ -307,17 +309,17 @@ export const StampModal: React.FC<StampModalProps> = ({
                 style={{ backgroundColor: `${spot.stampColor || '#E11D48'}15`, borderColor: spot.stampColor || '#E11D48' }}
               >
                 <span className="text-2xl">{spot.stampIcon}</span>
-                <span className="text-[8px] font-black line-clamp-1" style={{ color: spot.stampColor }}>{spot.stampShort}</span>
+                <span className="text-[10px] font-bold line-clamp-1" style={{ color: spot.stampColor }}>{spot.stampShort}</span>
               </div>
-              <div className="text-xs space-y-0.5">
-                <p className="font-black text-rose-500 flex items-center gap-1.5">
+              <div className="text-sm space-y-1 min-w-0">
+                <p className="font-bold text-rose-500 flex flex-wrap items-center gap-1.5">
                   <span>{spot.stampName}</span>
-                  <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-rose-100 text-rose-600 font-bold">獲得済 ✓</span>
+                  <span className="text-xs px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-600 font-bold whitespace-nowrap">獲得済 ✓</span>
                 </p>
-                <p className="text-slate-500 font-medium">
+                <p className="text-slate-600 font-medium text-xs sm:text-[13px]">
                   {t('modalAlreadyEarnedTitle')}
                 </p>
-                <p className="text-[10px] text-slate-400 font-mono">
+                <p className="text-xs text-slate-500 font-mono tabular-nums">
                   {t('modalSubmittedAt', { date: new Date(stamp.stampedAt).toLocaleString(localeCode) })}
                 </p>
               </div>
@@ -326,15 +328,15 @@ export const StampModal: React.FC<StampModalProps> = ({
 
           {/* 3 Step Guide */}
           <div className="space-y-3">
-            <h4 className="text-xs font-black text-slate-400 tracking-wider">
+            <h4 className="text-xs sm:text-[13px] font-bold text-slate-600 uppercase tracking-wider">
               {isAlreadyStamped ? t('stepHeaderSubmitted') : t('stepHeaderActive')}
             </h4>
 
             {/* STEP 1: Copy Hashtags */}
-            <div className="p-4 rounded-2xl bg-[#FFF9F6] border border-pink-100 space-y-2">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-black text-rose-500 flex items-center gap-1.5">
-                  <span className="w-5 h-5 rounded-full bg-rose-400 text-white flex items-center justify-center text-[11px] font-black">
+            <div className="p-4 rounded-2xl bg-[#FFF9F6] border border-pink-100 space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-sm font-bold text-rose-500 flex items-center gap-1.5">
+                  <span className="w-5 h-5 rounded-full bg-rose-400 text-white flex items-center justify-center text-xs font-bold tabular-nums shrink-0">
                     1
                   </span>
                   {t('step1Title')}
@@ -344,7 +346,7 @@ export const StampModal: React.FC<StampModalProps> = ({
                   id="modal-copy-hashtags-btn"
                   type="button"
                   onClick={handleCopyTags}
-                  className={`flex items-center gap-1 px-3 py-1 rounded-full text-xs font-black transition-all active:scale-95 ${
+                  className={`flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition-all active:scale-95 shrink-0 ${
                     copied
                       ? 'bg-rose-400 text-white'
                       : 'bg-rose-400 hover:bg-rose-500 text-white shadow-xs'
@@ -368,7 +370,7 @@ export const StampModal: React.FC<StampModalProps> = ({
                 {spot.hashtags.map((tag) => (
                   <span
                     key={tag}
-                    className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white text-rose-400 border border-pink-200/80 shadow-2xs"
+                    className="text-xs font-medium px-2.5 py-0.5 rounded-full bg-white text-rose-500 border border-pink-200/80 shadow-2xs"
                   >
                     {tag}
                   </span>
@@ -377,33 +379,32 @@ export const StampModal: React.FC<StampModalProps> = ({
             </div>
 
             {/* STEP 2: Post to SNS */}
-            <div className="p-4 rounded-2xl bg-white border border-pink-100 space-y-2 shadow-2xs">
+            <div className="p-4 rounded-2xl bg-white border border-pink-100 space-y-2.5 shadow-2xs">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-black text-slate-700 flex items-center gap-1.5">
-                  <span className="w-5 h-5 rounded-full bg-slate-700 text-white flex items-center justify-center text-[11px] font-black">
+                <span className="text-sm font-bold text-slate-800 flex items-center gap-1.5">
+                  <span className="w-5 h-5 rounded-full bg-slate-700 text-white flex items-center justify-center text-xs font-bold tabular-nums shrink-0">
                     2
                   </span>
                   {t('step2Title')}
                 </span>
 
                 <div className="flex items-center gap-2 shrink-0">
-                  <a
+                  <button
                     id="modal-open-instagram-btn"
-                    href="https://www.instagram.com/"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    type="button"
                     onClick={() => {
                       navigator.clipboard?.writeText(spot.hashtags.join(' ')).catch(() => {});
                       setCopied(true);
                       sounds.playClick();
                       setTimeout(() => setCopied(false), 2000);
+                      onOpenInstagram?.(spot);
                     }}
                     title={t('openInstagramBtn')}
                     aria-label={t('openInstagramBtn')}
                     className="w-9 h-9 rounded-full bg-[linear-gradient(135deg,#f58529,#dd2a7b,#8134af)] hover:opacity-95 text-white flex items-center justify-center shadow-xs active:scale-95 transition-all"
                   >
                     <Instagram className="w-4 h-4" />
-                  </a>
+                  </button>
 
                   <a
                     id="modal-open-x-btn"
@@ -423,7 +424,7 @@ export const StampModal: React.FC<StampModalProps> = ({
                   </a>
                 </div>
               </div>
-              <p className="text-xs text-slate-500 leading-relaxed font-medium">
+              <p className="text-sm text-slate-600 leading-relaxed font-medium">
                 {t('step2Desc')}
               </p>
             </div>
@@ -431,9 +432,9 @@ export const StampModal: React.FC<StampModalProps> = ({
             {/* STEP 3: Take a Photo (Camera Only — GPS Geofence Locked) */}
             <div className="p-4 rounded-2xl bg-white border border-pink-100 space-y-2.5 shadow-2xs">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-black text-slate-700 flex items-center gap-1.5">
-                  <span className={`w-5 h-5 rounded-full text-white flex items-center justify-center text-[11px] font-black ${
-                    isAlreadyStamped || isAtSpot ? 'bg-rose-400' : 'bg-slate-400'
+                <span className="text-sm font-bold text-slate-800 flex items-center gap-1.5">
+                  <span className={`w-5 h-5 rounded-full text-white flex items-center justify-center text-xs font-bold tabular-nums shrink-0 ${
+                    isAlreadyStamped || isAtSpot ? 'bg-rose-400' : 'bg-slate-500'
                   }`}>
                     3
                   </span>
@@ -442,13 +443,13 @@ export const StampModal: React.FC<StampModalProps> = ({
 
                 {!isAlreadyStamped && (
                   isAtSpot && distanceKm !== null ? (
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-black">
-                      <MapPin className="w-3 h-3 text-emerald-500" />
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold tabular-nums whitespace-nowrap">
+                      <MapPin className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
                       <span>{t('cameraUnlockedBadge', { distance: formatDistance(distanceKm) })}</span>
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 text-[10px] font-black">
-                      <Lock className="w-3 h-3 text-slate-500" />
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200 text-xs font-bold tabular-nums whitespace-nowrap">
+                      <Lock className="w-3.5 h-3.5 text-slate-500 shrink-0" />
                       <span>{CAMERA_UNLOCK_RADIUS_METERS}m 以内限定</span>
                     </span>
                   )
@@ -468,14 +469,14 @@ export const StampModal: React.FC<StampModalProps> = ({
 
               {!isAlreadyStamped && !isAtSpot ? (
                 <div className="rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50/90 p-5 text-center space-y-3">
-                  <div className="w-11 h-11 rounded-2xl bg-slate-200/80 text-slate-500 mx-auto flex items-center justify-center">
+                  <div className="w-11 h-11 rounded-2xl bg-slate-200/80 text-slate-600 mx-auto flex items-center justify-center">
                     <Lock className="w-5 h-5" />
                   </div>
                   <div className="space-y-1">
-                    <p className="text-xs font-black text-slate-700">
+                    <p className="text-sm font-bold text-slate-800">
                       {t('cameraLockedTitle')}
                     </p>
-                    <p className="text-[11px] text-slate-500 font-medium leading-relaxed">
+                    <p className="text-xs sm:text-[13px] text-slate-600 font-medium leading-relaxed text-pretty">
                       {locationStatus === 'loading'
                         ? t('cameraLockedChecking')
                         : isSimulatedLocation
@@ -497,9 +498,9 @@ export const StampModal: React.FC<StampModalProps> = ({
                       onRefreshLocation();
                     }}
                     disabled={locationStatus === 'loading'}
-                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-rose-500 hover:bg-rose-600 text-white text-xs font-black shadow-xs active:scale-95 transition-all disabled:opacity-60"
+                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-rose-500 hover:bg-rose-600 text-white text-sm font-bold shadow-xs active:scale-95 transition-all disabled:opacity-60 whitespace-nowrap"
                   >
-                    <RotateCw className={`w-3.5 h-3.5 ${locationStatus === 'loading' ? 'animate-spin' : ''}`} />
+                    <RotateCw className={`w-4 h-4 ${locationStatus === 'loading' ? 'animate-spin' : ''}`} />
                     <span>{t('cameraCheckLocationBtn')}</span>
                   </button>
                 </div>
@@ -516,7 +517,7 @@ export const StampModal: React.FC<StampModalProps> = ({
                     <button
                       type="button"
                       onClick={stopCamera}
-                      className="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition-colors"
+                      className="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition-colors whitespace-nowrap"
                     >
                       {t('cameraCancelBtn')}
                     </button>
@@ -524,7 +525,7 @@ export const StampModal: React.FC<StampModalProps> = ({
                       id="camera-shutter-btn"
                       type="button"
                       onClick={handleTakeSnapshot}
-                      className="px-5 py-2 rounded-full bg-gradient-to-r from-rose-400 to-pink-500 hover:from-rose-500 hover:to-pink-600 text-white text-xs sm:text-sm font-black shadow-md flex items-center gap-1.5 active:scale-95 transition-all"
+                      className="px-5 py-2 rounded-full bg-gradient-to-r from-rose-400 to-pink-500 hover:from-rose-500 hover:to-pink-600 text-white text-xs sm:text-sm font-bold shadow-md flex items-center gap-1.5 active:scale-95 transition-all whitespace-nowrap"
                     >
                       <Camera className="w-4 h-4" />
                       <span>{t('cameraSnapBtn')}</span>
@@ -533,7 +534,7 @@ export const StampModal: React.FC<StampModalProps> = ({
                       type="button"
                       onClick={handleSwitchCamera}
                       aria-label={t('cameraSwitchBtn')}
-                      className="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-bold flex items-center gap-1 transition-colors"
+                      className="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-semibold flex items-center gap-1 transition-colors whitespace-nowrap"
                     >
                       <RefreshCw className="w-3.5 h-3.5" />
                       <span>{t('cameraSwitchBtn')}</span>
@@ -547,15 +548,15 @@ export const StampModal: React.FC<StampModalProps> = ({
                     alt="Captured spot photo"
                     className="w-full h-44 object-cover"
                   />
-                  <div className="absolute bottom-2 left-2 px-2.5 py-0.5 rounded-full bg-white/95 text-rose-500 text-[10px] font-black backdrop-blur-xs flex items-center gap-1 shadow-xs">
-                    <Check className="w-3 h-3 text-rose-500 stroke-[3]" />
+                  <div className="absolute bottom-2 left-2 px-3 py-1 rounded-full bg-white/95 text-rose-500 text-xs font-bold backdrop-blur-xs flex items-center gap-1 shadow-xs whitespace-nowrap">
+                    <Check className="w-3.5 h-3.5 text-rose-500 stroke-[3]" />
                     <span>{t('step3ImageSelected')}</span>
                   </div>
                   {!isAlreadyStamped && isAtSpot && (
                     <button
                       type="button"
                       onClick={() => startCamera()}
-                      className="absolute bottom-2 right-2 px-3 py-1 rounded-full bg-white/95 hover:bg-white text-slate-800 font-black text-[11px] shadow-md flex items-center gap-1 active:scale-95 transition-all"
+                      className="absolute bottom-2 right-2 px-3 py-1.5 rounded-full bg-white/95 hover:bg-white text-slate-800 font-bold text-xs shadow-md flex items-center gap-1 active:scale-95 transition-all whitespace-nowrap"
                     >
                       <Camera className="w-3.5 h-3.5 text-rose-500" />
                       <span>{t('step3ChangeImage')}</span>
@@ -571,18 +572,18 @@ export const StampModal: React.FC<StampModalProps> = ({
                   <div className="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-600 mx-auto flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
                     <Camera className="w-6 h-6" />
                   </div>
-                  <p className="text-xs font-black text-slate-700 mb-1">
+                  <p className="text-sm font-bold text-slate-800 mb-1">
                     {t('step3TapToUpload')}
                   </p>
-                  <p className="text-[10px] text-slate-500 font-medium">
+                  <p className="text-xs text-slate-600 font-medium">
                     {t('step3UploadHint')}
                   </p>
                 </button>
               )}
 
               {errorMsg && (
-                <div className="flex items-center gap-1.5 text-rose-500 text-xs font-bold pt-1">
-                  <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                <div className="flex items-center gap-1.5 text-rose-600 text-xs sm:text-[13px] font-semibold pt-1">
+                  <AlertCircle className="w-4 h-4 shrink-0" />
                   <span>{errorMsg}</span>
                 </div>
               )}
@@ -595,7 +596,7 @@ export const StampModal: React.FC<StampModalProps> = ({
           <button
             type="button"
             onClick={handleClose}
-            className="px-4 py-2 rounded-full text-xs font-bold text-slate-400 hover:text-slate-600 transition-colors"
+            className="px-4 py-2 rounded-full text-sm font-semibold text-slate-600 hover:text-slate-800 transition-colors whitespace-nowrap"
           >
             {t('close')}
           </button>
@@ -606,10 +607,10 @@ export const StampModal: React.FC<StampModalProps> = ({
               type="button"
               onClick={handleSubmit}
               disabled={isSubmitting || !isAtSpot}
-              className="px-5 py-2.5 rounded-full bg-gradient-to-r from-rose-400 via-pink-400 to-amber-300 hover:from-rose-500 hover:to-pink-500 text-white text-xs sm:text-sm font-black shadow-md shadow-pink-200 active:scale-95 transition-all flex items-center gap-2 disabled:opacity-45 disabled:cursor-not-allowed"
+              className="px-5 py-2.5 rounded-full bg-gradient-to-r from-rose-400 via-pink-400 to-amber-300 hover:from-rose-500 hover:to-pink-500 text-white text-sm font-bold shadow-md shadow-pink-200 active:scale-95 transition-all flex items-center gap-2 disabled:opacity-45 disabled:cursor-not-allowed whitespace-nowrap"
             >
               {!isAtSpot ? (
-                <Lock className="w-3.5 h-3.5 shrink-0" />
+                <Lock className="w-4 h-4 shrink-0" />
               ) : (
                 <span className="text-base select-none">{spot.stampIcon}</span>
               )}

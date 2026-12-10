@@ -11,6 +11,7 @@ interface SpotGuideViewProps {
   onSelectSpotToStamp: (spot: Spot) => void;
   focusSpotId?: string | null;
   onClearFocusSpot?: () => void;
+  onOpenInstagram?: (spot: Spot) => void;
 }
 
 export const SpotGuideView: React.FC<SpotGuideViewProps> = ({
@@ -19,6 +20,7 @@ export const SpotGuideView: React.FC<SpotGuideViewProps> = ({
   onSelectSpotToStamp,
   focusSpotId,
   onClearFocusSpot,
+  onOpenInstagram,
 }) => {
   const { t } = useLanguage();
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -115,14 +117,14 @@ export const SpotGuideView: React.FC<SpotGuideViewProps> = ({
       {/* Guide Header Banner */}
       <div className="bg-gradient-to-r from-rose-400 via-pink-400 to-amber-300 rounded-[32px] p-5 sm:p-6 text-white shadow-md shadow-pink-200/50 relative overflow-hidden">
         <div className="relative z-10 space-y-2">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/25 backdrop-blur-md text-xs font-black border border-white/30">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/25 backdrop-blur-md text-xs font-bold border border-white/30">
             <Compass className="w-3.5 h-3.5 text-white" />
-            {t('guideBannerBadge')}
+            <span>{t('guideBannerBadge')}</span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-black tracking-tight drop-shadow-xs">
+          <h2 className="text-xl sm:text-2xl font-black tracking-tight drop-shadow-xs leading-snug text-balance">
             {t('guideBannerTitle')}
           </h2>
-          <p className="text-xs text-pink-100 font-medium leading-relaxed max-w-lg">
+          <p className="text-sm text-pink-50 font-medium leading-relaxed max-w-lg">
             {t('guideBannerDesc')}
           </p>
         </div>
@@ -135,29 +137,29 @@ export const SpotGuideView: React.FC<SpotGuideViewProps> = ({
 
       {/* Nichinan Emo Travel Special Tips Card */}
       <div className="bg-white/95 rounded-[28px] p-4 sm:p-5 border-2 border-pink-100 shadow-sm shadow-pink-50 space-y-3">
-        <h3 className="font-black text-slate-800 text-sm sm:text-base flex items-center gap-2">
-          <span className="w-8 h-8 rounded-2xl bg-pink-100 text-rose-500 flex items-center justify-center text-base font-black">
+        <h3 className="font-black text-slate-800 text-lg flex items-center gap-2">
+          <span className="w-8 h-8 rounded-2xl bg-pink-100 text-rose-500 flex items-center justify-center text-base font-bold shrink-0">
             🌴
           </span>
-          {t('guideTipsCardTitle')}
+          <span>{t('guideTipsCardTitle')}</span>
         </h3>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-sm">
           <div className="p-3.5 rounded-2xl bg-[#FFF6F3] border border-pink-100">
-            <span className="font-black text-rose-500 block mb-1">{t('guidePoint1Title')}</span>
-            <p className="text-slate-600 leading-relaxed font-medium">
+            <span className="font-bold text-rose-500 block mb-1 leading-snug">{t('guidePoint1Title')}</span>
+            <p className="text-slate-600 text-xs sm:text-[13px] leading-relaxed font-medium">
               {t('guidePoint1Desc')}
             </p>
           </div>
           <div className="p-3.5 rounded-2xl bg-[#F4F9F4] border border-emerald-100">
-            <span className="font-black text-emerald-600 block mb-1">{t('guidePoint2Title')}</span>
-            <p className="text-slate-600 leading-relaxed font-medium">
+            <span className="font-bold text-emerald-600 block mb-1 leading-snug">{t('guidePoint2Title')}</span>
+            <p className="text-slate-600 text-xs sm:text-[13px] leading-relaxed font-medium">
               {t('guidePoint2Desc')}
             </p>
           </div>
           <div className="p-3.5 rounded-2xl bg-[#F0F7FF] border border-sky-100">
-            <span className="font-black text-sky-600 block mb-1">{t('guidePoint3Title')}</span>
-            <p className="text-slate-600 leading-relaxed font-medium">
+            <span className="font-bold text-sky-600 block mb-1 leading-snug">{t('guidePoint3Title')}</span>
+            <p className="text-slate-600 text-xs sm:text-[13px] leading-relaxed font-medium">
               {t('guidePoint3Desc')}
             </p>
           </div>
@@ -167,11 +169,11 @@ export const SpotGuideView: React.FC<SpotGuideViewProps> = ({
       {/* Detailed Spots List */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <h3 className="text-base font-black text-slate-800 flex items-center gap-2">
+          <h3 className="text-lg font-black text-slate-800 flex items-center gap-2">
             <Navigation className="w-4 h-4 text-rose-400" />
             {t('guideSpotsHeader')}
           </h3>
-          <span className="text-xs text-rose-400 font-bold">{t('spotsListTitle', { count: spots.length })}</span>
+          <span className="text-sm text-rose-400 font-bold">{t('spotsListTitle', { count: spots.length })}</span>
         </div>
 
         {/* Search Bar in Guide */}
@@ -183,10 +185,10 @@ export const SpotGuideView: React.FC<SpotGuideViewProps> = ({
         />
 
         {/* Filter Pills in Guide */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs no-scrollbar">
+        <div className="flex items-center gap-2 overflow-x-auto pb-1 text-sm no-scrollbar">
           <button
             onClick={() => setActiveCategory('all')}
-            className={`px-3.5 py-1.5 rounded-full font-black transition-all shrink-0 ${
+            className={`px-3.5 py-1.5 rounded-full font-bold transition-all shrink-0 whitespace-nowrap ${
               activeCategory === 'all'
                 ? 'bg-rose-400 text-white shadow-xs'
                 : 'bg-white text-slate-600 border border-pink-100 hover:bg-pink-50'
@@ -196,7 +198,7 @@ export const SpotGuideView: React.FC<SpotGuideViewProps> = ({
           </button>
           <button
             onClick={() => setActiveCategory('gourmet')}
-            className={`px-3.5 py-1.5 rounded-full font-black transition-all shrink-0 flex items-center gap-1 ${
+            className={`px-3.5 py-1.5 rounded-full font-bold transition-all shrink-0 flex items-center gap-1 whitespace-nowrap ${
               activeCategory === 'gourmet'
                 ? 'bg-rose-400 text-white shadow-xs'
                 : 'bg-white text-slate-600 border border-pink-100 hover:bg-pink-50'
@@ -206,7 +208,7 @@ export const SpotGuideView: React.FC<SpotGuideViewProps> = ({
           </button>
           <button
             onClick={() => setActiveCategory('sightseeing')}
-            className={`px-3.5 py-1.5 rounded-full font-black transition-all shrink-0 flex items-center gap-1 ${
+            className={`px-3.5 py-1.5 rounded-full font-bold transition-all shrink-0 flex items-center gap-1 whitespace-nowrap ${
               activeCategory === 'sightseeing'
                 ? 'bg-rose-400 text-white shadow-xs'
                 : 'bg-white text-slate-600 border border-pink-100 hover:bg-pink-50'
@@ -216,7 +218,7 @@ export const SpotGuideView: React.FC<SpotGuideViewProps> = ({
           </button>
           <button
             onClick={() => setActiveCategory('sea')}
-            className={`px-3.5 py-1.5 rounded-full font-black transition-all shrink-0 flex items-center gap-1 ${
+            className={`px-3.5 py-1.5 rounded-full font-bold transition-all shrink-0 flex items-center gap-1 whitespace-nowrap ${
               activeCategory === 'sea'
                 ? 'bg-rose-400 text-white shadow-xs'
                 : 'bg-white text-slate-600 border border-pink-100 hover:bg-pink-50'
@@ -233,8 +235,8 @@ export const SpotGuideView: React.FC<SpotGuideViewProps> = ({
                 <Search className="w-6 h-6" />
               </div>
               <div className="space-y-1">
-                <p className="font-black text-slate-700 text-sm sm:text-base">{t('searchNoResults')}</p>
-                <p className="text-xs text-slate-400 font-medium">{t('searchNoResultsHint')}</p>
+                <p className="font-bold text-slate-700 text-base sm:text-lg">{t('searchNoResults')}</p>
+                <p className="text-sm text-slate-400 font-medium">{t('searchNoResultsHint')}</p>
               </div>
               <button
                 type="button"
@@ -242,7 +244,7 @@ export const SpotGuideView: React.FC<SpotGuideViewProps> = ({
                   setSearchQuery('');
                   setActiveCategory('all');
                 }}
-                className="px-4 py-2 rounded-full bg-rose-400 hover:bg-rose-500 text-white text-xs font-black shadow-xs transition-all active:scale-95"
+                className="px-4 py-2 rounded-full bg-rose-400 hover:bg-rose-500 text-white text-sm font-bold shadow-xs transition-all active:scale-95"
               >
                 {t('searchResetFilterBtn')}
               </button>
@@ -294,44 +296,44 @@ export const SpotGuideView: React.FC<SpotGuideViewProps> = ({
                     )}
                     <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-slate-900/70 via-slate-900/20 to-transparent" />
 
-                    <div className="absolute top-3.5 left-3.5 flex flex-wrap items-center gap-1.5 max-w-[65%]">
-                      <span className="px-3 py-1 rounded-full text-[11px] font-black bg-white/95 text-slate-800 shadow-xs border border-pink-100">
+                    <div className="absolute top-3.5 left-3.5 flex flex-wrap items-center gap-1.5 max-w-[75%]">
+                      <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-white/95 text-slate-800 shadow-xs border border-pink-100">
                         {spot.category}
                       </span>
                       {spot.distanceKm !== undefined && (
-                        <span className="px-2.5 py-1 rounded-full text-[11px] font-black bg-white/95 backdrop-blur-md text-rose-600 shadow-xs flex items-center gap-1 border border-rose-200">
-                          <MapPin className="w-3 h-3 text-rose-500 fill-rose-100" />
+                        <span className="px-2.5 py-1 rounded-full text-xs font-bold tabular-nums bg-white/95 backdrop-blur-md text-rose-600 shadow-xs flex items-center gap-1 border border-rose-200 whitespace-nowrap">
+                          <MapPin className="w-3.5 h-3.5 text-rose-500 fill-rose-100 shrink-0" />
                           <span>{t('distanceFromCurrent', { distance: formatDistance(spot.distanceKm) })}</span>
                         </span>
                       )}
                     </div>
 
                     <div className="absolute bottom-3.5 left-3.5 right-3.5 text-white">
-                      <div className="text-[10px] font-black uppercase text-pink-200">
+                      <div className="text-xs font-bold tracking-wide text-pink-200 tabular-nums">
                         Spot {spot.recommendedOrder}
                       </div>
-                      <h4 className="text-base sm:text-lg font-black leading-snug drop-shadow-sm">
+                      <h4 className="text-lg sm:text-xl font-black leading-snug drop-shadow-sm text-balance">
                         {spot.name}
                       </h4>
                     </div>
                   </div>
 
                   {/* Guide Info Section */}
-                  <div className="md:col-span-7 p-4 sm:p-5 flex flex-col justify-between space-y-3">
+                  <div className="md:col-span-7 p-4 sm:p-5 flex flex-col justify-between space-y-3.5">
                     <div className="space-y-1.5">
-                      <p className="text-xs font-black text-rose-500 leading-snug">
+                      <p className="text-sm font-bold text-rose-500 leading-snug">
                         {spot.subtitle}
                       </p>
-                      <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed font-medium">
+                      <p className="text-sm text-slate-600 leading-[1.75] font-medium">
                         {spot.description}
                       </p>
                     </div>
 
                     {/* Photo Technique Tip */}
-                    <div className="p-3 rounded-2xl bg-[#FCF8FF] border border-purple-100 text-purple-900 text-xs flex items-start gap-2">
+                    <div className="p-3.5 rounded-2xl bg-[#FCF8FF] border border-purple-100 text-purple-900 text-xs sm:text-[13px] flex items-start gap-2.5">
                       <Camera className="w-4 h-4 text-purple-400 shrink-0 mt-0.5" />
                       <div>
-                        <strong className="font-black text-purple-800 block mb-0.5">
+                        <strong className="font-bold text-purple-800 block mb-0.5">
                           {t('guidePhotoAngleTitle')}
                         </strong>
                         <span className="text-slate-600 leading-relaxed font-medium">
@@ -341,10 +343,10 @@ export const SpotGuideView: React.FC<SpotGuideViewProps> = ({
                     </div>
 
                     {/* Nichinan Emo highlights */}
-                    <div className="p-3 rounded-2xl bg-[#FFF6F3] border border-pink-100 text-slate-700 text-xs flex items-start gap-2">
+                    <div className="p-3.5 rounded-2xl bg-[#FFF6F3] border border-pink-100 text-slate-700 text-xs sm:text-[13px] flex items-start gap-2.5">
                       <span className="text-base shrink-0">✨</span>
                       <div>
-                        <strong className="font-black text-rose-500 block mb-0.5">
+                        <strong className="font-bold text-rose-500 block mb-0.5">
                           {t('jrAccessPoint')}
                         </strong>
                         <span className="leading-relaxed text-slate-600 font-medium">
@@ -354,13 +356,13 @@ export const SpotGuideView: React.FC<SpotGuideViewProps> = ({
                     </div>
 
                     {/* Hashtags & Actions */}
-                    <div className="pt-2 border-t border-pink-50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5">
+                    <div className="pt-2.5 border-t border-pink-50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5">
                       <div className="flex flex-wrap items-center gap-2">
                         <button
                           id={`guide-copy-${spot.id}`}
                           type="button"
                           onClick={() => handleCopy(spot.id, spot.hashtags)}
-                          className={`px-3 py-1.5 rounded-full text-xs font-black flex items-center gap-1.5 transition-all ${
+                          className={`h-9 px-3 rounded-full text-xs sm:text-[13px] font-bold flex items-center gap-1.5 transition-all whitespace-nowrap ${
                             isCopied
                               ? 'bg-rose-100 text-rose-600'
                               : 'bg-pink-50 hover:bg-pink-100 text-pink-500 border border-pink-200/60'
@@ -379,18 +381,19 @@ export const SpotGuideView: React.FC<SpotGuideViewProps> = ({
                           )}
                         </button>
 
-                        <a
+                        <button
                           id={`guide-instagram-${spot.id}`}
-                          href="https://www.instagram.com/"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={() => handleCopy(spot.id, spot.hashtags)}
+                          type="button"
+                          onClick={() => {
+                            handleCopy(spot.id, spot.hashtags);
+                            onOpenInstagram?.(spot);
+                          }}
                           title={t('openInstagramBtn')}
                           aria-label={t('openInstagramBtn')}
-                          className="w-8 h-8 rounded-full flex items-center justify-center bg-[linear-gradient(135deg,#f58529,#dd2a7b,#8134af)] hover:opacity-95 text-white shadow-2xs active:scale-95 transition-all"
+                          className="w-9 h-9 rounded-full flex items-center justify-center bg-[linear-gradient(135deg,#f58529,#dd2a7b,#8134af)] hover:opacity-95 text-white shadow-2xs active:scale-95 transition-all"
                         >
                           <Instagram className="w-4 h-4" />
-                        </a>
+                        </button>
 
                         <a
                           id={`guide-x-${spot.id}`}
@@ -401,7 +404,7 @@ export const SpotGuideView: React.FC<SpotGuideViewProps> = ({
                           rel="noopener noreferrer"
                           title={t('openXBtn')}
                           aria-label={t('openXBtn')}
-                          className="w-8 h-8 rounded-full flex items-center justify-center bg-slate-900 hover:bg-slate-800 text-white shadow-2xs active:scale-95 transition-all"
+                          className="w-9 h-9 rounded-full flex items-center justify-center bg-slate-900 hover:bg-slate-800 text-white shadow-2xs active:scale-95 transition-all"
                         >
                           <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-current" aria-hidden="true">
                             <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
@@ -415,21 +418,20 @@ export const SpotGuideView: React.FC<SpotGuideViewProps> = ({
                           target="_blank"
                           rel="noopener noreferrer"
                           title={t('goThereTooltip')}
-                          className="px-3.5 py-1.5 rounded-full text-xs font-black flex items-center gap-1.5 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200/80 shadow-2xs transition-all active:scale-95"
+                          className="h-9 px-3 rounded-full text-xs sm:text-[13px] font-bold flex items-center gap-1.5 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200/80 shadow-2xs transition-all active:scale-95 whitespace-nowrap"
                         >
-                          <Navigation className="w-3.5 h-3.5 text-amber-600 fill-amber-500" />
+                          <Navigation className="w-3.5 h-3.5 text-amber-600 fill-amber-500 shrink-0" />
                           <span>{t('goThereBtn')}</span>
                           {spot.distanceKm !== undefined && (
-                            <span className="text-[10px] font-bold text-amber-700 bg-amber-200/70 px-1.5 py-0.5 rounded-full">
+                            <span className="text-xs font-bold tabular-nums text-amber-700 bg-amber-200/70 px-1.5 py-0.5 rounded-full">
                               {formatDistance(spot.distanceKm)}
                             </span>
                           )}
-                          <span className="text-[10px]">🗺️</span>
                         </a>
                       </div>
 
                       {isStamped ? (
-                        <span className="text-xs font-black text-rose-500 flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-50 border border-pink-200">
+                        <span className="h-9 text-xs sm:text-[13px] font-bold text-rose-500 flex items-center gap-1.5 px-3 rounded-full bg-pink-50 border border-pink-200 whitespace-nowrap">
                           <span className="text-sm select-none">{spot.stampIcon}</span>
                           <span>{spot.stampShort} スタンプ獲得済 ♡</span>
                         </span>
@@ -438,7 +440,7 @@ export const SpotGuideView: React.FC<SpotGuideViewProps> = ({
                           id={`guide-stamp-jump-${spot.id}`}
                           type="button"
                           onClick={() => onSelectSpotToStamp(spot)}
-                          className="px-4 py-2 rounded-full bg-gradient-to-r from-rose-400 via-pink-400 to-amber-300 hover:from-rose-500 hover:to-pink-500 text-white text-xs font-black flex items-center gap-1.5 shadow-md shadow-pink-200 active:scale-95 transition-all"
+                          className="h-9 px-3.5 rounded-full bg-gradient-to-r from-rose-400 via-pink-400 to-amber-300 hover:from-rose-500 hover:to-pink-500 text-white text-xs sm:text-[13px] font-bold flex items-center gap-1.5 shadow-md shadow-pink-200 active:scale-95 transition-all whitespace-nowrap"
                         >
                           <span className="text-sm select-none">{spot.stampIcon}</span>
                           <span>{spot.stampShort} スタンプGETへ</span>

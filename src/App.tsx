@@ -4,7 +4,7 @@
  */
 
 import React, { useState, useEffect, useMemo } from 'react';
-import { MapPin, RotateCw, Sparkles, Map as MapIcon, ExternalLink, ChevronUp, ChevronDown, Palette, Moon, Sun, Search, ArrowRight, Camera, BookOpen } from 'lucide-react';
+import { MapPin, RotateCw, Sparkles, Map as MapIcon, ExternalLink, ChevronUp, ChevronDown, Palette, Moon, Search, ArrowRight, Camera, BookOpen } from 'lucide-react';
 import { Header } from './components/Header';
 import { StampCard } from './components/StampCard';
 import { SpotCard } from './components/SpotCard';
@@ -21,6 +21,7 @@ import { ThemeModal, DEFAULT_THEME_SETTINGS, THEME_PALETTES } from './components
 import { SpotSearchBar, matchesSpotSearch } from './components/SpotSearchBar';
 import { TutorialOverlay } from './components/TutorialOverlay';
 import { LoginScreen } from './components/LoginScreen';
+import { InstagramShareModal } from './components/InstagramShareModal';
 import { Spot, StampRecord, TicketData, TabType, Coordinates, ThemeSettings } from './types';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { getLocalizedSpots } from './i18n/spotsI18n';
@@ -78,6 +79,10 @@ function MainApp() {
   const [themeSettings, setThemeSettings] = useState<ThemeSettings>(DEFAULT_THEME_SETTINGS);
   const [showThemeModal, setShowThemeModal] = useState(false);
   const [guideFocusSpotId, setGuideFocusSpotId] = useState<string | null>(null);
+  const [instagramModalState, setInstagramModalState] = useState<{ isOpen: boolean; spot: Spot | null }>({
+    isOpen: false,
+    spot: null,
+  });
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [showTutorial, setShowTutorial] = useState(() => {
     try {
@@ -389,6 +394,7 @@ function MainApp() {
       onNavigateTicket={() => setCurrentTab('ticket')}
       onSelectSpot={(spot) => setModalSpotId(spot.id)}
       onQuickDemoAdd={handleQuickDemoAdd}
+      onOpenInstagram={() => setInstagramModalState({ isOpen: true, spot: null })}
     />
   );
 
@@ -458,12 +464,12 @@ function MainApp() {
   );
 
   const mapSection = (
-    <div id="tour-map-section" key="map-section" className="p-3 sm:p-4 rounded-2xl bg-white border border-pink-100 shadow-2xs space-y-3">
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5 text-xs font-black text-slate-700">
+    <div id="tour-map-section" key="map-section" className="p-3.5 sm:p-4 rounded-2xl bg-white border border-pink-100 shadow-2xs space-y-3">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-2.5 text-center sm:text-left">
+        <div className="flex items-center justify-center sm:justify-start gap-1.5 text-sm font-bold text-slate-800">
           <MapPin className="w-4 h-4 text-rose-500 fill-rose-100 shrink-0" />
           {locationStatus === 'loading' && (
-            <span className="text-slate-500 animate-pulse">{t('locationStatusLocating')}</span>
+            <span className="text-slate-600 animate-pulse">{t('locationStatusLocating')}</span>
           )}
           {locationStatus === 'ready' && (
             <span className="text-rose-600 flex items-center gap-1.5">
@@ -478,13 +484,13 @@ function MainApp() {
             <span className="text-rose-600 font-bold">{t('locationSimulatedCustom')}</span>
           )}
           {(locationStatus === 'denied' || locationStatus === 'idle') && (
-            <span className="text-slate-500 font-medium">{t('locationStatusDenied')}</span>
+            <span className="text-slate-600 font-bold">{t('locationStatusDenied')}</span>
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5 self-end sm:self-auto shrink-0">
+        <div className="flex flex-wrap items-center justify-center sm:justify-end gap-2 w-full sm:w-auto shrink-0">
           {/* Toggle: Nearest First vs Recommended */}
-          <div className="flex items-center p-0.5 rounded-xl bg-pink-50/80 border border-pink-100 text-[11px] font-black">
+          <div className="flex items-center p-0.5 rounded-xl bg-pink-50/80 border border-pink-100 text-xs font-bold">
             <button
               type="button"
               onClick={() => {
@@ -492,13 +498,13 @@ function MainApp() {
                 if (!userLocation) requestLocation();
                 setSortMode('distance');
               }}
-              className={`px-2.5 py-1 rounded-lg transition-all flex items-center gap-1 ${
+              className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1 whitespace-nowrap ${
                 sortMode === 'distance'
                   ? 'bg-rose-500 text-white shadow-2xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  : 'text-slate-700 hover:text-slate-900'
               }`}
             >
-              <MapPin className="w-3 h-3" />
+              <MapPin className="w-3.5 h-3.5 shrink-0" />
               <span>{t('sortModeDistance')}</span>
             </button>
             <button
@@ -507,13 +513,13 @@ function MainApp() {
                 sounds.playClick();
                 setSortMode('recommend');
               }}
-              className={`px-2.5 py-1 rounded-lg transition-all flex items-center gap-1 ${
+              className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1 whitespace-nowrap ${
                 sortMode === 'recommend'
                   ? 'bg-rose-500 text-white shadow-2xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  : 'text-slate-700 hover:text-slate-900'
               }`}
             >
-              <Sparkles className="w-3 h-3" />
+              <Sparkles className="w-3.5 h-3.5 shrink-0" />
               <span>{t('sortModeRecommend')}</span>
             </button>
           </div>
@@ -527,23 +533,23 @@ function MainApp() {
                 requestLocation();
               }}
               title={t('refreshLocationBtn')}
-              className="p-1.5 rounded-xl text-slate-500 hover:text-rose-500 hover:bg-pink-50 transition-colors"
+              className="p-2 rounded-xl text-slate-600 hover:text-rose-500 hover:bg-pink-50 transition-colors"
             >
-              <RotateCw className="w-3.5 h-3.5" />
+              <RotateCw className="w-4 h-4" />
             </button>
           ) : (
-            <div className="flex items-center gap-1">
+            <div className="flex flex-wrap items-center justify-center gap-1.5">
               <button
                 type="button"
                 onClick={requestLocation}
-                className="px-2 py-1 rounded-lg text-[10px] font-black bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 active:scale-95 transition-all"
+                className="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 active:scale-95 transition-all whitespace-nowrap"
               >
                 {t('refreshLocationBtn')}
               </button>
               <button
                 type="button"
                 onClick={handleSimulateNichinan}
-                className="px-2 py-1 rounded-lg text-[10px] font-black bg-slate-50 hover:bg-slate-100 text-slate-600 border border-slate-200 active:scale-95 transition-all"
+                className="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 active:scale-95 transition-all whitespace-nowrap"
               >
                 {t('simulateNichinanBtn')}
               </button>
@@ -554,13 +560,13 @@ function MainApp() {
 
       {/* Current Location Details Card (Where You Are) */}
       {userLocation ? (
-        <div className="p-2.5 sm:p-3 rounded-xl bg-gradient-to-r from-blue-50/80 via-pink-50/40 to-amber-50/50 border border-blue-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div className="space-y-1 min-w-0">
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-blue-600 text-white shrink-0">
+        <div className="p-3.5 rounded-xl bg-gradient-to-r from-blue-50/80 via-pink-50/40 to-amber-50/50 border border-blue-100 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+          <div className="space-y-1.5 min-w-0 w-full sm:w-auto flex flex-col items-center sm:items-start">
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-600 text-white shrink-0 whitespace-nowrap">
                 {t('currentLocationLabel')}
               </span>
-              <span className="text-xs sm:text-sm font-black text-slate-800 truncate">
+              <span className="text-sm font-bold text-slate-800 leading-snug break-words">
                 {locationAddress ||
                   (nearestSpotInfo
                     ? t('nearestSpotHint', {
@@ -570,34 +576,34 @@ function MainApp() {
                     : `${userLocation.lat.toFixed(4)}, ${userLocation.lng.toFixed(4)}`)}
               </span>
             </div>
-            <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-500 font-bold">
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 text-xs text-slate-600 font-medium">
               {locationAddress && nearestSpotInfo && (
-                <span className="text-rose-500">
+                <span className="text-rose-600 font-semibold tabular-nums">
                   {t('nearestSpotHint', {
                     spot: nearestSpotInfo.spot.name,
                     distance: formatDistance(nearestSpotInfo.distanceKm),
                   })}
                 </span>
               )}
-              <span className="text-[10px] text-slate-400 font-mono">
+              <span className="text-xs text-slate-500 font-mono tabular-nums">
                 ({userLocation.lat.toFixed(4)}, {userLocation.lng.toFixed(4)})
               </span>
               {locationAccuracy !== null && locationStatus === 'ready' && (
-                <span className="px-1.5 py-0.5 rounded-md bg-white/80 border border-blue-100 text-[10px] text-blue-600 font-bold">
+                <span className="px-2 py-0.5 rounded-md bg-white/90 border border-blue-100 text-xs text-blue-700 font-semibold tabular-nums">
                   {t('accuracyLabel', { meters: locationAccuracy })}
                 </span>
               )}
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5 shrink-0">
+          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-2 w-full sm:w-auto shrink-0">
             <a
               href={`https://www.google.com/maps/search/?api=1&query=${userLocation.lat},${userLocation.lng}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-2.5 py-1.5 rounded-xl bg-white hover:bg-blue-50 text-blue-700 border border-blue-200 text-[11px] font-black flex items-center gap-1 shadow-2xs active:scale-95 transition-all"
+              className="px-3 py-1.5 rounded-xl bg-white hover:bg-blue-50 text-blue-700 border border-blue-200 text-xs font-bold flex items-center gap-1.5 shadow-2xs active:scale-95 transition-all whitespace-nowrap"
             >
-              <ExternalLink className="w-3 h-3" />
+              <ExternalLink className="w-3.5 h-3.5 shrink-0" />
               <span>{t('openCurrentInGoogleMaps')}</span>
             </a>
             <button
@@ -606,26 +612,26 @@ function MainApp() {
                 sounds.playClick();
                 setIsMapOpen((prev) => !prev);
               }}
-              className="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-[11px] font-black flex items-center gap-1 active:scale-95 transition-all"
+              className="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-bold flex items-center gap-1.5 active:scale-95 transition-all whitespace-nowrap"
             >
-              <MapIcon className="w-3 h-3" />
+              <MapIcon className="w-3.5 h-3.5 shrink-0" />
               <span>{isMapOpen ? t('toggleMapHide') : t('toggleMapShow')}</span>
-              {isMapOpen ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
+              {isMapOpen ? <ChevronUp className="w-3.5 h-3.5 shrink-0" /> : <ChevronDown className="w-3.5 h-3.5 shrink-0" />}
             </button>
           </div>
         </div>
       ) : (
-        <div className="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-amber-900">
-          <span className="font-bold leading-relaxed">{t('locationDeniedMapHint')}</span>
+        <div className="p-3 rounded-xl bg-amber-50/70 border border-amber-200/70 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-center sm:text-left text-sm text-amber-900">
+          <span className="font-medium leading-relaxed">{t('locationDeniedMapHint')}</span>
           <button
             type="button"
             onClick={() => {
               sounds.playClick();
               setIsMapOpen((prev) => !prev);
             }}
-            className="px-2.5 py-1.5 rounded-xl bg-white hover:bg-amber-100 text-amber-800 border border-amber-200 text-[11px] font-black flex items-center gap-1 shrink-0 self-end sm:self-auto"
+            className="px-3 py-1.5 rounded-xl bg-white hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold flex items-center gap-1.5 shrink-0 self-center sm:self-auto whitespace-nowrap"
           >
-            <MapIcon className="w-3 h-3" />
+            <MapIcon className="w-3.5 h-3.5 shrink-0" />
             <span>{isMapOpen ? t('toggleMapHide') : t('toggleMapShow')}</span>
           </button>
         </div>
@@ -652,23 +658,23 @@ function MainApp() {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-6 rounded-full bg-gradient-to-b from-rose-400 to-pink-400" />
-            <h3 className="font-black text-slate-800 text-base sm:text-lg">
+            <h3 className="font-black text-slate-800 text-lg sm:text-xl leading-snug">
               {t('spotsListTitle', { count: sortedSpots.length })}
             </h3>
           </div>
-          <span className="text-xs text-rose-400 font-black">
+          <span className="text-sm text-rose-500 font-bold tabular-nums whitespace-nowrap">
             {t('stampsAcquired', { count: stamps.length, total: sortedSpots.length })}
           </span>
         </div>
 
         {/* Category Filter Pills */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs no-scrollbar">
+        <div className="flex items-center gap-2 overflow-x-auto pb-1 text-sm no-scrollbar">
           <button
             onClick={() => {
               sounds.playClick();
               setSelectedCategory('all');
             }}
-            className={`px-3.5 py-1.5 rounded-full font-black transition-all shrink-0 ${
+            className={`px-4 py-1.5 rounded-full font-bold transition-all shrink-0 whitespace-nowrap ${
               selectedCategory === 'all'
                 ? 'bg-rose-400 text-white shadow-xs'
                 : 'bg-white text-slate-600 border border-pink-100 hover:bg-pink-50'
@@ -681,7 +687,7 @@ function MainApp() {
               sounds.playClick();
               setSelectedCategory('gourmet');
             }}
-            className={`px-3.5 py-1.5 rounded-full font-black transition-all shrink-0 flex items-center gap-1 ${
+            className={`px-4 py-1.5 rounded-full font-bold transition-all shrink-0 flex items-center gap-1 whitespace-nowrap ${
               selectedCategory === 'gourmet'
                 ? 'bg-rose-400 text-white shadow-xs'
                 : 'bg-white text-slate-600 border border-pink-100 hover:bg-pink-50'
@@ -694,7 +700,7 @@ function MainApp() {
               sounds.playClick();
               setSelectedCategory('sightseeing');
             }}
-            className={`px-3.5 py-1.5 rounded-full font-black transition-all shrink-0 flex items-center gap-1 ${
+            className={`px-4 py-1.5 rounded-full font-bold transition-all shrink-0 flex items-center gap-1 whitespace-nowrap ${
               selectedCategory === 'sightseeing'
                 ? 'bg-rose-400 text-white shadow-xs'
                 : 'bg-white text-slate-600 border border-pink-100 hover:bg-pink-50'
@@ -707,7 +713,7 @@ function MainApp() {
               sounds.playClick();
               setSelectedCategory('sea');
             }}
-            className={`px-3.5 py-1.5 rounded-full font-black transition-all shrink-0 flex items-center gap-1 ${
+            className={`px-4 py-1.5 rounded-full font-bold transition-all shrink-0 flex items-center gap-1 whitespace-nowrap ${
               selectedCategory === 'sea'
                 ? 'bg-rose-400 text-white shadow-xs'
                 : 'bg-white text-slate-600 border border-pink-100 hover:bg-pink-50'
@@ -726,8 +732,8 @@ function MainApp() {
               <Search className="w-6 h-6" />
             </div>
             <div className="space-y-1">
-              <p className="font-black text-slate-700 text-sm sm:text-base">{t('searchNoResults')}</p>
-              <p className="text-xs text-slate-400 font-medium">{t('searchNoResultsHint')}</p>
+              <p className="font-bold text-slate-700 text-base sm:text-lg">{t('searchNoResults')}</p>
+              <p className="text-sm text-slate-400 font-medium">{t('searchNoResultsHint')}</p>
             </div>
             <button
               type="button"
@@ -736,7 +742,7 @@ function MainApp() {
                 setSearchQuery('');
                 setSelectedCategory('all');
               }}
-              className="px-4 py-2 rounded-full bg-rose-400 hover:bg-rose-500 text-white text-xs font-black shadow-xs transition-all active:scale-95"
+              className="px-4 py-2 rounded-full bg-rose-400 hover:bg-rose-500 text-white text-sm font-bold shadow-xs transition-all active:scale-95"
             >
               {t('searchResetFilterBtn')}
             </button>
@@ -755,6 +761,9 @@ function MainApp() {
                   setGuideFocusSpotId(targetSpot.id);
                   setCurrentTab('guide');
                 }}
+                onOpenInstagram={(targetSpot) =>
+                  setInstagramModalState({ isOpen: true, spot: targetSpot })
+                }
               />
             );
           })
@@ -802,7 +811,7 @@ function MainApp() {
       />
 
       {/* Main Container */}
-      <main className="flex-1 max-w-2xl w-full mx-auto px-4 pt-4 pb-28 space-y-5">
+      <main className="flex-1 max-w-2xl w-full mx-auto px-3.5 sm:px-4 pt-4 pb-28 space-y-5">
         {/* Top Color & Mood Bar */}
         <div id="tour-theme-bar" className="p-2 sm:px-3 rounded-2xl bg-white border border-pink-100 shadow-2xs flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 px-0.5">
@@ -832,7 +841,7 @@ function MainApp() {
           </div>
 
           <div className="flex items-center gap-1.5 shrink-0 ml-auto">
-            <span className="hidden sm:inline-block px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 border border-rose-200 text-[10px] font-black">
+            <span className="hidden sm:inline-block px-2.5 py-1 rounded-full bg-rose-50 text-rose-600 border border-rose-200 text-xs font-bold whitespace-nowrap">
               {t(
                 THEME_PALETTES.find((p) => p.id === themeSettings.colorId)?.labelKey ||
                   'themeColorSakura'
@@ -850,17 +859,19 @@ function MainApp() {
               }}
               title={t('themeBgNight')}
               aria-label={t('themeBgNight')}
-              className={`min-h-[34px] w-9 rounded-xl border flex items-center justify-center transition-all active:scale-95 ${
+              aria-pressed={themeSettings.bgTone === 'night'}
+              className={`h-9 px-3 rounded-xl border flex items-center gap-1.5 text-xs sm:text-sm font-bold transition-all active:scale-95 shrink-0 whitespace-nowrap ${
                 themeSettings.bgTone === 'night'
-                  ? 'bg-slate-800 border-slate-600 text-amber-300'
-                  : 'bg-pink-50/70 border-pink-100 text-slate-600 hover:text-rose-500'
+                  ? 'bg-indigo-950 border-indigo-400/50 text-amber-300 shadow-xs'
+                  : 'bg-pink-50/70 border-pink-100 text-slate-700 hover:text-rose-500'
               }`}
             >
-              {themeSettings.bgTone === 'night' ? (
-                <Sun className="w-4 h-4" />
-              ) : (
-                <Moon className="w-4 h-4" />
-              )}
+              <Moon
+                className={`w-4 h-4 shrink-0 ${
+                  themeSettings.bgTone === 'night' ? 'text-amber-300 fill-amber-300' : ''
+                }`}
+              />
+              <span>{t('themeBgNight')}</span>
             </button>
 
             <button
@@ -870,9 +881,9 @@ function MainApp() {
                 sounds.playClick();
                 setShowThemeModal(true);
               }}
-              className="min-h-[34px] px-2.5 py-1 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-[11px] font-black flex items-center gap-1 whitespace-nowrap shrink-0 active:scale-95 transition-all"
+              className="h-9 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs sm:text-sm font-bold flex items-center gap-1.5 whitespace-nowrap shrink-0 active:scale-95 transition-all"
             >
-              <Palette className="w-3.5 h-3.5" />
+              <Palette className="w-4 h-4 shrink-0" />
               <span>{t('themeBtn')}</span>
             </button>
           </div>
@@ -886,24 +897,24 @@ function MainApp() {
             sounds.playClick();
             setShowTutorial(true);
           }}
-          className="w-full p-3 sm:px-4 rounded-2xl bg-gradient-to-r from-amber-50 via-pink-50 to-rose-50 hover:from-amber-100/80 hover:to-rose-100/80 border-2 border-rose-200 shadow-xs flex items-center justify-between gap-3 text-left transition-all active:scale-[0.99] group"
+          className="w-full p-3.5 sm:px-4 rounded-2xl bg-gradient-to-r from-amber-50 via-pink-50 to-rose-50 hover:from-amber-100/80 hover:to-rose-100/80 border-2 border-rose-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 text-left transition-all active:scale-[0.99] group"
         >
-          <div className="flex items-center gap-3 min-w-0">
-            <span className="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-400 to-amber-400 text-white flex items-center justify-center shrink-0 shadow-xs group-hover:scale-105 transition-transform">
+          <div className="flex items-start sm:items-center gap-3 min-w-0">
+            <span className="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-400 to-amber-400 text-white flex items-center justify-center shrink-0 shadow-xs group-hover:scale-105 transition-transform mt-0.5 sm:mt-0">
               <BookOpen className="w-5 h-5" />
             </span>
-            <div className="min-w-0">
-              <p className="text-xs sm:text-sm font-black text-slate-800 truncate">
+            <div className="min-w-0 space-y-0.5">
+              <p className="text-[15px] sm:text-base font-bold text-slate-800 leading-snug">
                 {t('tutorialBannerTitle')}
               </p>
-              <p className="text-[11px] text-slate-500 font-bold truncate">
+              <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed">
                 {t('tutorialBannerSub')}
               </p>
             </div>
           </div>
-          <span className="px-3 py-1.5 rounded-full bg-rose-500 group-hover:bg-rose-600 text-white text-[11px] font-black flex items-center gap-1 shrink-0 shadow-2xs whitespace-nowrap transition-colors">
+          <span className="self-end sm:self-auto px-3.5 py-2 rounded-full bg-rose-500 group-hover:bg-rose-600 text-white text-xs sm:text-sm font-bold flex items-center gap-1 shrink-0 shadow-2xs whitespace-nowrap transition-colors">
             <span>{t('tutorialBannerCta')}</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <ArrowRight className="w-4 h-4" />
           </span>
         </button>
 
@@ -924,7 +935,7 @@ function MainApp() {
             {/* Collected Stamp Memories / Quick Go to Spots */}
             <div className="bg-white/95 rounded-[28px] p-4 sm:p-5 border-2 border-pink-100 shadow-xs space-y-4">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="font-black text-slate-800 text-sm sm:text-base flex items-center gap-2">
+                <h3 className="font-black text-slate-800 text-base sm:text-lg flex items-center gap-2">
                   <Camera className="w-4 h-4 text-rose-500 shrink-0" />
                   <span>{t('stampBookAlbumTitle')}</span>
                 </h3>
@@ -934,7 +945,7 @@ function MainApp() {
                     sounds.playClick();
                     setCurrentTab('home');
                   }}
-                  className="px-3 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-black flex items-center gap-1 shrink-0 active:scale-95 transition-all"
+                  className="px-3.5 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs sm:text-sm font-bold flex items-center gap-1 shrink-0 active:scale-95 transition-all whitespace-nowrap"
                 >
                   <span>{t('stampBookGoSpotsBtn')}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -943,7 +954,7 @@ function MainApp() {
 
               {stamps.length === 0 ? (
                 <div className="rounded-2xl border-2 border-dashed border-pink-200 bg-[#FFFDFC] p-6 text-center space-y-3">
-                  <p className="text-xs text-slate-500 font-medium leading-relaxed">
+                  <p className="text-sm text-slate-600 font-medium leading-relaxed">
                     {t('stampBookEmptyHint')}
                   </p>
                   <button
@@ -952,10 +963,10 @@ function MainApp() {
                       sounds.playClick();
                       setCurrentTab('home');
                     }}
-                    className="px-4 py-2 rounded-full bg-gradient-to-r from-rose-400 to-pink-500 text-white text-xs font-black shadow-sm inline-flex items-center gap-1.5 active:scale-95 transition-all"
+                    className="px-4 py-2.5 rounded-full bg-gradient-to-r from-rose-400 to-pink-500 text-white text-sm font-bold shadow-sm inline-flex items-center gap-1.5 active:scale-95 transition-all whitespace-nowrap"
                   >
                     <span>{t('stampBookGoSpotsBtn')}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>
               ) : (
@@ -979,14 +990,14 @@ function MainApp() {
                             alt={spot.name}
                             className="w-full h-full object-cover"
                           />
-                          <div className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-white/95 text-rose-500 text-[10px] font-black shadow-2xs flex items-center gap-1">
+                          <div className="absolute top-2 left-2 px-2.5 py-0.5 rounded-full bg-white/95 text-rose-500 text-xs font-bold shadow-2xs flex items-center gap-1">
                             <span>{spot.stampIcon}</span>
                             <span>{spot.stampShort}</span>
                           </div>
                         </div>
                         <div className="p-3 space-y-0.5">
-                          <p className="font-black text-xs text-slate-800 line-clamp-1">{spot.name}</p>
-                          <p className="text-[10px] text-slate-400 font-mono">
+                          <p className="font-bold text-sm text-slate-800 line-clamp-1">{spot.name}</p>
+                          <p className="text-xs text-slate-500 font-mono tabular-nums">
                             {new Date(stamp.stampedAt).toLocaleString()}
                           </p>
                         </div>
@@ -1022,6 +1033,9 @@ function MainApp() {
             }}
             focusSpotId={guideFocusSpotId}
             onClearFocusSpot={() => setGuideFocusSpotId(null)}
+            onOpenInstagram={(targetSpot) =>
+              setInstagramModalState({ isOpen: true, spot: targetSpot })
+            }
           />
         )}
       </main>
@@ -1036,6 +1050,9 @@ function MainApp() {
           onRefreshLocation={requestLocation}
           onClose={() => setModalSpotId(null)}
           onSubmitStamp={handleStampSubmit}
+          onOpenInstagram={(targetSpot) =>
+            setInstagramModalState({ isOpen: true, spot: targetSpot })
+          }
         />
       )}
 
@@ -1102,6 +1119,14 @@ function MainApp() {
         onChangeTab={(tab) => setCurrentTab(tab)}
         onEnsureMapOpen={() => setIsMapOpen(true)}
       />
+
+      {/* Instagram Share & Launch Helper Modal */}
+      {instagramModalState.isOpen && (
+        <InstagramShareModal
+          spot={instagramModalState.spot}
+          onClose={() => setInstagramModalState({ isOpen: false, spot: null })}
+        />
+      )}
 
       {/* Bottom Navigation */}
       <BottomNav
